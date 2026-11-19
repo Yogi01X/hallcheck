@@ -1,69 +1,30 @@
-# hallcheck — carrier density check (Q1D Hall)
+# hallcheck — carrier density check
 
-**Carrier density check**: Q1D tight-binding Hall re-extraction and
-reliability screening for highly doped conducting polymers — a modular
-criteria package for literature-extracted organic-electronics databases.
+![Q1D vs 2D tight-binding Hall coefficient, and the systematic error of the conventional formula](docs/figures/q1d_curve.png)
 
-## Introduction
+How many charges does a doped polymer really carry per monomer? The
+conventional answer, $n = 1/(qR_H)$, is exact only while the band is nearly
+empty. In highly doped conducting polymers — precisely where conductivity
+peaks — the band fills up, and the conventional estimate overshoots by a
+factor $\tan(x)/x$. Near half filling that factor diverges: it can report
+thirty charges per monomer where at most one is possible (right panel).
+[Ma et al., *Sci. Adv.* 2026](https://doi.org/10.1126/sciadv.aej6501)
+derived the exact quasi-one-dimensional (Q1D) tight-binding inversion that
+corrects this — and showed it survives even randomly oriented spin-cast
+films to better than 20%, while the conventional formula errs by more than
+tenfold (left panel: the analytic Q1D curve against exact 2D numerics).
 
-**What this is.** `hallcheck` is an open-source criteria package that takes
-a literature-extracted Hall record — measured $R_H$, optionally conductivity
-and structural parameters — and returns the carrier density and mobility
-re-derived with the quasi-one-dimensional (Q1D) tight-binding Hall model
-(Ma et al. 2026), a reliability verdict, and the corrected density with full
-provenance. It is one member of the **OECheck** family of criteria packages,
-each built around a published, quantitative critique of how a common figure
-of merit is extracted from measurements.
-
-**Why.** In the band-filling regime of doped conducting polymers the
-conventional formula $n = 1/(qR_H)$ overestimates the carrier density by
-$\tan(x)/x$, diverging near half filling and becoming unphysical once it
-implies more than one charge per monomer. Ma et al. (2026) demonstrated this
-quantitatively and provided the Q1D inversion that corrects it — including
-for randomly oriented spin-cast films, where it still holds to better than
-20% while the conventional formula errs by more than a factor of ten. A
-database that stores conventionally extracted densities inherits this
-overestimation, largest exactly where the materials are most conducting.
-
-**Why it matters.** Literature-derived databases increasingly feed
-meta-analysis and machine-learning models, where a systematic bias in the
-target quantity corrupts every conclusion drawn from it. Embedding a
-versioned, citable correction layer at ingestion keeps both the as-reported
-value (for auditability) and the corrected value (for analysis), together
-with an explicit reliability verdict and the framework reference — so the
-database's numbers can be defended, reproduced, and re-corrected when the
-criteria improve.
-
-`hallcheck` implements the quasi-one-dimensional (Q1D) tight-binding Hall
-model of Ma, Ren, Fan, Hoek & Sirringhaus, *Sci. Adv.* **12**, eaej6501
-(2026) ([DOI: 10.1126/sciadv.aej6501](https://doi.org/10.1126/sciadv.aej6501))
-as an out-of-the-box tool. Given a measured Hall coefficient $R_H$ from the
-literature or from experiment (optionally with conductivity $\sigma$ and
-structural parameters), it automatically:
-
-1. **Q1D-inverts**: $R_H \rightarrow n$ (carrier density), $\mu = \sigma/(nq)$;
-2. **compares with the conventional formula**: overestimation factor
-   $\tan(x)/x$ of $n_{\rm conv} = 1/(qR_H)$;
-3. **flags reliability** (OK / NOTE / WARN / FAIL): whether the conventional
-   result exceeds the one-charge-per-monomer physical limit, whether the
-   inversion is ill-conditioned near half filling, sign change, etc.;
-4. **2D numeric cross-check**: exact 2D tight-binding solution for arbitrary
-   anisotropy $t_y/t_x$ (even isotropic: < 20% deviation, vs >1000% for the
-   conventional formula).
-
-It is the Hall-record counterpart of
-[fetcheck](../fetcheck/README.md) (FET mobility criteria); both follow the
-[OECheck shared schema](../organic-db-schema/SHARED_SCHEMA.md).
-Detailed Chinese usage notes: [docs/USAGE_zh.md](docs/USAGE_zh.md).
-
-## Why
-
-In the band-filling regime of doped conducting polymers the conventional
-Hall formula $n = 1/(qR_H)$ systematically overestimates the carrier
-density by $\tan(x)/x$ ($x = k_F a$), diverging near half filling
-($R_H \to 0$), and becomes unphysical once it implies more than one charge
-per monomer. The Q1D inversion corrects this quantitatively and remains
-accurate for randomly oriented spin-cast films.
+`hallcheck` turns that model into an out-of-the-box checker. Given a Hall
+coefficient from the literature or from your own measurement — optionally
+with conductivity and structural parameters — it returns the Q1D-corrected
+carrier density and mobility, the overestimation factor of the conventional
+formula, and a per-point reliability verdict (OK / NOTE / WARN / FAIL):
+whether the conventional result breaches the one-charge-per-monomer physical
+limit, whether the inversion is ill-conditioned near half filling, whether
+$R_H$ has already changed sign. It is the Hall-record counterpart of
+[fetcheck](https://github.com/Yogi01X/fetcheck) (FET mobility check); both
+are **OECheck** criteria packages following a shared record/report schema
+(`SHARED_SCHEMA.md`, to be published with the host database).
 
 ## Model (paper Eqs. 1–4)
 

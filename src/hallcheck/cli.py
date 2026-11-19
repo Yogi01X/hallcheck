@@ -17,6 +17,8 @@ import argparse
 import csv
 import sys
 
+import numpy as np
+
 from . import model
 from .selfcheck import run_checks
 
@@ -116,7 +118,6 @@ def cmd_curve(args):
     ax = axes[0]
     ax.plot(h, RH_q1d / 1e-9, "k-", lw=2, label="Q1D analytic")
     if not args.no_2d:
-        import numpy as np
         for ratio, color in [(0.2, "tab:blue"), (0.5, "tab:green"),
                              (1.0, "tab:red")]:
             hs = np.linspace(0.05, 1.3, 26)
@@ -132,7 +133,6 @@ def cmd_curve(args):
     ax.legend(fontsize=8)
 
     ax2 = axes[1]
-    import numpy as np
     hs2 = np.linspace(0.02, 0.999, 300)
     x = np.pi * hs2 / 2
     over = np.tan(x) / x

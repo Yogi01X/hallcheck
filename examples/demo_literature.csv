@@ -1,9 +1,9 @@
 label,RH,dRH,sigma
-论文M1⊥ VG=-1.5V (Sci.Adv.2026 正文),5.32e-9,1.5e-10,
-论文M1∥ VG=-1.5V (Sci.Adv.2026 正文),5.91e-9,1.5e-10,
-论文M3⊥ VG=-1.5V (Sci.Adv.2026 正文),5.63e-9,1.5e-10,
-论文M3∥ VG=-1.5V (Sci.Adv.2026 正文),5.90e-9,1.5e-10,300
-示例: 文献报道 nH=3e21 cm-3 的等效RH (示意),2.081e-10,,500
-示例: 文献报道 nH=1.2e21 cm-3 的等效RH (示意),5.203e-09,,800
-示例: 接近半填充 RH 很小 (示意),4.0e-10,1.0e-10,
-示例: 越过半填充 n型Hall (示意),-5.0e-10,,200
+paper M1-perp VG=-1.5V (Sci.Adv.2026 main text),5.32e-9,1.5e-10,
+paper M1-parallel VG=-1.5V (Sci.Adv.2026 main text),5.91e-9,1.5e-10,
+paper M3-perp VG=-1.5V (Sci.Adv.2026 main text),5.63e-9,1.5e-10,
+paper M3-parallel VG=-1.5V (Sci.Adv.2026 main text),5.90e-9,1.5e-10,300
+example: equivalent RH of a literature nH=3e21 cm-3 (illustrative),2.081e-10,,500
+example: equivalent RH of a literature nH=1.2e21 cm-3 (illustrative),5.203e-09,,800
+example: near half filling, very small RH (illustrative),4.0e-10,1.0e-10,
+example: above half filling, n-type Hall (illustrative),-5.0e-10,,200
