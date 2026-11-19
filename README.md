@@ -1,8 +1,38 @@
-# hallcheck
+# hallcheck — carrier density check (Q1D Hall)
 
-**Q1D tight-binding Hall re-extraction and reliability screening for highly
-doped conducting polymers** — a modular criteria package for
-literature-extracted organic-electronics databases.
+**Carrier density check**: Q1D tight-binding Hall re-extraction and
+reliability screening for highly doped conducting polymers — a modular
+criteria package for literature-extracted organic-electronics databases.
+
+## Introduction
+
+**What this is.** `hallcheck` is an open-source criteria package that takes
+a literature-extracted Hall record — measured $R_H$, optionally conductivity
+and structural parameters — and returns the carrier density and mobility
+re-derived with the quasi-one-dimensional (Q1D) tight-binding Hall model
+(Ma et al. 2026), a reliability verdict, and the corrected density with full
+provenance. It is one member of the **OECheck** family of criteria packages,
+each built around a published, quantitative critique of how a common figure
+of merit is extracted from measurements.
+
+**Why.** In the band-filling regime of doped conducting polymers the
+conventional formula $n = 1/(qR_H)$ overestimates the carrier density by
+$\tan(x)/x$, diverging near half filling and becoming unphysical once it
+implies more than one charge per monomer. Ma et al. (2026) demonstrated this
+quantitatively and provided the Q1D inversion that corrects it — including
+for randomly oriented spin-cast films, where it still holds to better than
+20% while the conventional formula errs by more than a factor of ten. A
+database that stores conventionally extracted densities inherits this
+overestimation, largest exactly where the materials are most conducting.
+
+**Why it matters.** Literature-derived databases increasingly feed
+meta-analysis and machine-learning models, where a systematic bias in the
+target quantity corrupts every conclusion drawn from it. Embedding a
+versioned, citable correction layer at ingestion keeps both the as-reported
+value (for auditability) and the corrected value (for analysis), together
+with an explicit reliability verdict and the framework reference — so the
+database's numbers can be defended, reproduced, and re-corrected when the
+criteria improve.
 
 `hallcheck` implements the quasi-one-dimensional (Q1D) tight-binding Hall
 model of Ma, Ren, Fan, Hoek & Sirringhaus, *Sci. Adv.* **12**, eaej6501
