@@ -1,0 +1,160 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "wood2023_pbtttc14_iex_200K_hall",
+  "source": {
+    "type": "reported_point",
+    "doi": "10.1103/PhysRevMaterials.7.034603",
+    "location": "Wood et al. 2023, IEx-doped PBTTT-C14 Hall bar, largest conventional Hall density ~8e21 cm^-3 at 200 K (Fig. 3f; the authors themselves call such values spurious)",
+    "limitations": "Equivalent R_H back-computed from the conventionally extracted Hall density. Low-temperature value; the paper's own deflectability analysis already treats it as non-physical."
+  },
+  "reported": null,
+  "package": {
+    "name": "hallcheck",
+    "version": "0.2.0",
+    "framework": "Ma 2026 sciadv.aej6501 Q1D"
+  },
+  "provenance": {
+    "input_sha256": "13266aebe8d6203a1214107b10fc951836c65ba63d347c014d1b3ddefbbd9ef1",
+    "ruleset_version": "0.2.0",
+    "configuration": {
+      "material_preset": "PBTTT",
+      "carrier_type": "hole",
+      "transport_regime": "near_metallic",
+      "band_model": "q1d_single_band",
+      "model_evidence": "PBTTT-C14 IEx doping; highly doped near-metallic device per the paper."
+    }
+  },
+  "input_validity": "VALID",
+  "applicability": "APPLICABLE",
+  "completeness": "PARTIAL",
+  "extracted": {
+    "n_q1d_cm3": 9.414239822243752e+20,
+    "n_conv_cm3": 7.998858226913704e+21,
+    "charges_per_site": 0.9498873838245725,
+    "charges_per_monomer": 0.9498873838245725,
+    "site_density_cm3": 9.91090100000991e+20,
+    "filling_factor": 0.11769479537176603,
+    "overestimation_factor": 8.496552433276857,
+    "carrier_type": "hole"
+  },
+  "checks": [
+    {
+      "id": "hall.model_applicability",
+      "rule_version": "0.2.0",
+      "flag": "OK",
+      "target": "model_applicability",
+      "required": true,
+      "value": {
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band"
+      },
+      "detail": "Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability.",
+      "evidence": "10.1126/sciadv.aej6501"
+    },
+    {
+      "id": "hall.branch",
+      "rule_version": "0.2.0",
+      "flag": "OK",
+      "target": "model_applicability",
+      "required": true,
+      "value": {
+        "above_half": false,
+        "carrier_type": "hole"
+      },
+      "detail": "Below-half branch under the supplied carrier convention.",
+      "evidence": null
+    },
+    {
+      "id": "hall.conventional_comparison",
+      "rule_version": "0.2.0",
+      "flag": "FAIL",
+      "target": "conventional_extraction",
+      "required": true,
+      "value": 8.496552433276857,
+      "detail": "Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality.",
+      "evidence": "10.1126/sciadv.aej6501"
+    },
+    {
+      "id": "hall.uncertainty",
+      "rule_version": "0.2.0",
+      "flag": "NOTE",
+      "target": "model_estimate",
+      "required": true,
+      "value": {
+        "method": "first_order_independent",
+        "standard_uncertainty": null,
+        "unit": "cm^-3",
+        "RH_component": null,
+        "structure_component": null,
+        "missing_components": [
+          "RH",
+          "structure"
+        ]
+      },
+      "detail": "Uncertainty components are reported separately; absent uncertainty is not zero.",
+      "evidence": null
+    }
+  ],
+  "estimates": [
+    {
+      "estimate_id": "hall.q1d_density",
+      "quantity": "carrier_density",
+      "value": 9.414239822243752e+20,
+      "unit": "cm^-3",
+      "method": "Q1D_inversion",
+      "eligible": true,
+      "assumptions": [
+        "near-metallic single-band Q1D",
+        "explicit carrier convention",
+        "structure-derived site density"
+      ],
+      "valid_window": null,
+      "uncertainty": {
+        "method": "first_order_independent",
+        "standard_uncertainty": null,
+        "unit": "cm^-3",
+        "RH_component": null,
+        "structure_component": null,
+        "missing_components": [
+          "RH",
+          "structure"
+        ]
+      },
+      "caveat": "Model-dependent estimate. Method disagreement does not invalidate the Hall measurement.",
+      "as_reported": null
+    }
+  ],
+  "recommended_estimate_id": "hall.q1d_density",
+  "corrected": {
+    "estimate_id": "hall.q1d_density",
+    "quantity": "carrier_density",
+    "value": 9.414239822243752e+20,
+    "unit": "cm^-3",
+    "method": "Q1D_inversion",
+    "eligible": true,
+    "assumptions": [
+      "near-metallic single-band Q1D",
+      "explicit carrier convention",
+      "structure-derived site density"
+    ],
+    "valid_window": null,
+    "uncertainty": {
+      "method": "first_order_independent",
+      "standard_uncertainty": null,
+      "unit": "cm^-3",
+      "RH_component": null,
+      "structure_component": null,
+      "missing_components": [
+        "RH",
+        "structure"
+      ]
+    },
+    "caveat": "Model-dependent estimate. Method disagreement does not invalidate the Hall measurement.",
+    "as_reported": null
+  },
+  "errors": [],
+  "n_fail": 1,
+  "n_warn": 0,
+  "verdict": "UNRELIABLE"
+}

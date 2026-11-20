@@ -123,6 +123,8 @@ Tests cover paper-value anchors, model limits, zero Hall, non-finite input,
 sign conventions, structure uncertainty, custom 2D geometry, strict schema
 and batch isolation. examples/record.json is a single reported-value anchor;
 illustrative entries in demo_literature.csv are not independent measured datasets.
+An external trial on three published Hall records (Kang 2016, Yamashita 2019,
+Wood 2023) is documented in [docs/LITERATURE_TRIAL.md](docs/LITERATURE_TRIAL.md).
 Independent multi-condition raw-data validation remains future work.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) describes scientific and code contributions.

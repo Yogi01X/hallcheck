@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "yamashita2019_pbttt_iex_hall",
+  "source": {
+    "type": "reported_point",
+    "location": "Yamashita et al. 2019, ion-exchange-doped PBTTT, conventional Hall carrier density 1.4e21 cm^-3, as quoted in Wood et al. 2023 (arXiv:2303.14053, introduction)",
+    "limitations": "Equivalent R_H = 1/(q n_conv) back-computed from the conventionally extracted Hall density, assuming the paper used R_H = 1/(qn). Conductivity not included in this record."
+  },
+  "measurement": {
+    "technique": "hall"
+  },
+  "hall": {
+    "RH_m3_C": 4.4584e-9
+  },
+  "analysis_options": {
+    "material_preset": "PBTTT",
+    "carrier_type": "hole",
+    "transport_regime": "near_metallic",
+    "band_model": "q1d_single_band",
+    "model_evidence": "PBTTT IEx doping; Q1D model family of Ma et al. 2026."
+  }
+}
