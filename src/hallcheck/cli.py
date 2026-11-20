@@ -16,23 +16,27 @@ from __future__ import annotations
 import argparse
 import csv
 import sys
+from pathlib import Path
 
 import numpy as np
 
 from . import model
 from .selfcheck import run_checks
+from .record import assess_record
+from ._io import assess_files, failure
+from . import __version__
 
 
 def _resolve_nref(args):
     if getattr(args, "nmax", None):
         return args.nmax * 1e6
-    if getattr(args, "polymer", None):
-        return model.resolve_n_ref(preset=args.polymer)
     a = getattr(args, "a", None)
     b = getattr(args, "b", None)
     c = getattr(args, "c", None)
-    if a and b and c:
+    if any(v is not None for v in (a, b, c)):
         return model.resolve_n_ref(a=a, b=b, c=c)
+    if getattr(args, "polymer", None):
+        return model.resolve_n_ref(preset=args.polymer)
     raise SystemExit("error: provide --polymer, --a/--b/--c, or --nmax")
 
 
@@ -42,7 +46,8 @@ def cmd_analyze(args):
                      label=args.label or "")
     print(model.fmt_point(r, n_ref))
     if args.check2d:
-        n2d = model.n_2d_inversion(args.Rh, args.ratio, n_ref)
+        abc = _structure(args)
+        n2d = model.n_2d_inversion(args.Rh, args.ratio, n_ref, **abc)
         dev = abs(n2d - r["n_q1d"]) / r["n_q1d"] * 100
         print("  --- 2D numeric cross-check (ty/tx = %.3g) ---" % args.ratio)
         print("  n_2D            = %.3e cm^-3 (deviation from Q1D %.1f%%)"
@@ -50,56 +55,51 @@ def cmd_analyze(args):
 
 
 def cmd_batch(args):
-    default_nref = None
-    try:
-        default_nref = _resolve_nref(args)
-    except SystemExit:
-        pass
-    rows_out, reports = [], []
+    rows_out = []
+    failed = False
     with open(args.csv, newline="", encoding="utf-8-sig") as fh:
-        for row in csv.DictReader(fh):
-            key = {k.strip().lower(): (v.strip() if v else "")
-                   for k, v in row.items() if k}
-            label = key.get("label", "")
-            RH = float(key["rh"])
-            dRH = float(key["drh"]) if key.get("drh") else None
-            sigma = float(key["sigma"]) if key.get("sigma") else None
-            if key.get("a") and key.get("b") and key.get("c"):
-                n_ref = model.site_density(float(key["a"]), float(key["b"]),
-                                           float(key["c"]))
-            elif default_nref:
-                n_ref = default_nref
-            else:
-                raise SystemExit("row %s lacks structure parameters and no "
-                                 "default was given" % label)
-            r = model.assess(RH, n_ref, dRH=dRH, sigma=sigma, label=label)
-            worst = "OK"
-            for sev, _ in r["flags"]:
-                if sev == "FAIL":
-                    worst = "FAIL"
-                    break
-                if sev == "WARN":
-                    worst = "WARN"
-            rows_out.append(dict(
-                label=label, RH=RH,
-                n_conv_cm3="%.4e" % (r["n_conv"] / 1e6),
-                n_Q1D_cm3="%.4e" % (r["n_q1d"] / 1e6),
-                charge_per_monomer="%.3f" % r["filling"],
-                overestimation_factor=("%.2f" % r["overestimation"])
-                if r["overestimation"] == r["overestimation"]
-                else "N/A(sign-change)",
-                mu_conv=("%.4g" % r["mu_conv"]) if "mu_conv" in r else "",
-                mu_Q1D=("%.4g" % r["mu_q1d"]) if "mu_q1d" in r else "",
-                verdict=worst,
-                flags=" | ".join(m for _, m in r["flags"])))
-            reports.append(model.fmt_point(r, n_ref))
-    print("\n\n".join(reports))
+        for index, row in enumerate(csv.DictReader(fh), start=1):
+            k = {key.strip().lower(): (value.strip() if value else "") for key, value in row.items() if key}
+            label = k.get("label") or "row_%d" % index
+            try:
+                hall = {"RH_m3_C": k.get("rh") or None}
+                for key, target in (("drh", "dRH_m3_C"), ("sigma", "sigma_S_cm")):
+                    if k.get(key):
+                        hall[target] = k[key]
+                if any(k.get(v) for v in ("a", "b", "c")):
+                    hall["structure_A"] = {v: k.get(v) or None for v in ("a", "b", "c")}
+                opt = {"material_preset": args.polymer, "n_ref_cm3": args.nmax,
+                       "carrier_type": args.carrier_type,
+                       "transport_regime": args.transport_regime,
+                       "band_model": args.band_model, "allow_above_half": args.allow_above_half}
+                if not hall.get("structure_A") and any(v is not None for v in (args.a, args.b, args.c)):
+                    hall["structure_A"] = dict(a=args.a, b=args.b, c=args.c)
+                record = {"record_id": label, "measurement": {"technique": "hall"},
+                          "hall": hall, "analysis_options": opt}
+                report = assess_record(record)
+            except (ValueError, TypeError) as exc:
+                report = failure(label, str(exc), "hallcheck", __version__)
+            e = report["extracted"]
+            rows_out.append(dict(label=label, RH=k.get("rh"), n_conv_cm3=e.get("n_conv_cm3"),
+                                 n_Q1D_cm3=e.get("n_q1d_cm3"), charge_per_monomer=e.get("charges_per_site"),
+                                 overestimation_factor=e.get("overestimation_factor"),
+                                 mu_conv=e.get("mu_conv_cm2_Vs"), mu_Q1D=e.get("mu_q1d_cm2_Vs"),
+                                 verdict=report["verdict"], recommended=report["corrected"] is not None,
+                                 flags=" | ".join(c["id"] + ":" + c["flag"] for c in report["checks"])))
+            failed |= report["verdict"] == "INVALID DATA"
+            print(label + ": " + report["verdict"])
+    if not rows_out:
+        return 2
     if args.o:
-        with open(args.o, "w", newline="", encoding="utf-8-sig") as fh:
-            wcsv = csv.DictWriter(fh, fieldnames=list(rows_out[0].keys()))
-            wcsv.writeheader()
-            wcsv.writerows(rows_out)
-        print("\nbatch results written to: %s" % args.o)
+        target = Path(args.o)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if target.resolve() == Path(args.csv).resolve():
+            raise ValueError("output must not overwrite input CSV")
+        with target.open("w", newline="", encoding="utf-8-sig") as fh:
+            writer = csv.DictWriter(fh, fieldnames=list(rows_out[0]))
+            writer.writeheader()
+            writer.writerows(rows_out)
+    return 1 if failed else 0
 
 
 def cmd_curve(args):
@@ -121,7 +121,8 @@ def cmd_curve(args):
         for ratio, color in [(0.2, "tab:blue"), (0.5, "tab:green"),
                              (1.0, "tab:red")]:
             hs = np.linspace(0.05, 1.3, 26)
-            RHn = [model.RH_2D_numeric(hi, ratio) / 1e-9 for hi in hs]
+            abc = _structure(args)
+            RHn = [model.RH_2D_numeric(hi, ratio, **abc) / 1e-9 for hi in hs]
             ax.plot(hs, RHn, "o--", ms=4, color=color,
                     label="2D numeric $t_y/t_x$=1:%g" % (1 / ratio))
     ax.axhline(0, color="gray", lw=0.6)
@@ -161,7 +162,21 @@ def cmd_check(args):
     sys.exit(0 if ok else 1)
 
 
-def main():
+def _structure(args):
+    values = (getattr(args, "a", None), getattr(args, "b", None), getattr(args, "c", None))
+    if any(v is not None for v in values):
+        if any(v is None for v in values):
+            raise ValueError("2D calculation needs all of a,b,c")
+        return dict(zip(("a_A", "b_A", "c_A"), values))
+    if getattr(args, "polymer", None):
+        p = model.PRESETS[args.polymer.upper()]
+        return dict(a_A=p["a"], b_A=p["b"], c_A=p["c"])
+    if getattr(args, "nmax", None):
+        raise ValueError("2D calculation requires explicit a,b,c or a material preset, not density alone")
+    return {}
+
+
+def main(argv=None):
     # Windows consoles default to cp1252; force UTF-8 for '≈'/CJK output
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -197,6 +212,10 @@ def main():
                              "(columns: label,RH[,dRH][,sigma][,a,b,c])")
     p2.add_argument("csv", help="input CSV path")
     p2.add_argument("-o", help="output CSV path")
+    p2.add_argument("--carrier-type", choices=("hole", "electron"))
+    p2.add_argument("--transport-regime", choices=("metallic", "near_metallic", "hopping", "strongly_activated"))
+    p2.add_argument("--band-model", choices=("q1d_single_band", "other"))
+    p2.add_argument("--allow-above-half", action="store_true")
     add_struct(p2)
     p2.set_defaults(func=cmd_batch)
 
@@ -211,9 +230,17 @@ def main():
     p4 = sub.add_parser("check", help="built-in self-checks (paper values)")
     p4.set_defaults(func=cmd_check)
 
-    args = ap.parse_args()
-    args.func(args)
+    p5 = sub.add_parser("assess", help="assess a JSON record or directory using the OECheck report contract")
+    p5.add_argument("input")
+    p5.add_argument("-o", "--output")
+    p5.set_defaults(func=lambda a: assess_files(a.input, a.output, assess_record, "hallcheck", __version__))
+    args = ap.parse_args(argv)
+    try:
+        return args.func(args) or 0
+    except (ValueError, OSError, KeyError) as exc:
+        print("error: " + str(exc), file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

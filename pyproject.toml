@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hallcheck"
-version = "0.1.0"
+version = "0.2.0"
 description = "Q1D tight-binding Hall re-extraction and reliability screening for highly doped conducting polymers (Ma et al. 2026), as a criteria package for literature-database pipelines"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -22,7 +22,7 @@ dependencies = ["numpy>=1.21"]
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.5"]
-test = ["pytest>=7.0", "matplotlib>=3.5"]
+test = ["pytest>=7.0", "matplotlib>=3.5", "jsonschema>=4"]
 
 [project.scripts]
 hallcheck = "hallcheck.cli:main"
@@ -32,3 +32,9 @@ Homepage = "https://github.com/Yogi01X/hallcheck"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[project.entry-points."oecheck.checks"]
+hallcheck = "hallcheck.plugin:plugin"
+
+[tool.setuptools.package-data]
+hallcheck = ["schemas/*.json"]

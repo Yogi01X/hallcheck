@@ -1,158 +1,130 @@
-# hallcheck — carrier density check
+# hallcheck — model-aware Hall carrier-density checks
 
-[![tests](https://github.com/Yogi01X/hallcheck/actions/workflows/tests.yml/badge.svg)](https://github.com/Yogi01X/hallcheck/actions/workflows/tests.yml)
-![python](https://img.shields.io/badge/python-3.9%2B-blue)
-![license](https://img.shields.io/badge/license-MIT-green)
+Version 0.2.0. A standalone Python package and an OECheck database plugin.
 
-![Conventional vs Q1D carrier density, and Q1D vs 2D tight-binding Hall coefficient](docs/figures/q1d_curve.png)
-
-*(a) Conventional vs Q1D carrier density for PBTTT (site density
-n_ref = 9.91×10²⁰ cm⁻³): the two estimates agree at large R_H (low doping)
-and diverge as R_H falls. Shaded bands mark where the conventional estimate
-is reliable (<1.2× error), where the Q1D inversion is recommended
-(1.2–2×), and where the conventional formula fails (>2× error, with more
-than one charge per monomer possible). Red markers: the four PBTTT devices
-of Ma et al. 2026 (V_G = −1.5 V), for which the conventional formula
-overestimates n by 1.6–1.7×. (b) The Q1D analytic R_H(h) against exact 2D
-tight-binding numerics at three anisotropies (analogue of fig. S14 of
-[Ma et al., *Sci. Adv.* 2026](https://doi.org/10.1126/sciadv.aej6501)): the
-analytic inversion stays accurate even for isotropic films.*
+Implements the Q1D tight-binding Hall framework of
+[Ma et al., Science Advances 2026](https://doi.org/10.1126/sciadv.aej6501).
+It compares conventional and Q1D estimates conditionally on the chosen model.
 
 How many charges does a doped polymer really carry per monomer? The
 conventional answer, n = 1/(qR_H), is exact only while the band is nearly
-empty. In highly doped conducting polymers — precisely where conductivity
-peaks — the band fills up, and the conventional estimate overshoots by a
-factor tan(x)/x. Near half filling that factor diverges: it can report
-thirty charges per monomer where at most one is possible. Ma et al. (2026)
-derived the exact quasi-one-dimensional (Q1D) tight-binding inversion that
-corrects this — and showed it survives even randomly oriented spin-cast
-films to better than 20 %, while the conventional formula errs by more than
-tenfold.
+empty; near half filling it can report tens of charges where at most one
+fits. Ma et al. (2026) derived the exact Q1D tight-binding inversion and
+re-analysed published PBTTT and PBFDO data, cutting conventionally extracted
+densities by factors that reach an order of magnitude and beyond in the most
+highly doped regime. `hallcheck` wraps that inversion into a checker: it
+takes a Hall record and returns conventional and Q1D estimates side by side,
+an applicability-gated verdict, and the corrected density with full
+provenance.
 
-`hallcheck` turns that model into an out-of-the-box checker. Given a Hall
-coefficient from the literature or from your own measurement — optionally
-with conductivity and structural parameters — it returns the Q1D-corrected
-carrier density and mobility, the overestimation factor of the conventional
-formula, and a per-point reliability verdict (OK / NOTE / WARN / FAIL):
-whether the conventional result breaches the one-charge-per-monomer physical
-limit, whether the inversion is ill-conditioned near half filling, whether
-R_H has already changed sign. It is the Hall-record counterpart of
-[fetcheck](https://github.com/Yogi01X/fetcheck) (FET mobility check); both
-are **OECheck** criteria packages following a shared record/report schema
-(`SHARED_SCHEMA.md`, to be published with the host database).
+![Conventional vs Q1D carrier density](docs/figures/q1d_curve.png)
 
-## Quick start
+*(a) Conventional vs Q1D carrier density for PBTTT (site density
+n_ref = 9.91×10²⁰ cm⁻³): the estimates agree at low doping and diverge as
+the band fills; shaded bands mark where the conventional formula is reliable
+(<1.2× error), where the Q1D inversion is recommended (1.2–2×), and where it
+fails. Red markers: the four PBTTT devices of Ma et al. 2026 (V_G = −1.5 V),
+overestimated by 1.6–1.7× under the conventional formula. (b) Q1D analytic
+R_H(h) against exact 2D tight-binding numerics. Numeric agreement at
+selected model anchors does not establish applicability to every randomly
+oriented film, transport regime or material.*
 
-```bash
-pip install .            # numpy only; .[plot] / .[test] for extras
-hallcheck check          # 10 paper-value self-checks (all must PASS)
-```
+| where the density scale comes from | band filling in motion (animated) |
+|---|---|
+| ![monomer packing and Q1D band schematic](docs/figures/fig_band_schematic.svg) | ![conventional and Q1D density diverging as the band fills](docs/figures/anim_filling.gif) |
 
-## Usage
+*Left: the site density n_ref = 1/(abc) sets the one-charge-per-monomer
+scale; right: doping raises E_F along the Q1D band and the conventional
+estimate peels away from the Q1D density until it crosses the physical
+limit. Regenerate with `examples/make_readme_schematic.py` and
+`examples/make_readme_anim.py`.*
 
-```bash
-hallcheck check        # self-tests: paper values + 2D numeric anchors
-hallcheck analyze --Rh 5.32e-9 --dRh 1.5e-10 --sigma 300 --polymer PBTTT
-hallcheck analyze --Rh 2.0e-9 --a 13.5 --b 3.7 --c 20.2   # custom structure
-hallcheck analyze --Rh 5.32e-9 --polymer PBTTT --check2d --ratio 0.2
-hallcheck batch examples/demo_literature.csv --polymer PBTTT \
-        -o examples/demo_literature_out.csv
+## Install and run
+
+Python >=3.9, NumPy >=1.21. Matplotlib is optional.
+
+```shell
+python -m pip install .
+hallcheck check
+hallcheck assess examples/record.json -o report.json
+hallcheck analyze --Rh 5.32e-9 --polymer PBTTT
+hallcheck batch examples/demo_literature.csv --polymer PBTTT -o results.csv
 hallcheck curve --polymer PBTTT -o q1d_curve.png
 ```
 
-Units: R_H in m³/C (multiply cm³/C values by 10⁻⁶); σ in S/cm; a, b, c in Å
-from GIWAXS / crystal structure. Negative R_H: `--Rh=-5e-10`. Detailed notes:
-[docs/USAGE.md](docs/USAGE.md).
+`analyze` is a conditional model calculation, not database certification.
+For database use prefer JSON `assess` or Python `assess_record`. CSV batch
+keeps candidate estimates but does not recommend them unless applicability is
+supplied with --carrier-type, --transport-regime and --band-model.
+A bad row is isolated. Negative values use `--Rh=-5e-10`.
+Exit status 1 indicates invalid batch inputs; 2 indicates invocation errors.
 
 ```python
 from hallcheck import assess_record
-report = assess_record(record)   # schema: src/hallcheck/record.py
+report = assess_record(record)
 ```
 
-The report follows the OECheck shared schema: `package{name, version}`,
-`extracted{n_q1d_cm3, overestimation_factor, ...}`, `checks[]` (H1 …),
-a record-level verdict (PASS / CAUTION / UNRELIABLE / INSUFFICIENT DATA),
-and a `corrected` block carrying the Q1D density with method provenance.
+## Model and applicability
 
-## Model (paper Eqs. 1–4)
+With site density n_ref=1/(abc), C=pi/(2*n_ref*q), the reference hole-band
+inversion is x=atan2(C,RH), n=2*n_ref*x/pi. The electron convention reverses
+the reference Hall sign. Supply carrier_type (hole/electron), transport_regime
+(metallic/near_metallic), and band_model=q1d_single_band, with evidence, before
+a result becomes eligible for recommendation. Hopping and incompatible
+multiband models are outside this adapter. Above-half continuation needs
+explicit allow_above_half=true.
 
-$$\epsilon(k_x,k_y) = -2t_x\cos(k_xa) - 2t_y\cos(k_yb), \qquad t_x \gg t_y$$
+A negative Hall coefficient is not intrinsically unreliable. One charge per
+reference site denotes half filling in this model; it is not a universal
+material upper bound. A separate max_charge_per_site option is allowed when
+independently justified for the material.
 
-$$R_H = \frac{1}{nq}\,f, \quad f = \frac{x}{\tan x}, \quad x = k_Fa,
-\qquad k_F = \frac{\pi b c}{2}\,n_{3D}$$
+At RH=0 the conventional 1/(q*RH) estimate is undefined, but Q1D gives n=n_ref.
+The derivative |dn/dRH|=1/[q*(RH^2+C^2)] remains finite. Hall-sign resolution,
+background offsets, model choice and structural uncertainty must be assessed
+separately; the Q1D inverse does not mathematically diverge at zero Hall.
 
-With site density n_ref = 1/(abc) (one charge per monomer):
+Input RH: m^3/C; sigma: S/cm; a,b,c: angstrom. Density reports use cm^-3.
+m^3/C to cm^3/C multiplies by 1e6. PBTTT parameters are an explicit preset,
+not a default material assumption. Custom 2D calculations use the same a,b,c
+and reject inconsistent density or targets outside the sampled branch.
 
-$$x = \arctan\!\Big(\frac{\pi}{2 n_{\rm ref} q R_H}\Big) \;(+\pi \text{ if } R_H<0),
-\qquad n = \frac{2 n_{\rm ref}}{\pi} x, \qquad \mu = \frac{\sigma}{nq}$$
+## Uncertainty and provenance
 
-Limits: x→0 recovers the conventional formula; x→π/2 is half filling where
-R_H changes sign; uncertainty propagation
-|dn/dR_H| = 1/[q(R_H² + C²)], C = π/(2n_ref q).
+Optional dRH_m3_C, structure_uncertainty_A (a,b,c), or dn_ref_cm3 propagate
+independent first-order components. Missing uncertainty is recorded as missing,
+not set to zero. Structural and RH contributions are retained separately.
+Covariance, model discrepancy and systematic experimental uncertainties are
+not inferred. dsigma_S_cm contributes to mobility uncertainty when supplied.
 
-## Validation
+See [SHARED_SCHEMA.md](SHARED_SCHEMA.md) and bundled JSON schemas. Reports retain
+original values, all estimates, stable check IDs, rule targets, package/ruleset
+versions, configuration and an input hash. A conventional-extraction FAIL
+does not invalidate the measured Hall voltage.
 
-`hallcheck check` reproduces the paper's values (site density
-9.91×10²⁰ cm⁻³; R_H = 5.32×10⁻⁹ m³/C → n = 6.80×10²⁰ cm⁻³; saturation at
-9.64×10²⁰ cm⁻³) and numeric anchors (2D model → Q1D at strong anisotropy,
-0.00 % deviation; isotropic 2D inversion < 20 %; Drude limit). Same battery
-as `tests/test_hall.py`:
+The oecheck.checks entry point exposes hallcheck.plugin:plugin. The optional
+OECheck host discovers independent installed check packages by technique.
+Adding a new check does not require editing hallcheck.
 
-```bash
-hallcheck check                 # or: python tests/test_hall.py / pytest tests/
+## Migration and validation
+
+0.2 requires explicit scientific applicability for database recommendations.
+Unverified original values never populate corrected. Density unit is now
+cm^-3 (previously ambiguous cm3), check IDs are stable names rather than
+position-dependent H1/H2, and verdicts distinguish invalid, missing and
+not-applicable records. Full detail: [CHANGELOG.md](CHANGELOG.md).
+
+```shell
+python -m pip install ".[test]"
+python -m pytest tests -q
 ```
 
-## Checked against
+Tests cover paper-value anchors, model limits, zero Hall, non-finite input,
+sign conventions, structure uncertainty, custom 2D geometry, strict schema
+and batch isolation. examples/record.json is a single reported-value anchor;
+illustrative entries in demo_literature.csv are not independent measured datasets.
+Independent multi-condition raw-data validation remains future work.
 
-- **The paper's own devices.** `hallcheck check` reproduces the values
-  reported for electrochemically doped PBTTT in Ma et al. 2026: site density
-  9.91×10²⁰ cm⁻³ (crystal-structure refs 4, 20, 23 of the paper),
-  R_H = 5.32×10⁻⁹ m³/C → n = 6.80×10²⁰ cm⁻³ at V_G = −1.5 V, and the
-  half-filling saturation density 9.64×10²⁰ cm⁻³. The four devices
-  (M1⊥, M3⊥, M1∥, M3∥ at V_G = −1.5 V) all return **FAIL** under the
-  conventional formula (>1 charge/monomer) and 0.66–0.69 charges/monomer
-  under the Q1D inversion — see `examples/demo_literature_out.csv`.
-- **Literature re-analysed in the paper.** The Q1D framework was applied in
-  Ma et al. 2026 to literature Hall data of PBTTT (Wood et al., *Phys. Rev.
-  Materials*, 2023) and PBFDO (Tang et al., *Nature* 611, 271, 2022),
-  bringing Hall-derived densities into agreement with independent
-  measurements; in the Q1D analysis the M3∥ device reaches a peak mobility
-  of 17.9 cm² V⁻¹ s⁻¹ ([Ma et al. 2026](https://doi.org/10.1126/sciadv.aej6501),
-  abstract and main text).
-- **Numeric anchors.** Exact 2D tight-binding numerics regress onto the Q1D
-  curve at strong anisotropy (0.00 % deviation) and stay within 20 % in the
-  isotropic limit, versus >1000 % for the conventional formula — both
-  anchors are part of `hallcheck check`.
-
-## Scope and caveats
-
-- **Applicable**: Hall data of highly doped, (near-)metallic conducting
-  polymers; randomly oriented spin-cast films (isotropic-limit deviation
-  < 20 %); electrochemical, chemical and self-doping systems (paper Fig. 4).
-- **Use with caution / not applicable**: hopping-dominated, strongly
-  thermally activated transport (e.g. low-doped P3HT — a stated model
-  boundary in the paper); multi-band or bipolar conduction; near
-  R_H ≈ 0 the inversion is extremely sensitive to R_H errors (the tool
-  reports propagated dn and issues WARN).
-- Structural-parameter uncertainty propagates directly into n_ref; verify
-  against GIWAXS data.
-- The model describes R_H without a relaxation-time assumption; the Seebeck
-  sign requires τ ∝ E^1.5 — this tool does not invert Seebeck data.
-
-## Built-in material parameters
-
-| Material | a (Å) | b (Å) | c (Å) | n_ref (cm⁻³) | Source |
-|---|---|---|---|---|---|
-| PBTTT | 13.5 | 3.7 | 20.2 | 9.91×10²⁰ | Ma et al. Sci. Adv. 2026 (refs 4, 20, 23) |
-
-Other materials: pass `--a/--b/--c` or `--nmax` (or `hall.structure_A` /
-`analysis_options.n_ref_cm3` in records).
-
-## Acknowledgements
-
-Developed with support from the **Bohr platform** (DeepPotential).
-
-## License & citation
-
-MIT (see LICENSE). If you use `hallcheck`, cite Ma et al., *Sci. Adv.* 12,
-eaej6501 (2026), [DOI 10.1126/sciadv.aej6501](https://doi.org/10.1126/sciadv.aej6501).
+[CONTRIBUTING.md](CONTRIBUTING.md) describes scientific and code contributions.
+License: MIT. Cite software via CITATION.cff and the framework paper separately.
+Developed with support from the Bohr platform (DeepPotential).

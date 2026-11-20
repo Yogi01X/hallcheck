@@ -7,7 +7,9 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+import os
+if not os.environ.get("OECHECK_TEST_INSTALLED"):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from hallcheck import (assess, site_density, n_q1d, RH_from_n,  # noqa: E402
                        model, assess_record)
 from hallcheck.selfcheck import run_checks  # noqa: E402
@@ -26,10 +28,10 @@ def test_low_filling_ok():
     assert r["flags"][0][0] == "OK"
 
 
-def test_sign_change_fails():
+def test_sign_change_requires_branch_justification():
     n_ref = site_density(13.5, 3.7, 20.2)
     r = assess(-5e-10, n_ref)
-    assert any(sev == "FAIL" for sev, _ in r["flags"])
+    assert any(sev == "WARN" for sev, _ in r["flags"])
     assert r["overestimation"] != r["overestimation"]  # NaN
 
 
@@ -56,14 +58,14 @@ def test_record_api_corrected_envelope():
                      "method": "conventional_RH"},
         "hall": {"RH_m3_C": 5.32e-9, "dRH_m3_C": 1.5e-10,
                  "sigma_S_cm": 300.0},
-        "analysis_options": {"material_preset": "PBTTT"},
+        "analysis_options": {"material_preset": "PBTTT", "carrier_type": "hole",
+                             "transport_regime": "near_metallic", "band_model": "q1d_single_band"},
     }
     report = assess_record(record)
     assert report["package"]["name"] == "hallcheck"
-    # the paper's M1-perp point sits in the band-filling regime: the
-    # conventional extraction fails the 1-charge/monomer limit -> UNRELIABLE
-    assert report["verdict"] == "UNRELIABLE"
-    assert report["corrected"]["unit"] == "cm3"
+    # Method disagreement is conditional; it does not invalidate the measurement.
+    assert report["verdict"] == "CAUTION"
+    assert report["corrected"]["unit"] == "cm^-3"
     assert report["corrected"]["method"] == "Q1D_inversion"
     assert 6.4e20 < report["corrected"]["value"] < 7.2e20
     assert all(c["flag"] in ("OK", "NOTE", "WARN", "FAIL")

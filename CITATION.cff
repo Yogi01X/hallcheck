@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Cite this software separately from its scientific framework papers."
+type: software
+title: "hallcheck: Q1D Hall carrier-density checks (OECheck family)"
+version: 0.2.0
+authors:
+  - family-names: Gao
+    given-names: Yongyi
+  - name: "OECheck contributors"
+repository-code: "https://github.com/Yogi01X/hallcheck"
+license: MIT
+keywords:
+  - Hall effect
+  - carrier density
+  - conducting polymers
+  - tight-binding model
+  - data reliability
+

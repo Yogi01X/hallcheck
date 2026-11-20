@@ -1,0 +1,21 @@
+# Changelog
+
+## 0.2.0 — 2026-11-20 (local development revision)
+
+- Add explicit carrier/sign convention, Q1D model and transport applicability gates.
+- Support finite Q1D density at zero Hall; conventional density becomes null in reports.
+- Correct the zero-Hall conditioning explanation and Hall unit conversion.
+- Validate finite scalars, positive structure and nonnegative uncertainties.
+- Add structural and RH uncertainty components; expose absent terms explicitly.
+- Use custom geometry consistently in 2D calculation/inversion; refuse clipping.
+- Remove the global NumPy namespace mutation.
+- Retain original values and versioned multiple-estimate report semantics.
+- Add stable rule IDs, schema resources, JSON assess CLI and plugin entry point.
+- Isolate invalid batch rows and provide self-contained input/validation examples.
+
+Breaking semantics: carrier density unit is cm^-3, not cm3. Negative Hall sign
+is not an unconditional failure. Model applicability is required for corrected.
+Record-level checks no longer use position-dependent H1/H2 IDs. Verdicts add
+INVALID DATA, NOT APPLICABLE and ERROR. Existing analyze/batch are conditional
+calculations; JSON assess is the preferred database interface.
+

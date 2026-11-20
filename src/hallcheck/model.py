@@ -35,8 +35,8 @@ C = pi/(2 n_ref q).
 Robustness (paper Suppl. Disc. 3, numerically verified here): at
 t_y/t_x = 1:5 the analytic Q1D result is essentially exact; even for the
 fully isotropic 2D model the inverted n deviates from Q1D by < 20% while
-the conventional formula errs by > 1000%. Hence the model also applies to
-spin-cast, randomly oriented films.
+the conventional formula can differ substantially. These selected numerical
+anchors do not establish applicability to arbitrary films or transport regimes.
 
 Units: R_H in m^3/C (1 m^3/C = 1e6 cm^3/C); sigma in S/cm; structure
 lengths a, b, c in Angstrom; n in m^-3 internally, cm^-3 in reports.
@@ -48,9 +48,12 @@ import math
 
 import numpy as np
 
+from ._report import number
+
 # numpy 2.x: np.trapezoid; 1.x: np.trapz
-if not hasattr(np, "trapezoid"):
-    np.trapezoid = np.trapz
+_trapezoid = getattr(np, "trapezoid", None)
+if _trapezoid is None:
+    _trapezoid = np.trapz
 
 E_CHARGE = 1.602176634e-19   # C
 HBAR = 1.054571817e-34       # J s
@@ -69,22 +72,19 @@ PRESETS = {
 
 def site_density(a_A, b_A, c_A):
     """n_ref = 1/(a*b*c) in m^-3 (one charge per monomer)."""
+    a_A, b_A, c_A = (number(v, n, positive=True) for v, n in
+                       ((a_A, "a_A"), (b_A, "b_A"), (c_A, "c_A")))
     return 1.0 / (a_A * b_A * c_A * 1e-30)
 
 
 def C_const(n_ref):
     """Inversion constant C = pi/(2 n_ref q) in m^3/C."""
-    return math.pi / (2.0 * n_ref * E_CHARGE)
+    return math.pi / (2.0 * number(n_ref, "n_ref", positive=True) * E_CHARGE)
 
 
 def x_from_RH(RH, n_ref):
     """Dimensionless Fermi wavevector x = k_F a in (0, pi) from R_H."""
-    if RH == 0:
-        return math.pi / 2.0
-    x = math.atan(C_const(n_ref) / RH)
-    if RH < 0:           # branch above half filling (n-type Hall)
-        x += math.pi
-    return x
+    return math.atan2(C_const(n_ref), number(RH, "RH"))
 
 
 def n_q1d(RH, n_ref):
@@ -94,129 +94,107 @@ def n_q1d(RH, n_ref):
 
 def RH_from_n(n, n_ref):
     """Forward: n -> R_H (m^3/C). n in (0, 2 n_ref)."""
+    n_ref = number(n_ref, "n_ref", positive=True)
+    n = number(n, "n", positive=True)
+    if n >= 2 * n_ref:
+        raise ValueError("n must lie inside the single-band interval (0, 2*n_ref)")
     x = math.pi * n / (2.0 * n_ref)
+    if n == n_ref:
+        return 0.0
     return math.pi / (2.0 * n_ref * E_CHARGE * math.tan(x))
 
 
 def n_conv(RH):
     """Conventional formula n = 1/(q |R_H|)."""
-    return 1.0 / (E_CHARGE * abs(RH))
+    RH = number(RH, "RH")
+    return 1.0 / (E_CHARGE * abs(RH)) if RH != 0 else math.inf
 
 
 def filling_factor(x):
     """f = x/tan(x)."""
+    if x == 0:
+        return 1.0
+    if x == math.pi / 2:
+        return 0.0
     return x / math.tan(x)
 
 
 def dn_dRH(RH, n_ref):
     """|dn/dR_H| = 1/(q (R_H^2 + C^2)) for uncertainty propagation."""
+    RH = number(RH, "RH")
     C = C_const(n_ref)
     return 1.0 / (E_CHARGE * (RH * RH + C * C))
 
 
 def mobility(sigma_Scm, n_m3):
     """mu = sigma/(n q) in cm^2 V^-1 s^-1."""
-    sigma_SI = sigma_Scm * 100.0
+    sigma_SI = number(sigma_Scm, "sigma_Scm", nonnegative=True) * 100.0
+    n_m3 = number(n_m3, "n_m3", positive=True)
     return sigma_SI / (n_m3 * E_CHARGE) * 1e4
 
 
 def resolve_n_ref(a=None, b=None, c=None, n_ref_cm3=None, preset=None):
     """Resolve the site density from CLI/database-style inputs.
 
-    Priority: n_ref_cm3 > preset > (a, b, c). Returns n_ref in m^-3.
+    Priority: n_ref_cm3 > explicit (a, b, c) > preset. Returns SI density.
     """
-    if n_ref_cm3:
-        return n_ref_cm3 * 1e6
+    if n_ref_cm3 is not None:
+        return number(n_ref_cm3, "n_ref_cm3", positive=True) * 1e6
+    if any(v is not None for v in (a, b, c)):
+        if any(v is None for v in (a, b, c)):
+            raise ValueError("provide all three structure parameters")
+        return site_density(a, b, c)
     if preset:
         p = PRESETS[preset.upper()]
         return site_density(p["a"], p["b"], p["c"])
-    if a and b and c:
-        return site_density(a, b, c)
     raise ValueError("need preset, a/b/c, or n_ref_cm3 to set the site density")
 
 
 # ============================ reliability assessment =======================
 
 def assess(RH, n_ref, dRH=None, sigma=None, label=""):
-    """Q1D re-extraction + reliability flags for one (R_H[, sigma]) point.
+    """Conditional hole-band calculation, not a material-applicability verdict.
 
-    Returns a dict with extracted quantities and `flags`, a list of
-    (severity, message) with severity in the OECheck vocabulary
-    OK / NOTE / WARN / FAIL.
+    Use assess_record for carrier convention, model applicability and stable IDs.
+    RH=0 has finite Q1D density; the conventional estimate is undefined.
     """
+    RH = number(RH, "RH")
+    n_ref = number(n_ref, "n_ref", positive=True)
+    if dRH is not None:
+        dRH = number(dRH, "dRH", nonnegative=True)
     x = x_from_RH(RH, n_ref)
     f = filling_factor(x)
     n = n_q1d(RH, n_ref)
     nc = n_conv(RH)
-    h = n / n_ref                      # charges per monomer (1 = half filling)
-    over = 1.0 / f                     # conventional overestimation = tan(x)/x
-
+    h = n / n_ref
+    over = nc / n if RH >= 0 else math.nan
     r = dict(label=label, RH=RH, x=x, f=f, n_q1d=n, n_conv=nc,
              filling=h, overestimation=over, flags=[])
-
     if dRH is not None:
         r["dn"] = dn_dRH(RH, n_ref) * dRH
         r["rel_dn"] = r["dn"] / n
-
     if sigma is not None:
         r["mu_q1d"] = mobility(sigma, n)
-        r["mu_conv"] = mobility(sigma, nc)
-
+        r["mu_conv"] = 0.0 if RH == 0 else mobility(sigma, nc)
     flags = r["flags"]
     if RH < 0:
-        # sign-change region: the conventional formula is inapplicable
-        r["overestimation"] = float("nan")
-        flags.append(("FAIL",
-                      "R_H<0: above half filling (Q1D gives %.2f charges/monomer), "
-                      "n-type Hall observed. Conventional n=1/(q|RH|)=%.2e cm^-3 "
-                      "corresponds to %.1f charges/monomer - unphysical"
-                      % (h, nc / 1e6, nc / n_ref)))
+        flags.append(("WARN", "Signed hole-band continuation above half filling; "
+                      "requires an explicit carrier convention and branch justification."))
+    elif RH == 0:
+        flags.append(("FAIL", "Conventional 1/(q RH) is undefined; Q1D n=n_ref remains finite."))
+    elif over >= 2:
+        flags.append(("FAIL", "Conventional density differs by %.2fx under the Q1D assumption." % over))
+    elif over >= 1.2:
+        flags.append(("WARN", "Conventional density differs by %.2fx under the Q1D assumption." % over))
+    elif over >= 1.05:
+        flags.append(("NOTE", "Conventional density differs by %.1f%%." % ((over-1)*100)))
     else:
-        # 1) does the conventional formula exceed the 1 charge/monomer limit?
-        if nc > n_ref:
-            flags.append(("FAIL",
-                          "conventional n=1/(qRH) gives %.2e cm^-3 (%.2f "
-                          "charges/monomer), above the site-density limit of 1 "
-                          "charge/monomer - unphysical, Q1D correction required"
-                          % (nc / 1e6, nc / n_ref)))
-        # 2) magnitude of the conventional-formula error
-        if over >= 2.0:
-            flags.append(("FAIL",
-                          "conventional formula overestimates n by %.1fx "
-                          "(filling factor f=%.3f, near half filling)"
-                          % (over, f)))
-        elif over >= 1.2:
-            flags.append(("WARN",
-                          "conventional formula overestimates n by %.1fx "
-                          "(f=%.3f); doping is in the band-filling regime, "
-                          "use Q1D extraction" % (over, f)))
-        elif over >= 1.05:
-            flags.append(("NOTE",
-                          "conventional formula overestimates by %.0f%%, at "
-                          "the acceptable margin (f=%.3f)"
-                          % ((over - 1) * 100, f)))
-        else:
-            flags.append(("OK",
-                          "low-filling regime (f=%.3f); Q1D reduces to the "
-                          "conventional formula, original extraction reliable"
-                          % f))
+        flags.append(("OK", "Low filling: conventional and Q1D values agree within 5%."))
     if 0.8 <= h <= 1.2:
-        flags.append(("NOTE",
-                      "carrier density near half filling (%.2f charges/monomer); "
-                      "R_H is close to zero and the inversion is extremely "
-                      "sensitive to R_H errors" % h))
-    # 3) ill-conditioned inversion
-    if dRH is not None and r.get("rel_dn", 0) > 0.5:
-        flags.append(("WARN",
-                      "relative uncertainty %.0f%% > 50%% for the given dRH; "
-                      "not usable for quantitative density"
-                      % (r["rel_dn"] * 100)))
-    # 4) physical consistency: n cannot exceed 2 charges/monomer (full band)
-    if h >= 2.0:
-        flags.append(("FAIL",
-                      "inverted density reaches the full-band limit (2 "
-                      "charges/monomer); data or structural parameters are "
-                      "likely wrong"))
+        flags.append(("NOTE", "Near half filling: check Hall sign/background and structural uncertainty; "
+                      "Q1D inversion derivative is finite at RH=0."))
+    if dRH is not None and r["rel_dn"] > 0.5:
+        flags.append(("WARN", "RH contribution to relative density uncertainty exceeds 50%."))
     return r
 
 
@@ -239,6 +217,14 @@ def RH_2D_numeric(hole_filling, ty_over_tx, a_A=13.5, b_A=3.7, c_A=20.2,
       - Q1D limit (t_y/t_x -> 0): exact R_H = (1/(nq)) k_F a/tan(k_F a);
       - isotropic low filling: exact free-electron R_H = -1/(n e) (Drude).
     """
+    site_density(a_A, b_A, c_A)
+    hole_filling = number(hole_filling, "hole_filling")
+    ty_over_tx = number(ty_over_tx, "ty_over_tx", positive=True)
+    tx_eV = number(tx_eV, "tx_eV", positive=True)
+    if not isinstance(nk, int) or isinstance(nk, bool) or nk < 101:
+        raise ValueError("nk must be an integer >=101")
+    if hole_filling == 1:
+        return 0.0  # particle-hole symmetry
     a, b, c = a_A * 1e-10, b_A * 1e-10, c_A * 1e-10
     tx = tx_eV * E_CHARGE
     ty = ty_over_tx * tx
@@ -253,7 +239,7 @@ def RH_2D_numeric(hole_filling, ty_over_tx, a_A=13.5, b_A=3.7, c_A=20.2,
         frac = np.where(u <= -1.0, 1.0,
                         np.where(u >= 1.0, 0.0,
                                  np.arccos(np.clip(u, -1, 1)) / np.pi))
-        return 2.0 * np.trapezoid(frac, kx1) / (2.0 * np.pi / a)
+        return 2.0 * _trapezoid(frac, kx1) / (2.0 * np.pi / a)
 
     lo, hi = -2.0 * (tx + ty), 2.0 * (tx + ty)
     for _ in range(100):
@@ -274,9 +260,9 @@ def RH_2D_numeric(hole_filling, ty_over_tx, a_A=13.5, b_A=3.7, c_A=20.2,
     th = np.linspace(t1, t2, nk)
     cos_kxa = np.clip(-(EF + 2.0 * ty * np.sin(th)) / (2.0 * tx), -1.0, 1.0)
     sin_kxa = np.sqrt(np.maximum(1.0 - cos_kxa ** 2, 0.0))
-    X = (8.0 * tx * a / (b * HBAR ** 2)) * np.trapezoid(sin_kxa, th)
+    X = (8.0 * tx * a / (b * HBAR ** 2)) * _trapezoid(sin_kxa, th)
     J1 = (16.0 * tx * ty * a * b / HBAR ** 2) * \
-        np.trapezoid(sin_kxa * np.sin(th), th)
+        _trapezoid(sin_kxa * np.sin(th), th)
 
     # phi integral: v = cos(kx* a) = sin(phi)
     v0 = -(EF + 2.0 * ty) / (2.0 * tx)
@@ -288,9 +274,9 @@ def RH_2D_numeric(hole_filling, ty_over_tx, a_A=13.5, b_A=3.7, c_A=20.2,
     ph = np.linspace(p1, p2, nk)
     cos_kyb = np.clip(-(EF + 2.0 * tx * np.sin(ph)) / (2.0 * ty), -1.0, 1.0)
     sin_kyb = np.sqrt(np.maximum(1.0 - cos_kyb ** 2, 0.0))
-    Y = (8.0 * ty * b / (a * HBAR ** 2)) * np.trapezoid(sin_kyb, ph)
+    Y = (8.0 * ty * b / (a * HBAR ** 2)) * _trapezoid(sin_kyb, ph)
     J2 = (16.0 * tx * ty * a * b / HBAR ** 2) * \
-        np.trapezoid(sin_kyb * np.sin(ph), ph)
+        _trapezoid(sin_kyb * np.sin(ph), ph)
 
     # Assembly (consistent with SM Eqs. 8-12; the spin factor 2 enters
     # sxx, syy while the sxy kernel (J1+J2) already matches SM Eq. 10,
@@ -303,20 +289,26 @@ def RH_2D_numeric(hole_filling, ty_over_tx, a_A=13.5, b_A=3.7, c_A=20.2,
 
 def n_2d_inversion(RH_target, ty_over_tx, n_ref, a_A=13.5, b_A=3.7,
                    c_A=20.2, h_grid=None):
-    """Numerically invert n for general t_y/t_x (interpolate R_H(h))."""
+    """Invert a sampled 2D branch without extrapolation or silent endpoint clipping."""
+    RH_target = number(RH_target, "RH_target")
+    lattice_density = site_density(a_A, b_A, c_A)
+    if not math.isclose(number(n_ref, "n_ref", positive=True), lattice_density, rel_tol=1e-8):
+        raise ValueError("2D site density must agree with the supplied a,b,c")
+    if RH_target == 0:
+        return float(n_ref)
     if h_grid is None:
-        h_grid = np.linspace(0.02, 1.98, 99)
-    vals = np.array([RH_2D_numeric(h, ty_over_tx, a_A, b_A, c_A)
-                     for h in h_grid])
-    # R_H(h) decreases monotonically to 0 on (0,1), then increases (neg.)
-    if RH_target > 0:
-        m = h_grid < 1.0
-    else:
-        m = h_grid > 1.0
-    h_use, v_use = h_grid[m], vals[m]
-    order = np.argsort(v_use)
-    h_inv = np.interp(RH_target, v_use[order], h_use[order])
-    return h_inv * n_ref
+        h_grid = np.r_[np.linspace(0.002, 0.998, 150), np.linspace(1.002, 1.998, 150)]
+    h_grid = np.asarray(h_grid, dtype=float)
+    if h_grid.ndim != 1 or np.any(~np.isfinite(h_grid)) or np.any((h_grid <= 0) | (h_grid >= 2)):
+        raise ValueError("h_grid must be finite and inside (0,2)")
+    h_use = h_grid[h_grid < 1 if RH_target > 0 else h_grid > 1]
+    vals = np.array([RH_2D_numeric(h, ty_over_tx, a_A, b_A, c_A) for h in h_use])
+    good = np.isfinite(vals)
+    h_use, vals = h_use[good], vals[good]
+    order = np.argsort(vals)
+    if len(vals) < 2 or not min(vals) <= RH_target <= max(vals):
+        raise ValueError("RH_target outside the sampled 2D branch; refine or extend h_grid")
+    return float(np.interp(RH_target, vals[order], h_use[order]) * n_ref)
 
 
 # ============================ report formatting ============================
@@ -327,7 +319,7 @@ def fmt_point(r, n_ref):
     if r["label"]:
         lines.append("sample / literature entry: %s" % r["label"])
     lines.append("  measured R_H     = %+.3e m^3/C  (%+.3e cm^3/C)"
-                 % (r["RH"], r["RH"] / 1e6))
+                 % (r["RH"], r["RH"] * 1e6))
     lines.append("  site density n_ref = %.3e cm^-3 (1 charge/monomer)"
                  % (n_ref / 1e6))
     lines.append("  --- conventional R_H = 1/(nq) ---")

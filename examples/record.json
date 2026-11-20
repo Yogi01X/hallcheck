@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "ma2026_M1perp_RH_point",
+  "source": {
+    "doi": "10.1126/sciadv.aej6501",
+    "location": "Main-text RH=5.32e-9 point used by the original self-check",
+    "type": "reported_point",
+    "limitations": "Single reported-value anchor; not an independent raw-data validation."
+  },
+  "measurement": {
+    "technique": "hall"
+  },
+  "hall": {
+    "RH_m3_C": 5.32e-9
+  },
+  "analysis_options": {
+    "material_preset": "PBTTT",
+    "carrier_type": "hole",
+    "transport_regime": "near_metallic",
+    "band_model": "q1d_single_band",
+    "model_evidence": "Assumptions of the cited PBTTT model; verify per new material."
+  }
+}
+
