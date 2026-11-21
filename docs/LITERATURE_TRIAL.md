@@ -109,3 +109,25 @@ hopping-screening conclusion. The gate refusal and the conditional
 calculation together partition the problem correctly: Q1D fixes band
 filling where the band is full; it does not claim to fix hopping
 screening where it is empty.
+
+## Human-review ergonomics and the surrounding ecosystem
+
+`examples/make_trial_dashboard.py` renders all nine reports into one
+self-contained page — [dashboard.html](literature_trial/dashboard.html) —
+with verdict badges, extracted numbers, flags, DOIs and a checkbox
+checklist per record (DOI resolves; numbers match the source; structure
+transcribed correctly; assumptions accepted; verdict consistent with
+flags). The verdict pipeline stays mechanical; the five human steps are
+reduced to ticking boxes on one page.
+
+Survey of adjacent projects (2026-11-21): the OFET-side ecosystem has
+literature databases and raw-data importers (OFET-Database, ofetdb_public,
+ofet_import/ivplot; see the fetcheck LITERATURE_TRIAL.md Round 4 section),
+but for Hall-effect transport data on conducting polymers no comparable
+criteria/QA tooling was found — the closest resources are the Apollo raw
+datasets behind the framework papers themselves. The main remaining gap
+on this side is the same one round 4 closed for fetcheck: a raw R_H(V_G)
+dataset from an independent group, which would allow a curve-level (not
+reported-point) trial of the Q1D inversion. The Apollo repository for the
+Ma et al. 2026 paper is the first place to check when its data files are
+published.
