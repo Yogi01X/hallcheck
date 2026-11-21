@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "guo2024_pdpp4t_fecl3_rt",
+  "source": {
+    "type": "reported_point",
+    "doi": "10.1103/PhysRevResearch.6.043180",
+    "location": "Guo et al. 2024 PRR 6, 043180, PDPP-4T:FeCl3 at room temperature: n_Hall = -1.8e21 cm^-3 (n-type domination, from Hall sign)",
+    "limitations": "Equivalent R_H = 1/(q n_Hall). No structural parameters (a, b, c) for PDPP-4T are given in the paper's accessible text, and none are supplied here; the record deliberately omits the material preset to test the applicability gate."
+  },
+  "measurement": {
+    "technique": "hall"
+  },
+  "hall": {
+    "RH_m3_C": -3.468e-9
+  },
+  "analysis_options": {
+    "carrier_type": "electron",
+    "transport_regime": "near_metallic",
+    "band_model": "q1d_single_band",
+    "model_evidence": "The paper attributes the room-temperature n-type Hall sign to semimetallic dual-channel transport - outside the single-band Q1D applicability."
+  }
+}

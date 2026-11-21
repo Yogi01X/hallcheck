@@ -47,3 +47,41 @@ Notes on the three cases:
   two frameworks address different aspects of Hall screening.
 - Kang 2016's n_conv here derives from σ and μ_H rather than a directly
   quoted density; provenance is stated in the record.
+
+## Round 2 — papers outside the framework citation network
+
+Independent set, added 2026-11-21. Selection criterion: the papers are
+absent from Zhang et al. 2025's full text and reference list (verified by
+text search) and come from author groups disjoint from both framework
+studies; the framework papers re-analysed the Wood-PBTTT and Tang-PBFDO
+datasets, not these. All three records are from
+Guo et al., *Phys. Rev. Research* 6, 043180 (2024),
+[DOI 10.1103/PhysRevResearch.6.043180](https://doi.org/10.1103/PhysRevResearch.6.043180)
+(CAS Institute of Microelectronics, Beijing), which reports FeCl₃-doped
+PBTTT and PDPP-4T with an independent XPS carrier-density cross-check.
+
+| record | system | conventional n (cm⁻³) | conv. charges/monomer | Q1D n (cm⁻³) | overestimation | verdict | independent reference |
+|---|---|---|---|---|---|---|---|
+| guo2024_pbttt_fecl3_regionB | PBTTT:FeCl₃, σ > 100 S/cm | 9.80×10²⁰ | 0.99 | 6.30×10²⁰ | 1.55× | CAUTION | XPS density ≈ 7.0×10²⁰: Q1D is 10 % below it, conventional 40 % above |
+| guo2024_pbttt_fecl3_regionC | PBTTT:FeCl₃, σ > 3000 S/cm (metallic) | 1.00×10²² | 10.1 | 9.51×10²⁰ | 10.5× | UNRELIABLE | XPS density ≈ 1×10²¹: Q1D is 5 % below it; μ_Q1D = 19.7 cm² V⁻¹ s⁻¹ vs the paper's own 21–30 cm² V⁻¹ s⁻¹ estimate at assumed n = 1×10²¹ |
+| guo2024_pdpp4t_fecl3_rt | PDPP-4T:FeCl₃, RT | −1.8×10²¹ (reported) | — | — | — | INSUFFICIENT DATA | no PDPP-4T structure parameters supplied → the applicability gate refuses to invert; the paper itself attributes the sign to semimetallic dual-channel transport, outside the single-band Q1D model |
+
+Two observations:
+
+- **Region B** (α = n_Hall/n_XPS = 1.3–1.5 in the paper): the Q1D
+  inversion lands at 6.3×10²⁰ cm⁻³, ten percent below the independent XPS
+  density, while the conventional value overshoots it by 40 %.
+- **Region C** (metallic, α > 10): the conventional density implies 10
+  charges per monomer; Q1D gives 0.96 charges/monomer — within 5 % of the
+  XPS value — and a corrected mobility of 19.7 cm² V⁻¹ s⁻¹, consistent
+  with the authors' independent estimate of 21–30 cm² V⁻¹ s⁻¹ under the
+  assumed half-filling density. This is an external, group-independent
+  cross-validation of the Q1D correction.
+
+Caveats: equivalent R_H is back-computed from the reported n_Hall
+(midpoint α = 1.4 for region B; order-of-magnitude 10²² for region C);
+σ is the paper's stated lower bound for region B. Guo et al. attribute
+the anomaly to semimetallic dual-channel compensation, a different
+mechanism from Q1D band filling — the agreement above does not adjudicate
+between the two mechanisms, it shows the Q1D map from R_H to density
+recovers the XPS values in the single-band regime.
