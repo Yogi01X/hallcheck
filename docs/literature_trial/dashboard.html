@@ -35,9 +35,9 @@ the pipeline deliberately does not automate.</p>
       <div class="head">
         <span class="badge" style="background:#E9A319">CAUTION</span>
         <span class="rid">guo2024_pbttt_fecl3_regionB</span>
-        <span class="doi">—</span>
+        <span class="doi"><a href="https://doi.org/10.1103/PhysRevResearch.6.043180">10.1103/PhysRevResearch.6.043180</a></span>
       </div>
-      <div class="sub"></div>
+      <div class="sub">Guo et al. 2024 PRR 6, 043180, PBTTT:FeCl3, region B (XPS doping n_XPS ~ 7e20 cm^-3, sigma &gt; 100 S/cm); reported Hall-to-XPS ratio alpha = 1.3-1.5</div>
       <div class="chips"><span class="chip"><b>n_q1d_cm3</b> 6.301e+20</span><span class="chip"><b>n_conv_cm3</b> 9.798e+20</span><span class="chip"><b>charges_per_site</b> 0.6358</span><span class="chip"><b>charges_per_monomer</b> 0.6358</span><span class="chip"><b>site_density_cm3</b> 9.911e+20</span><span class="chip"><b>filling_factor</b> 0.6431</span><span class="chip"><b>overestimation_factor</b> 1.555</span><span class="chip"><b>carrier_type</b> hole</span><span class="chip"><b>mu_q1d_cm2_Vs</b> 0.9905</span><span class="chip"><b>mu_conv_cm2_Vs</b> 0.637</span><span class="chip"><b>mu_uncertainty_cm2_Vs</b> None</span></div>
       <div class="flags"><span class="flag OK" title="Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability.">hall.model_applicability</span><span class="flag OK" title="Below-half branch under the supplied carrier convention.">hall.branch</span><span class="flag WARN" title="Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality.">hall.conventional_comparison</span><span class="flag NOTE" title="Uncertainty components are reported separately; absent uncertainty is not zero.">hall.uncertainty</span></div>
       <details>
@@ -47,7 +47,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
-        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>Source limitations</h4><p class="lim">Equivalent R_H = 1/(q n_Hall) back-computed from n_Hall = alpha * n_XPS with midpoint alpha = 1.4 (n_Hall ~ 9.8e20 cm^-3). sigma recorded as the paper's stated lower bound (100 S/cm).</p>
         
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>hall.model_applicability</b> — Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>hall.branch</b> — Below-half branch under the supplied carrier convention. <span class="target">[model_applicability]</span></li><li><span class="flag WARN">WARN</span> <b>hall.conventional_comparison</b> — Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality. <span class="target">[conventional_extraction]</span></li><li><span class="flag NOTE">NOTE</span> <b>hall.uncertainty</b> — Uncertainty components are reported separately; absent uncertainty is not zero. <span class="target">[model_estimate]</span></li></ul>
       </details>
@@ -57,9 +57,9 @@ the pipeline deliberately does not automate.</p>
       <div class="head">
         <span class="badge" style="background:#E64B35">UNRELIABLE</span>
         <span class="rid">guo2024_pbttt_fecl3_regionC</span>
-        <span class="doi">—</span>
+        <span class="doi"><a href="https://doi.org/10.1103/PhysRevResearch.6.043180">10.1103/PhysRevResearch.6.043180</a></span>
       </div>
-      <div class="sub"></div>
+      <div class="sub">Guo et al. 2024 PRR 6, 043180, PBTTT:FeCl3, highest doping (n_XPS ~ 1e21 cm^-3, sigma &gt; 3000 S/cm at RT); Hall anomaly alpha &gt; 10, n_Hall ~ 1e22 cm^-3</div>
       <div class="chips"><span class="chip"><b>n_q1d_cm3</b> 9.513e+20</span><span class="chip"><b>n_conv_cm3</b> 9.999e+21</span><span class="chip"><b>charges_per_site</b> 0.9599</span><span class="chip"><b>charges_per_monomer</b> 0.9599</span><span class="chip"><b>site_density_cm3</b> 9.911e+20</span><span class="chip"><b>filling_factor</b> 0.09514</span><span class="chip"><b>overestimation_factor</b> 10.51</span><span class="chip"><b>carrier_type</b> hole</span><span class="chip"><b>mu_q1d_cm2_Vs</b> 19.68</span><span class="chip"><b>mu_conv_cm2_Vs</b> 1.873</span><span class="chip"><b>mu_uncertainty_cm2_Vs</b> None</span></div>
       <div class="flags"><span class="flag OK" title="Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability.">hall.model_applicability</span><span class="flag OK" title="Below-half branch under the supplied carrier convention.">hall.branch</span><span class="flag FAIL" title="Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality.">hall.conventional_comparison</span><span class="flag NOTE" title="Uncertainty components are reported separately; absent uncertainty is not zero.">hall.uncertainty</span></div>
       <details>
@@ -69,7 +69,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
-        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>Source limitations</h4><p class="lim">Equivalent R_H = 1/(q n_Hall) back-computed from the paper's order-of-magnitude statement n_Hall ~ 1e22 cm^-3.</p>
         
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>hall.model_applicability</b> — Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>hall.branch</b> — Below-half branch under the supplied carrier convention. <span class="target">[model_applicability]</span></li><li><span class="flag FAIL">FAIL</span> <b>hall.conventional_comparison</b> — Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality. <span class="target">[conventional_extraction]</span></li><li><span class="flag NOTE">NOTE</span> <b>hall.uncertainty</b> — Uncertainty components are reported separately; absent uncertainty is not zero. <span class="target">[model_estimate]</span></li></ul>
       </details>
@@ -79,9 +79,9 @@ the pipeline deliberately does not automate.</p>
       <div class="head">
         <span class="badge" style="background:#5A7BB0">NOT APPLICABLE</span>
         <span class="rid">guo2024_pbttt_lowdoping_bps</span>
-        <span class="doi">—</span>
+        <span class="doi"><a href="https://doi.org/10.1103/PhysRevResearch.6.043180">10.1103/PhysRevResearch.6.043180</a></span>
       </div>
-      <div class="sub"></div>
+      <div class="sub">Guo et al. 2024 PRR 6, 043180, PBTTT:FeCl3 at low doping (n_XPS ~ 3e20 cm^-3, inset of Fig. 4c): n_Hall = -7e17 cm^-3 below T = 100 K (electron sign, attributed to bipolaron states)</div>
       <div class="chips"></div>
       <div class="flags"><span class="flag NOTE" title="Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability.">hall.model_applicability</span></div>
       <details>
@@ -91,7 +91,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
-        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>Source limitations</h4><p class="lim">Equivalent R_H = 1/(q n_Hall) from the reported Hall density. Low-temperature point where conduction 'almost disappears' below 100 K per the paper - thermally activated transport.</p>
         
         <h4>All checks</h4><ul class="checks"><li><span class="flag NOTE">NOTE</span> <b>hall.model_applicability</b> — Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability. <span class="target">[model_applicability]</span></li></ul>
       </details>
@@ -101,9 +101,9 @@ the pipeline deliberately does not automate.</p>
       <div class="head">
         <span class="badge" style="background:#8492A6">INSUFFICIENT DATA</span>
         <span class="rid">guo2024_pdpp4t_fecl3_rt</span>
-        <span class="doi">—</span>
+        <span class="doi"><a href="https://doi.org/10.1103/PhysRevResearch.6.043180">10.1103/PhysRevResearch.6.043180</a></span>
       </div>
-      <div class="sub"></div>
+      <div class="sub">Guo et al. 2024 PRR 6, 043180, PDPP-4T:FeCl3 at room temperature: n_Hall = -1.8e21 cm^-3 (n-type domination, from Hall sign)</div>
       <div class="chips"></div>
       <div class="flags"><span class="flag NOTE" title="Supply measured a,b,c, n_ref_cm3, or an explicit material preset.">hall.structure</span></div>
       <details>
@@ -113,7 +113,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
-        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>Source limitations</h4><p class="lim">Equivalent R_H = 1/(q n_Hall). No structural parameters (a, b, c) for PDPP-4T are given in the paper's accessible text, and none are supplied here; the record deliberately omits the material preset to test the applicability gate.</p>
         
         <h4>All checks</h4><ul class="checks"><li><span class="flag NOTE">NOTE</span> <b>hall.structure</b> — Supply measured a,b,c, n_ref_cm3, or an explicit material preset. <span class="target">[extraction_method]</span></li></ul>
       </details>
@@ -145,9 +145,9 @@ the pipeline deliberately does not automate.</p>
       <div class="head">
         <span class="badge" style="background:#5A7BB0">NOT APPLICABLE</span>
         <span class="rid">wang2012_p3ht_iongel_highest_doping</span>
-        <span class="doi">—</span>
+        <span class="doi"><a href="https://doi.org/10.1038/ncomms2213">10.1038/ncomms2213</a></span>
       </div>
-      <div class="sub"></div>
+      <div class="sub">Wang et al. 2012 Nat. Commun. 3, 1210 (U. Minnesota), ion-gel-gated P3HT at the highest doping: sigma = 83 S/cm, Hall mobility ~0.8 cm2/Vs, electrochemical hole density p ~ 8e20 cm^-3 = 0.2 holes per thiophene ring</div>
       <div class="chips"></div>
       <div class="flags"><span class="flag NOTE" title="Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability.">hall.model_applicability</span></div>
       <details>
@@ -157,7 +157,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
-        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>Source limitations</h4><p class="lim">Equivalent R_H = mu_H/sigma = 9.64e-3 cm3/C derived from the two reported numbers. Site density n_ref = 4.0e21 cm^-3 derived from the paper's own conversion (0.2 holes per thiophene ring at p = 8e20 cm^-3).</p>
         
         <h4>All checks</h4><ul class="checks"><li><span class="flag NOTE">NOTE</span> <b>hall.model_applicability</b> — Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability. <span class="target">[model_applicability]</span></li></ul>
       </details>
@@ -167,9 +167,9 @@ the pipeline deliberately does not automate.</p>
       <div class="head">
         <span class="badge" style="background:#8492A6">INSUFFICIENT DATA</span>
         <span class="rid">wang2018_ocvd_pedot_300C_faceon</span>
-        <span class="doi">—</span>
+        <span class="doi"><a href="https://doi.org/10.1126/sciadv.aat5780">10.1126/sciadv.aat5780</a></span>
       </div>
-      <div class="sub"></div>
+      <div class="sub">Wang et al. 2018 Sci. Adv. 4, eaat5780 (MIT), oCVD PEDOT, 300 C face-on film: Hall carrier density 2.73 (+-0.9)e21 cm^-3, Hall mobility 26.6 +- 9 cm2/Vs, conductivity 6259 S/cm</div>
       <div class="chips"></div>
       <div class="flags"><span class="flag NOTE" title="Supply measured a,b,c, n_ref_cm3, or an explicit material preset.">hall.structure</span></div>
       <details>
@@ -179,7 +179,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
-        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>Source limitations</h4><p class="lim">Equivalent R_H = 1/(q n_Hall) from the reported Hall density. No PEDOT structure parameters (a,b,c) or site density are supplied: the paper quotes a 'metallic polymers' density range (2-5)e21 cm^-3 but no unit-cell scale, and none is assumed here - the record deliberately omits them to exercise the applicability gate for a material outside the built-in presets.</p>
         
         <h4>All checks</h4><ul class="checks"><li><span class="flag NOTE">NOTE</span> <b>hall.structure</b> — Supply measured a,b,c, n_ref_cm3, or an explicit material preset. <span class="target">[extraction_method]</span></li></ul>
       </details>
