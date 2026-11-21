@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "wang2012_p3ht_iongel_highest_doping",
+  "source": {
+    "type": "reported_point",
+    "doi": "10.1038/ncomms2213",
+    "location": "Wang et al. 2012 Nat. Commun. 3, 1210 (U. Minnesota), ion-gel-gated P3HT at the highest doping: sigma = 83 S/cm, Hall mobility ~0.8 cm2/Vs, electrochemical hole density p ~ 8e20 cm^-3 = 0.2 holes per thiophene ring",
+    "limitations": "Equivalent R_H = mu_H/sigma = 9.64e-3 cm3/C derived from the two reported numbers. Site density n_ref = 4.0e21 cm^-3 derived from the paper's own conversion (0.2 holes per thiophene ring at p = 8e20 cm^-3)."
+  },
+  "measurement": {
+    "technique": "hall"
+  },
+  "hall": {
+    "RH_m3_C": 9.6386e-9,
+    "sigma_S_cm": 83.0
+  },
+  "analysis_options": {
+    "n_ref_cm3": 4.0e21,
+    "carrier_type": "hole",
+    "transport_regime": "hopping",
+    "band_model": "q1d_single_band",
+    "model_evidence": "The paper demonstrates variable-range-hopping conduction at all densities (no insulator-metal transition down to 1.5 K); the Q1D band-filling correction is a band-transport model, so transport_regime is set to hopping to test the applicability gate."
+  }
+}

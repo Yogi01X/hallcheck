@@ -1,0 +1,54 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "guo2024_pbttt_lowdoping_bps",
+  "source": {
+    "type": "reported_point",
+    "doi": "10.1103/PhysRevResearch.6.043180",
+    "location": "Guo et al. 2024 PRR 6, 043180, PBTTT:FeCl3 at low doping (n_XPS ~ 3e20 cm^-3, inset of Fig. 4c): n_Hall = -7e17 cm^-3 below T = 100 K (electron sign, attributed to bipolaron states)",
+    "limitations": "Equivalent R_H = 1/(q n_Hall) from the reported Hall density. Low-temperature point where conduction 'almost disappears' below 100 K per the paper - thermally activated transport."
+  },
+  "reported": null,
+  "package": {
+    "name": "hallcheck",
+    "version": "0.2.0",
+    "framework": "Ma 2026 sciadv.aej6501 Q1D"
+  },
+  "provenance": {
+    "input_sha256": "a29f09295e673e7274cabc5d703624c4e53f667ea9fc6fc340553b482f495bbe",
+    "ruleset_version": "0.2.0",
+    "configuration": {
+      "material_preset": "PBTTT",
+      "carrier_type": "electron",
+      "transport_regime": "hopping",
+      "band_model": "q1d_single_band",
+      "model_evidence": "The paper attributes the n-type sign to electrons in bipolaron states in a hopping regime; the Q1D single-band band-transport model is not applicable."
+    }
+  },
+  "input_validity": "VALID",
+  "applicability": "NOT_APPLICABLE",
+  "completeness": "PARTIAL",
+  "extracted": {},
+  "checks": [
+    {
+      "id": "hall.model_applicability",
+      "rule_version": "0.2.0",
+      "flag": "NOTE",
+      "target": "model_applicability",
+      "required": true,
+      "value": {
+        "carrier_type": "electron",
+        "transport_regime": "hopping",
+        "band_model": "q1d_single_band"
+      },
+      "detail": "Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability.",
+      "evidence": "10.1126/sciadv.aej6501"
+    }
+  ],
+  "estimates": [],
+  "recommended_estimate_id": null,
+  "corrected": null,
+  "errors": [],
+  "n_fail": 0,
+  "n_warn": 0,
+  "verdict": "NOT APPLICABLE"
+}

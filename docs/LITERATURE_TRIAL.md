@@ -85,3 +85,27 @@ the anomaly to semimetallic dual-channel compensation, a different
 mechanism from Q1D band filling — the agreement above does not adjudicate
 between the two mechanisms, it shows the Q1D map from R_H to density
 recovers the XPS values in the single-band regime.
+
+## Round 3 — applicability gates on independent data (2026-11-21)
+
+This round deliberately targets the model boundaries: three records that
+the pipeline should *refuse* for a specific, documented reason, plus one
+conditional calculation showing what the Q1D map itself says.
+
+| record | paper | system | tool response | why |
+|---|---|---|---|---|
+| wang2012_p3ht_iongel_highest_doping | Wang et al. 2012, *Nat. Commun.* 3, 1210, [DOI 10.1038/ncomms2213](https://doi.org/10.1038/ncomms2213) (U. Minnesota) | ion-gel-gated P3HT, σ = 83 S/cm, μ_Hall ≈ 0.8 cm² V⁻¹ s⁻¹, p = 8×10²⁰ cm⁻³ | NOT APPLICABLE | transport_regime = hopping (VRH at all densities, no IMT down to 1.5 K) — outside the Q1D band-transport scope |
+| wang2018_ocvd_pedot_300C_faceon | Wang et al. 2018, *Sci. Adv.* 4, eaat5780, [DOI 10.1126/sciadv.aat5780](https://doi.org/10.1126/sciadv.aat5780) (MIT) | oCVD PEDOT, n_Hall = 2.73×10²¹, μ_Hall = 26.6 cm² V⁻¹ s⁻¹, σ = 6259 S/cm | INSUFFICIENT DATA | no PEDOT structure parameters supplied and none assumed — the tool refuses to invert without a site-density scale |
+| guo2024_pbttt_lowdoping_bps | Guo et al. 2024, PRR 6, 043180 | PBTTT:FeCl₃ low doping, n_Hall = −7×10¹⁷ below 100 K | NOT APPLICABLE | electron sign from bipolaron states in a hopping regime (the paper: conduction nearly vanishes below 100 K) — outside the single-band model |
+
+The conditional calculation for the P3HT record (run with the paper's own
+site-density conversion, 0.2 holes/thiophene ring ↔ 4×10²¹ cm⁻³) shows
+what the Q1D map itself says: n_conv = 6.48×10²⁰ vs n_Q1D = 6.34×10²⁰,
+an overestimation of only 1.02×, with the flag "Low filling: conventional
+and Q1D values agree within 5 %". At 0.16 charges per monomer the
+band-filling correction is negligible — so the Hall anomaly the paper
+reports cannot be a band-filling artifact, consistent with its own
+hopping-screening conclusion. The gate refusal and the conditional
+calculation together partition the problem correctly: Q1D fixes band
+filling where the band is full; it does not claim to fix hopping
+screening where it is empty.
