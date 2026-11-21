@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>hallcheck · literature trial review board</title>
+<title>fetcheck · literature trial review board</title>
 <style>
  body { font-family: Arial, Helvetica, sans-serif; margin: 2rem auto; max-width: 60rem;
         padding: 0 1rem; color: #222; }
@@ -20,12 +20,13 @@
  .flag.OK { background: #00A08722; color: #007055; } .flag.NOTE { background: #8492A622; color: #4a5568; }
  .flag.WARN { background: #E9A31922; color: #8a6405; } .flag.FAIL { background: #E64B3522; color: #a02c1e; }
  details { margin-top: .4rem; } summary { cursor: pointer; font-size: .75rem; color: #345; }
+ img.qa { max-width: 100%; border: 1px solid #e3e6ea; border-radius: 4px; margin: .3rem 0; }
  h4 { font-size: .78rem; margin: .5rem 0 .2rem; } ul { margin: .1rem 0; padding-left: 1.1rem; }
  li { font-size: .72rem; margin: .12rem 0; } .lim { font-size: .74rem; color: #445; }
  .target { color: #889; font-size: .65rem; }
  input { transform: scale(.8); }
 </style></head><body>
-<h1>hallcheck · literature trial review board</h1>
+<h1>fetcheck · literature trial review board</h1>
 <p class="sub">Generated 2026-11-21 · 9 records · <span style="color:#E9A319">CAUTION 3</span> · <span style="color:#8492A6">INSUFFICIENT DATA 2</span> · <span style="color:#5A7BB0">NOT APPLICABLE 2</span> · <span style="color:#E64B35">UNRELIABLE 2</span></p>
 <p class="sub">Checkboxes are for the human pass: each unchecked item is a review step that
 the pipeline deliberately does not automate.</p>
@@ -47,6 +48,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>hall.model_applicability</b> — Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>hall.branch</b> — Below-half branch under the supplied carrier convention. <span class="target">[model_applicability]</span></li><li><span class="flag WARN">WARN</span> <b>hall.conventional_comparison</b> — Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality. <span class="target">[conventional_extraction]</span></li><li><span class="flag NOTE">NOTE</span> <b>hall.uncertainty</b> — Uncertainty components are reported separately; absent uncertainty is not zero. <span class="target">[model_estimate]</span></li></ul>
       </details>
     </div>
@@ -68,6 +70,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>hall.model_applicability</b> — Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>hall.branch</b> — Below-half branch under the supplied carrier convention. <span class="target">[model_applicability]</span></li><li><span class="flag FAIL">FAIL</span> <b>hall.conventional_comparison</b> — Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality. <span class="target">[conventional_extraction]</span></li><li><span class="flag NOTE">NOTE</span> <b>hall.uncertainty</b> — Uncertainty components are reported separately; absent uncertainty is not zero. <span class="target">[model_estimate]</span></li></ul>
       </details>
     </div>
@@ -89,6 +92,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag NOTE">NOTE</span> <b>hall.model_applicability</b> — Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability. <span class="target">[model_applicability]</span></li></ul>
       </details>
     </div>
@@ -110,6 +114,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag NOTE">NOTE</span> <b>hall.structure</b> — Supply measured a,b,c, n_ref_cm3, or an explicit material preset. <span class="target">[extraction_method]</span></li></ul>
       </details>
     </div>
@@ -131,6 +136,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>hall.model_applicability</b> — Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>hall.branch</b> — Below-half branch under the supplied carrier convention. <span class="target">[model_applicability]</span></li><li><span class="flag WARN">WARN</span> <b>hall.conventional_comparison</b> — Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality. <span class="target">[conventional_extraction]</span></li><li><span class="flag NOTE">NOTE</span> <b>hall.uncertainty</b> — Uncertainty components are reported separately; absent uncertainty is not zero. <span class="target">[model_estimate]</span></li></ul>
       </details>
     </div>
@@ -152,6 +158,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag NOTE">NOTE</span> <b>hall.model_applicability</b> — Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability. <span class="target">[model_applicability]</span></li></ul>
       </details>
     </div>
@@ -173,6 +180,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag NOTE">NOTE</span> <b>hall.structure</b> — Supply measured a,b,c, n_ref_cm3, or an explicit material preset. <span class="target">[extraction_method]</span></li></ul>
       </details>
     </div>
@@ -194,6 +202,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>hall.model_applicability</b> — Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>hall.branch</b> — Below-half branch under the supplied carrier convention. <span class="target">[model_applicability]</span></li><li><span class="flag FAIL">FAIL</span> <b>hall.conventional_comparison</b> — Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality. <span class="target">[conventional_extraction]</span></li><li><span class="flag NOTE">NOTE</span> <b>hall.uncertainty</b> — Uncertainty components are reported separately; absent uncertainty is not zero. <span class="target">[model_estimate]</span></li></ul>
       </details>
     </div>
@@ -215,6 +224,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>hall.model_applicability</b> — Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>hall.branch</b> — Below-half branch under the supplied carrier convention. <span class="target">[model_applicability]</span></li><li><span class="flag WARN">WARN</span> <b>hall.conventional_comparison</b> — Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality. <span class="target">[conventional_extraction]</span></li><li><span class="flag NOTE">NOTE</span> <b>hall.uncertainty</b> — Uncertainty components are reported separately; absent uncertainty is not zero. <span class="target">[model_estimate]</span></li></ul>
       </details>
     </div>
