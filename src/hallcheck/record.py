@@ -6,7 +6,7 @@ import math
 from . import model
 from ._report import report_for, add_check, estimate, finish, invalid, number
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 
 def _mapping(value, name):
     if value is None:

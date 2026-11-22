@@ -56,14 +56,18 @@ def test_electron_convention_is_not_automatic_failure():
 
 def test_unjustified_branch_not_recommended():
     r=sample();r["hall"]["RH_m3_C"]=-5e-10
-    assert assess_record(r)["corrected"] is None
+    report=assess_record(r)
+    assert report["corrected"] is None
+    assert all(not e["eligible"] for e in report["estimates"])
     r["analysis_options"]["allow_above_half"]=True
     assert assess_record(r)["corrected"] is not None
 
 def test_no_automatic_model_applicability():
     r=sample();r["analysis_options"].pop("transport_regime")
-    assert assess_record(r)["verdict"]=="INSUFFICIENT DATA"
-    assert assess_record(r)["corrected"] is None
+    report=assess_record(r)
+    assert report["verdict"]=="INSUFFICIENT DATA"
+    assert report["corrected"] is None
+    assert all(not e["eligible"] for e in report["estimates"])
     r["analysis_options"]["transport_regime"]="hopping"
     assert assess_record(r)["verdict"]=="NOT APPLICABLE"
 

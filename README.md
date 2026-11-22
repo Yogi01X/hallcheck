@@ -1,6 +1,7 @@
 # hallcheck — model-aware Hall carrier-density checks
 
-Version 0.2.0. A standalone Python package and an OECheck database plugin.
+`hallcheck` version 0.2.1 (release candidate) is a standalone Python package
+and an OECheck database plugin.
 
 Implements the Q1D tight-binding Hall framework of
 [Ma et al., Science Advances 2026](https://doi.org/10.1126/sciadv.aej6501).
@@ -101,6 +102,10 @@ See [SHARED_SCHEMA.md](SHARED_SCHEMA.md) and bundled JSON schemas. Reports retai
 original values, all estimates, stable check IDs, rule targets, package/ruleset
 versions, configuration and an input hash. A conventional-extraction FAIL
 does not invalidate the measured Hall voltage.
+
+Computed estimates may still be retained for audit when input validity or model
+applicability is incomplete, but they are marked `eligible: false` and cannot
+populate `corrected`.
 
 The oecheck.checks entry point exposes hallcheck.plugin:plugin. The optional
 OECheck host discovers independent installed check packages by technique.

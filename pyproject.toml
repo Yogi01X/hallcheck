@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hallcheck"
-version = "0.2.0"
+version = "0.2.1"
 description = "Q1D tight-binding Hall re-extraction and reliability screening for highly doped conducting polymers (Ma et al. 2026), as a criteria package for literature-database pipelines"
 readme = "README.md"
 requires-python = ">=3.9"

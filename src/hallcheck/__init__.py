@@ -12,7 +12,7 @@ from .model import (assess, site_density, n_q1d, RH_from_n, n_conv,
                     n_2d_inversion, PRESETS)
 from .record import assess_record
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 __all__ = ["assess", "site_density", "n_q1d", "RH_from_n", "n_conv",
            "filling_factor", "dn_dRH", "mobility", "RH_2D_numeric",
            "n_2d_inversion", "PRESETS", "assess_record"]

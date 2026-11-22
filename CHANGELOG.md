@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 — 2026-11-22 (coordinated release candidate)
+
+- Fix literature-trial dashboard record/report pairing across subdirectories.
+- Keep computed candidates for audit but mark them ineligible until input and
+  model applicability are valid.
+- Add regression coverage for dashboard pairing and recommendation eligibility.
+
 ## 0.2.0 — 2026-11-20 (local development revision)
 
 - Add explicit carrier/sign convention, Q1D model and transport applicability gates.
@@ -18,4 +25,3 @@ is not an unconditional failure. Model applicability is required for corrected.
 Record-level checks no longer use position-dependent H1/H2 IDs. Verdicts add
 INVALID DATA, NOT APPLICABLE and ERROR. Existing analyze/batch are conditional
 calculations; JSON assess is the preferred database interface.
-
