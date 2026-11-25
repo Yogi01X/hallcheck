@@ -53,9 +53,10 @@ oriented film, transport regime or material.*
 
 <img src="docs/figures/fig_band_schematic.png" alt="monomer packing and Q1D band schematic" width="820">
 
-*Three steps: the cell parameters set the site density n_ref = 1/(abc);
-doping raises E_F and fills the Q1D band up to k_F; at h = 1 (one charge per
-monomer) the Hall coefficient crosses zero and reverses sign. Regenerate with
+*Three steps: the coordinate triad defines a (backbone), b (π–π stacking)
+and c (lamellar direction), setting n_ref = 1/(abc); doping raises E_F and
+fills the Q1D band up to k_F; at h = 1 (one charge per monomer) the Hall
+coefficient crosses zero and reverses sign. Regenerate with
 `examples/make_readme_schematic.py`.*
 
 **Band filling in motion: three stages**

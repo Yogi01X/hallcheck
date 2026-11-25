@@ -41,7 +41,7 @@ a = axes[0]
 a.set_xlim(0, 10)
 a.set_ylim(0, 7)
 a.axis("off")
-a.set_title("1 · Set the site scale", loc="left", pad=13)
+a.set_title("1 · Define the $a,b,c$ coordinates", loc="left", pad=13)
 a.text(5.0, 6.55,
        "$n_{ref}=1/(abc)=9.91\\times10^{20}$ cm$^{-3}$\n"
        "one charge per monomer",
@@ -59,19 +59,28 @@ a.text(3.08, 2.80, "monomer repeat units", ha="center", va="top",
        fontsize=9.4, color=C["muted"])
 a.add_patch(FancyArrowPatch((0.9, 2.10), (6.37, 2.10), arrowstyle="<->",
                             color=C["ink"], lw=1.0, mutation_scale=11))
-a.text(3.63, 1.58, "$a$ = 13.5 Å · backbone repeat", ha="center",
-       fontsize=9.5, color=C["ink"])
-a.add_patch(FancyArrowPatch((6.95, 3.35), (8.75, 3.35), arrowstyle="-|>",
+a.text(6.55, 2.10, "$a$", ha="left", va="center", fontsize=11.0,
+       color=C["ink"], weight="bold")
+# Coordinate triad with a shared origin: backbone, pi–pi and lamellar axes.
+origin = (7.15, 3.35)
+a.plot(*origin, "o", ms=3.5, color=C["muted"])
+a.add_patch(FancyArrowPatch(origin, (6.55, 3.35), arrowstyle="-|>",
+                            color=C["ink"], lw=1.2, mutation_scale=12))
+a.text(6.38, 3.35, "$a$", ha="right", va="center", fontsize=11.0,
+       color=C["ink"], weight="bold")
+a.add_patch(FancyArrowPatch(origin, (8.55, 2.75), arrowstyle="-|>",
                             color=C["q1d"], lw=1.2, mutation_scale=12))
-a.text(7.85, 3.63, "$b$", ha="center", fontsize=11.0, color=C["q1d"],
-       weight="bold")
-a.add_patch(FancyArrowPatch((6.95, 4.05), (8.35, 4.85), arrowstyle="-|>",
+a.text(8.72, 2.65, "$b$", ha="left", va="center", fontsize=11.0,
+       color=C["q1d"], weight="bold")
+a.add_patch(FancyArrowPatch(origin, (7.15, 4.85), arrowstyle="-|>",
                             color=C["coral"], lw=1.2, mutation_scale=12))
-a.text(8.62, 4.90, "$c$", ha="left", va="center", fontsize=11.0,
+a.text(7.15, 5.02, "$c$", ha="center", va="bottom", fontsize=11.0,
        color=C["coral"], weight="bold")
-a.text(5.0, 1.05, "$b$ = 3.7 Å · $\\pi$–$\\pi$ stacking\n"
-       "$c$ = 20.2 Å · lamellar spacing",
-       ha="center", va="top", fontsize=9.4, color=C["muted"], linespacing=1.5)
+a.text(5.0, 1.38,
+       "$a$ = 13.5 Å · backbone direction\n"
+       "$b$ = 3.7 Å · $\\pi$–$\\pi$ stacking direction\n"
+       "$c$ = 20.2 Å · lamellar direction",
+       ha="center", va="top", fontsize=9.3, color=C["muted"], linespacing=1.5)
 
 # ---------------- 2: doping fills the Q1D band ----------------
 a = axes[1]
