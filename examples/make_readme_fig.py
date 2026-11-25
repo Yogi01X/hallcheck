@@ -55,8 +55,8 @@ def rh_at_overestimation(fac):
 
 RH_12, RH_2 = rh_at_overestimation(1.2), rh_at_overestimation(2.0)
 
-fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.55))
-fig.subplots_adjust(wspace=0.35, left=0.085, right=0.985, top=0.80, bottom=0.17)
+fig, axes = plt.subplots(1, 2, figsize=(7.4, 4.0))
+fig.subplots_adjust(wspace=0.35, left=0.085, right=0.985, top=0.77, bottom=0.24)
 
 # ---------------- (a) conventional vs Q1D, with regimes ----------------
 a = axes[0]
@@ -73,18 +73,26 @@ a.loglog(RH, n_conv, ls=(0, (4, 2)), color=C["conventional"], lw=1.8,
 a.loglog(RH, n_q1d, color=C["q1d"], lw=2.5, label="Q1D inversion")
 a.axhline(n_ref_cm3, color=C["gold"], lw=1.2, ls=(0, (1.2, 1.8)))
 
-# PBTTT devices of Ma et al. 2026 (V_G = -1.5 V), from the paper's data.
-points = [5.32e-9, 5.63e-9, 5.90e-9, 5.91e-9]
-for rh in points:
-    nq = model.n_q1d(rh, n_ref) / 1e6
-    nc = 1.0 / (model.E_CHARGE * rh) / 1e6
-    a.plot(rh, nc, "o", ms=5.0, mfc="white", mec=C["coral"], mew=1.2, zorder=5)
-    a.plot(rh, nq, "o", ms=4.2, color=C["coral"], mec="white", mew=0.5, zorder=5)
-a.annotate("", xy=(5.32e-9, model.n_q1d(5.32e-9, n_ref) / 1e6),
-           xytext=(5.32e-9, 1.0 / (model.E_CHARGE * 5.32e-9) / 1e6),
+# All four PBTTT devices contribute: one mean pair plus min–max range bars.
+points = np.array([5.32e-9, 5.63e-9, 5.90e-9, 5.91e-9])
+nc_all = 1.0 / (model.E_CHARGE * points) / 1e6
+nq_all = np.array([model.n_q1d(rh, n_ref) for rh in points]) / 1e6
+if np.any(points <= 0):
+    raise ValueError("Geometric-mean R_H requires strictly positive device values")
+rh_mean = np.exp(np.mean(np.log(points)))  # geometric mean on the log axis
+nc_mean, nq_mean = nc_all.mean(), nq_all.mean()
+a.errorbar(rh_mean, nc_mean,
+           yerr=[[nc_mean - nc_all.min()], [nc_all.max() - nc_mean]],
+           fmt="o", ms=6.0, mfc="white", mec=C["coral"], mew=1.4,
+           ecolor=C["coral"], elinewidth=1.0, capsize=3, capthick=1.0, zorder=5)
+a.errorbar(rh_mean, nq_mean,
+           yerr=[[nq_mean - nq_all.min()], [nq_all.max() - nq_mean]],
+           fmt="o", ms=5.0, color=C["coral"], mec="white", mew=0.6,
+           ecolor=C["coral"], elinewidth=1.0, capsize=3, capthick=1.0, zorder=5)
+a.annotate("", xy=(rh_mean, nq_mean), xytext=(rh_mean, nc_mean),
            arrowprops=dict(arrowstyle="<->", color=C["coral"], lw=1.1))
-a.annotate("PBTTT devices · Ma et al. 2026\n$V_G=-1.5$ V · Q1D lowers $n$ by 1.7$\\times$",
-           xy=(5.45e-9, 1.25e21), xytext=(2.60e-8, 3.2e22),
+a.annotate("4 PBTTT devices · Ma et al. 2026\nmean; bars = min–max\n$V_G=-1.5$ V · Q1D lowers $n$ by 1.7$\\times$",
+           xy=(rh_mean, 1.15e21), xytext=(2.60e-8, 3.2e22),
            fontsize=8.2, color="#A53F46", va="center", ha="right",
            bbox=dict(boxstyle="round,pad=0.32", fc="white", ec="#E8C6C8", lw=0.8),
            arrowprops=dict(arrowstyle="-", color=C["coral"], lw=0.9,
@@ -120,12 +128,12 @@ n = h * n_ref
 RH_q1d = np.array([model.RH_from_n(ni, n_ref) for ni in n])
 a.axvspan(1.0, 1.45, color=C["coral"], alpha=0.08, lw=0)
 a.plot(h, RH_q1d / 1e-9, color=C["q1d"], lw=2.5, label="Q1D analytic", zorder=4)
-hs = np.linspace(0.05, 1.3, 27)
+hs = np.linspace(0.10, 1.30, 9)
 for ratio, color, marker in [(0.2, C["teal"], "o"),
                               (0.5, C["gold"], "s"),
                               (1.0, C["coral"], "^")]:
     RHn = np.array([model.RH_2D_numeric(hi, ratio) for hi in hs]) / 1e-9
-    a.plot(hs, RHn, marker, ms=4.2, mec="white", mew=0.45, color=color,
+    a.plot(hs, RHn, marker, ms=5.0, mec="white", mew=0.55, color=color,
            label="2D numeric · $t_y/t_x=1:%g$" % (1 / ratio), zorder=5)
 a.axhline(0, color="#7D8798", lw=0.9, zorder=1)
 a.axvline(1.0, color=C["coral"], ls=(0, (2, 2)), lw=1.1, zorder=2)
@@ -135,7 +143,8 @@ a.set_xlim(0, 1.45)
 a.set_ylim(-8, 16)
 a.set_xlabel("band filling  $h$  (charges per monomer)")
 a.set_ylabel("$R_H$  ($10^{-9}$ m$^3$ C$^{-1}$)")
-a.legend(loc="lower left", handlelength=1.5, labelspacing=0.45)
+a.legend(loc="upper left", bbox_to_anchor=(0.0, -0.30), ncol=2,
+         handlelength=1.4, columnspacing=1.2, labelspacing=0.45)
 a.set_title("Q1D agrees with exact 2D numerics", loc="left", pad=31)
 a.text(-0.16, 1.16, "b", transform=a.transAxes, fontsize=13, weight="bold",
        color=C["q1d"])

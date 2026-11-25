@@ -42,8 +42,9 @@ provenance.
 n_ref = 9.91×10²⁰ cm⁻³): the estimates agree at low doping and diverge as
 the band fills; shaded bands mark where the conventional formula is reliable
 (<1.2× error), where the Q1D inversion is recommended (1.2–2×), and where it
-fails. Red markers: the four PBTTT devices of Ma et al. 2026 (V_G = −1.5 V),
-overestimated by 1.6–1.7× under the conventional formula. (b) Q1D analytic
+fails. Red markers: the mean and min–max range of the four PBTTT devices of
+Ma et al. 2026 (V_G = −1.5 V), overestimated by 1.6–1.7× under the conventional
+formula. (b) Q1D analytic
 R_H(h) against exact 2D tight-binding numerics. Numeric agreement at
 selected model anchors does not establish applicability to every randomly
 oriented film, transport regime or material.*
@@ -61,9 +62,10 @@ monomer) the Hall coefficient crosses zero and reverses sign. Regenerate with
 
 <img src="docs/figures/anim_filling.gif" alt="conventional and Q1D density diverging as the band fills" width="560">
 
-*Three steps compare the methods at low filling, follow their separation as
-the band fills, and show the conventional estimate exceeding n_ref near half
-filling. Regenerate with `examples/make_readme_anim.py`. Each generator also
+*Watch the bright traces advance from left to right: the two methods agree at
+low filling, separate as the band fills, and end with the conventional estimate
+exceeding n_ref near half filling. Regenerate with
+`examples/make_readme_anim.py`. Each generator also
 writes a high-resolution PNG plus editable SVG and PDF companion; the
 animation includes a static poster.*
 

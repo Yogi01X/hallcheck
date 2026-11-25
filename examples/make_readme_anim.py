@@ -75,9 +75,12 @@ stage_text = fig.text(0.5, 0.735, "", ha="center", fontsize=12,
                       weight="bold")
 takeaway = fig.text(0.5, 0.035, "", ha="center", fontsize=10, color=INK)
 
-ax.semilogy(H, N_CONV, color=ORANGE, lw=2.0, ls=(0, (4, 2)),
-            label="conventional $n=1/(qR_H)$")
-ax.semilogy(H, N_Q1D, color=GREEN, lw=2.0, label="Q1D inversion")
+# Faint full curves provide context; bright traces reveal the transition.
+ax.semilogy(H, N_CONV, color=ORANGE, lw=1.4, ls=(0, (4, 2)), alpha=0.22)
+ax.semilogy(H, N_Q1D, color=GREEN, lw=1.4, alpha=0.22)
+(trace_conv,) = ax.semilogy([], [], color=ORANGE, lw=2.3, ls=(0, (4, 2)),
+                            label="conventional $n=1/(qR_H)$")
+(trace_q1d,) = ax.semilogy([], [], color=GREEN, lw=2.5, label="Q1D inversion")
 ax.axhline(n_ref, color=GRAY, lw=1.0, ls=(0, (3, 2)))
 ax.text(0.04, n_ref * 1.35, "$n_{ref}$: one charge per monomer",
         fontsize=8.5, color=GRAY)
@@ -89,14 +92,15 @@ ax.legend(loc="lower right")
 (pt_conv,) = ax.plot([], [], "o", ms=8.0, mfc="white", mec=ORANGE, mew=1.6)
 (pt_q1d,) = ax.plot([], [], "o", ms=5.8, color=GREEN, mec="white", mew=0.8)
 guide = ax.axvline(0.1, color="#9aa6ad", lw=0.9, ls=":")
+(connector,) = ax.plot([], [], color=RED, lw=1.7, alpha=0.85)
 value_box = ax.text(0.04, 0.94, "", transform=ax.transAxes, fontsize=10,
                     ha="left", va="top",
                     bbox=dict(boxstyle="round,pad=0.4", fc="white",
                               ec="#ccd5da", lw=0.8))
 
-frames = ([(1, 0.10)] * 26
-          + [(2, float(h)) for h in np.linspace(0.10, 0.90, 62)]
-          + [(3, 0.90)] * 40)
+frames = ([(1, 0.10)] * 24
+          + [(2, float(h)) for h in np.linspace(0.10, 0.90, 72)]
+          + [(3, 0.90)] * 36)
 last_stage = None
 
 
@@ -109,11 +113,15 @@ def frame(state):
     over = n_conv / n_q1d
     pt_conv.set_data([h], [n_conv])
     pt_q1d.set_data([h], [n_q1d])
+    visible = H <= h
+    trace_conv.set_data(H[visible], N_CONV[visible])
+    trace_q1d.set_data(H[visible], N_Q1D[visible])
+    connector.set_data([h, h], [n_q1d, n_conv])
     guide.set_xdata([h, h])
     titles = {
-        1: "At low filling, both methods give nearly the same density",
-        2: "As the band fills, the conventional estimate rises too quickly",
-        3: "Near half filling, the conventional estimate exceeds $n_{ref}$",
+        1: "Start: at low filling, both methods agree",
+        2: "Watch left → right: the conventional estimate pulls away",
+        3: "End: near half filling, the conventional estimate exceeds $n_{ref}$",
     }
     colors = {1: "#24968B", 2: "#C99532", 3: RED}
     stage_text.set_text(titles[stage])
@@ -124,14 +132,15 @@ def frame(state):
     value_box.set_text(rf"filling $h={h:.2f}$" + "\n"
                        + rf"conventional / Q1D = {over:.2f} ×")
     if stage == 1:
-        takeaway.set_text("The conventional formula is accurate in the low-filling limit.")
+        takeaway.set_text("Start here: at low filling, the two markers nearly coincide.")
     elif stage == 2:
-        takeaway.set_text("Follow the two markers: their vertical separation is the overestimation.")
+        takeaway.set_text("Watch the bright traces grow left to right; the red gap is the overestimation.")
     else:
         takeaway.set_text(rf"At $h=0.90$: conventional = {over:.1f} × Q1D; "
                           "the model-aware correction is essential.")
     last_stage = stage
-    return pt_conv, pt_q1d, guide, value_box, stage_text, takeaway
+    return (pt_conv, pt_q1d, trace_conv, trace_q1d, connector, guide,
+            value_box, stage_text, takeaway)
 
 
 frame((3, 0.90))
@@ -139,9 +148,9 @@ fig.savefig(OUT / "anim_filling_poster.png", dpi=600)
 fig.savefig(OUT / "anim_filling_poster.svg")
 normalise_svg(OUT / "anim_filling_poster.svg")
 fig.savefig(OUT / "anim_filling_poster.pdf")
-anim = FuncAnimation(fig, frame, frames=frames, interval=1000 / 12,
+anim = FuncAnimation(fig, frame, frames=frames, interval=100,
                      blit=False)
-anim.save(OUT / "anim_filling.gif", writer=PillowWriter(fps=12),
+anim.save(OUT / "anim_filling.gif", writer=PillowWriter(fps=10),
           dpi=760 / fig.get_size_inches()[0])
 plt.close(fig)
 print("saved", OUT / "anim_filling.gif")
