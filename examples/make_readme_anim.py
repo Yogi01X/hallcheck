@@ -23,6 +23,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
+from figure_style import normalise_svg
 
 plt.rcParams.update({
     "font.family": "sans-serif",
@@ -136,6 +137,7 @@ def frame(state):
 frame((3, 0.90))
 fig.savefig(OUT / "anim_filling_poster.png", dpi=600)
 fig.savefig(OUT / "anim_filling_poster.svg")
+normalise_svg(OUT / "anim_filling_poster.svg")
 fig.savefig(OUT / "anim_filling_poster.pdf")
 anim = FuncAnimation(fig, frame, frames=frames, interval=1000 / 12,
                      blit=False)
