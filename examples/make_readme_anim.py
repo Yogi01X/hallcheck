@@ -1,12 +1,12 @@
-"""Generate the hallcheck README animation (GIF).
+"""Generate an easy-to-follow hallcheck README animation (GIF).
 
-Doping a PBTTT-like Q1D band from low filling towards half filling: a
-marker pair travels along the conventional and Q1D density curves and the
-overestimation factor grows until the conventional estimate crosses the
-one-charge-per-monomer limit.
+Three steps with fixed axes:
+1. At low band filling, conventional and Q1D densities agree.
+2. As filling rises, the conventional estimate grows too quickly.
+3. Near half filling, it can exceed the one-charge-per-monomer scale.
 
 Rerun: python examples/make_readme_anim.py   (needs pillow)
-Output: docs/figures/anim_filling.gif
+Output: docs/figures/anim_filling.gif and a static poster in PNG/SVG/PDF.
 """
 
 from __future__ import annotations
@@ -27,12 +27,15 @@ from matplotlib.animation import FuncAnimation, PillowWriter
 plt.rcParams.update({
     "font.family": "sans-serif",
     "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"],
-    "font.size": 9,
-    "axes.labelsize": 9,
+    "font.size": 10,
+    "axes.labelsize": 10,
+    "axes.titlesize": 11,
     "axes.linewidth": 0.8,
-    "xtick.labelsize": 8,
-    "ytick.labelsize": 8,
-    "legend.fontsize": 7.5,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "xtick.labelsize": 9,
+    "ytick.labelsize": 9,
+    "legend.fontsize": 9,
     "legend.frameon": False,
     "svg.fonttype": "none",
     "pdf.fonttype": 42,
@@ -42,70 +45,101 @@ plt.rcParams.update({
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
-GIF_WIDTH_PX = 594  # Screen asset; pixel dimensions matter more than print DPI.
-
-
-def save_svg(fig, path):
-    """Write an editable SVG with stable LF endings and no trailing spaces."""
-    fig.savefig(path)
-    cleaned = "\n".join(line.rstrip() for line in path.read_text(encoding="utf-8").splitlines()) + "\n"
-    with path.open("w", encoding="utf-8", newline="\n") as handle:
-        handle.write(cleaned)
+ORANGE, GREEN, RED, INK, GRAY = (
+    "#C65D21", "#007C67", "#B5392F", "#1b252d", "#65717a")
 
 n_ref = model.site_density(13.5, 3.7, 20.2) / 1e6     # cm^-3
 H = np.linspace(0.03, 0.98, 400)
 N_Q1D = H * n_ref
-N_CONV = np.array([1.0 / (model.E_CHARGE * model.RH_from_n(h * n_ref * 1e6,
-                                                           n_ref * 1e6))
-                   / 1e6 for h in H])
+N_CONV = np.array([
+    1.0 / (model.E_CHARGE * model.RH_from_n(h * n_ref * 1e6, n_ref * 1e6))
+    / 1e6 for h in H
+])
 
-fig, ax = plt.subplots(figsize=(5.4, 3.4))
-fig.subplots_adjust(left=0.14, right=0.97, top=0.93, bottom=0.17)
-GIF_DPI = GIF_WIDTH_PX / fig.get_size_inches()[0]
-ax.semilogy(H, N_CONV, ls=(0, (4, 2)), color="0.35", lw=1.4,
-            label="conventional $n$ = 1/($qR_H$)")
-ax.semilogy(H, N_Q1D, color="k", lw=1.8, label="Q1D inversion")
-ax.axhline(n_ref, color="0.55", lw=0.8, ls=(0, (1, 1.5)))
-ax.text(0.035, n_ref * 1.3, "$n_{ref}$ (1 charge/monomer)", fontsize=7.5,
-        color="0.35")
-ax.axvline(1.0, color="0.55", lw=0.8, ls=(0, (2, 2)))
-ax.text(0.985, 4.2e18, "half filling", fontsize=7.0, color="0.35",
-        rotation=90, ha="right", va="bottom")
-(pt_conv,) = ax.plot([], [], "o", ms=6, mfc="none", mec="#E64B35", mew=1.4)
-(pt_q1d,) = ax.plot([], [], "o", ms=5, color="#E64B35", mec="none")
-txt = ax.text(0.045, 0.945, "", transform=ax.transAxes, fontsize=8.5,
-              va="top",
-              bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="0.7",
-                        lw=0.6))
-ax.set_xlim(0, 1.05)
+fig, ax = plt.subplots(figsize=(6.7, 4.4))
+fig.subplots_adjust(left=0.13, right=0.965, top=0.65, bottom=0.17)
+fig.text(0.065, 0.96, "Why $1/(qR_H)$ can overestimate carrier density",
+         fontsize=15, weight="bold", color=INK, va="top")
+fig.text(0.065, 0.895, "PBTTT parameters  |  Q1D model calculation  |  "
+         r"$n_{ref}=9.91\times10^{20}$ cm$^{-3}$",
+         fontsize=9.5, color=GRAY, va="top")
+step_texts = [fig.text(x, 0.815, label, ha="center", fontsize=10,
+                       color="#b5bec4")
+              for x, label in zip((0.26, 0.52, 0.78),
+                                  ("1  Low filling", "2  Band fills",
+                                   "3  Conventional fails"))]
+stage_text = fig.text(0.5, 0.735, "", ha="center", fontsize=12,
+                      weight="bold")
+takeaway = fig.text(0.5, 0.055, "", ha="center", fontsize=10, color=INK)
+
+ax.semilogy(H, N_CONV, color=ORANGE, lw=2.0,
+            label="conventional $n=1/(qR_H)$")
+ax.semilogy(H, N_Q1D, color=GREEN, lw=2.0, label="Q1D inversion")
+ax.axhline(n_ref, color=GRAY, lw=1.0, ls=(0, (3, 2)))
+ax.text(0.04, n_ref * 1.35, "$n_{ref}$: one charge per monomer",
+        fontsize=8.5, color=GRAY)
+ax.set_xlim(0, 1.03)
 ax.set_ylim(3e18, 1e23)
-ax.set_xlabel("filling level (charges per monomer)")
-ax.set_ylabel("$n$ (cm$^{-3}$)")
-ax.legend(loc="lower right", handlelength=1.6, frameon=True,
-          facecolor="white", edgecolor="none", framealpha=0.92)
+ax.set_xlabel("band filling $h$  (0 = empty, 1 = half filling)")
+ax.set_ylabel("estimated $n$ (cm$^{-3}$)")
+ax.grid(axis="y", color="#e7ecef", lw=0.7)
+ax.set_axisbelow(True)
+ax.legend(loc="lower right")
+(pt_conv,) = ax.plot([], [], "o", ms=7, color=ORANGE, mec="white", mew=0.8)
+(pt_q1d,) = ax.plot([], [], "o", ms=7, color=GREEN, mec="white", mew=0.8)
+guide = ax.axvline(0.1, color="#9aa6ad", lw=0.9, ls=":")
+value_box = ax.text(0.04, 0.94, "", transform=ax.transAxes, fontsize=10,
+                    ha="left", va="top",
+                    bbox=dict(boxstyle="round,pad=0.4", fc="white",
+                              ec="#ccd5da", lw=0.8))
 
-frames = np.concatenate([np.linspace(0.05, 0.95, 70),
-                         np.linspace(0.95, 0.05, 30)])
+frames = ([(1, 0.10)] * 26
+          + [(2, float(h)) for h in np.linspace(0.10, 0.90, 62)]
+          + [(3, 0.90)] * 40)
+last_stage = None
 
 
-def frame(h):
+def frame(state):
+    global last_stage
+    stage, h = state
     rh = model.RH_from_n(h * n_ref * 1e6, n_ref * 1e6)
     n_conv = 1.0 / (model.E_CHARGE * abs(rh)) / 1e6
+    n_q1d = h * n_ref
+    over = n_conv / n_q1d
     pt_conv.set_data([h], [n_conv])
-    pt_q1d.set_data([h], [h * n_ref])
-    over = n_conv / (h * n_ref)
-    status = "below site-density limit" if n_conv < n_ref else "exceeds site-density limit"
-    txt.set_text("filling = %.2f charges/monomer\n"
-                 "conventional / Q1D density = %.1f$\\times$\n%s"
-                 % (h, over, status))
-    return pt_conv, pt_q1d, txt
+    pt_q1d.set_data([h], [n_q1d])
+    guide.set_xdata([h, h])
+    titles = {
+        1: "At low filling, both methods give nearly the same density",
+        2: "As the band fills, the conventional estimate rises too quickly",
+        3: "Near half filling, the conventional estimate exceeds $n_{ref}$",
+    }
+    colors = {1: GREEN, 2: ORANGE, 3: RED}
+    stage_text.set_text(titles[stage])
+    stage_text.set_color(colors[stage])
+    for index, text in enumerate(step_texts, start=1):
+        text.set_color(colors[stage] if index == stage else "#b5bec4")
+        text.set_weight("bold" if index == stage else "normal")
+    value_box.set_text(rf"filling $h={h:.2f}$" + "\n"
+                       + rf"conventional / Q1D = {over:.2f} ×")
+    if stage == 1:
+        takeaway.set_text("The conventional formula is accurate in the low-filling limit.")
+    elif stage == 2:
+        takeaway.set_text("Follow the two markers: their vertical separation is the overestimation.")
+    else:
+        takeaway.set_text(rf"At $h=0.90$: conventional = {over:.1f} × Q1D; "
+                          "the model-aware correction is essential.")
+    last_stage = stage
+    return pt_conv, pt_q1d, guide, value_box, stage_text, takeaway
 
 
-frame(0.90)
+frame((3, 0.90))
 fig.savefig(OUT / "anim_filling_poster.png", dpi=600)
-save_svg(fig, OUT / "anim_filling_poster.svg")
+fig.savefig(OUT / "anim_filling_poster.svg")
 fig.savefig(OUT / "anim_filling_poster.pdf")
-anim = FuncAnimation(fig, frame, frames=frames, interval=70, blit=True)
-anim.save(OUT / "anim_filling.gif", writer=PillowWriter(fps=14), dpi=GIF_DPI)
+anim = FuncAnimation(fig, frame, frames=frames, interval=1000 / 12,
+                     blit=False)
+anim.save(OUT / "anim_filling.gif", writer=PillowWriter(fps=12),
+          dpi=760 / fig.get_size_inches()[0])
 plt.close(fig)
 print("saved", OUT / "anim_filling.gif")

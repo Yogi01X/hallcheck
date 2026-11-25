@@ -53,11 +53,12 @@ oriented film, transport regime or material.*
 | ![monomer packing and Q1D band schematic](docs/figures/fig_band_schematic.png) | ![conventional and Q1D density diverging as the band fills](docs/figures/anim_filling.gif) |
 
 *Left: the site density n_ref = 1/(abc) sets the one-charge-per-monomer
-scale; right: doping raises E_F along the Q1D band and the conventional
-estimate peels away from the Q1D density until it crosses the physical
-limit. Regenerate with `examples/make_readme_schematic.py` and
-`examples/make_readme_anim.py`. Each generator also writes a high-resolution
-PNG plus editable SVG and PDF companion; animations include a static poster.*
+scale; right: three steps compare the two methods at low filling, follow
+their separation as the band fills, and show the conventional estimate
+exceeding n_ref near half filling. Regenerate with
+`examples/make_readme_schematic.py` and `examples/make_readme_anim.py`.
+Each generator also writes a high-resolution PNG plus editable SVG and PDF
+companion; animations include a static poster.*
 
 ## Install and run
 

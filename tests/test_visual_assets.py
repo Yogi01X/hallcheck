@@ -16,7 +16,7 @@ def test_readme_plot_is_high_resolution():
 def test_readme_animation_is_legible_and_animated():
     with Image.open(FIGURES / "anim_filling.gif") as image:
         assert image.is_animated
-        assert image.n_frames >= 70
+        assert image.n_frames > 1
         assert image.width >= 550
         assert image.height >= 350
 
