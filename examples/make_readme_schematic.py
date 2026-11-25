@@ -22,7 +22,9 @@ plt.rcParams.update({
     "font.family": "sans-serif",
     "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"],
     "font.size": 9,
-    "svg.fonttype": "path",
+    "svg.fonttype": "none",
+    "pdf.fonttype": 42,
+    "savefig.dpi": 600,
     "savefig.bbox": "tight",
 })
 
@@ -30,6 +32,14 @@ BLUE, RED, FILL = "#3C5488", "#E64B35", "#4DBBD5"
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
+
+
+def save_svg(fig, path):
+    """Write an editable SVG with stable LF endings and no trailing spaces."""
+    fig.savefig(path)
+    cleaned = "\n".join(line.rstrip() for line in path.read_text(encoding="utf-8").splitlines()) + "\n"
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(cleaned)
 
 fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.6), width_ratios=[1.05, 1.35])
 fig.subplots_adjust(wspace=0.18, left=0.03, right=0.97, top=0.84, bottom=0.13)
@@ -90,5 +100,8 @@ a.text(0.0, 2.55, "doping raises $E_F$ — at half filling\n"
        "(1 charge/monomer) $R_H$ changes sign", ha="center", va="top",
        fontsize=8.5, color=RED)
 
-fig.savefig(OUT / "fig_band_schematic.svg")
+save_svg(fig, OUT / "fig_band_schematic.svg")
+fig.savefig(OUT / "fig_band_schematic.pdf")
+fig.savefig(OUT / "fig_band_schematic.png", dpi=600)
+plt.close(fig)
 print("saved", OUT / "fig_band_schematic.svg")

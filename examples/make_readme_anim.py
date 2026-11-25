@@ -34,41 +34,58 @@ plt.rcParams.update({
     "ytick.labelsize": 8,
     "legend.fontsize": 7.5,
     "legend.frameon": False,
+    "svg.fonttype": "none",
+    "pdf.fonttype": 42,
+    "savefig.dpi": 600,
     "mathtext.default": "regular",
 })
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
+GIF_WIDTH_PX = 594  # Screen asset; pixel dimensions matter more than print DPI.
+
+
+def save_svg(fig, path):
+    """Write an editable SVG with stable LF endings and no trailing spaces."""
+    fig.savefig(path)
+    cleaned = "\n".join(line.rstrip() for line in path.read_text(encoding="utf-8").splitlines()) + "\n"
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(cleaned)
 
 n_ref = model.site_density(13.5, 3.7, 20.2) / 1e6     # cm^-3
-H = np.linspace(0.03, 1.38, 400)
+H = np.linspace(0.03, 0.98, 400)
 N_Q1D = H * n_ref
 N_CONV = np.array([1.0 / (model.E_CHARGE * model.RH_from_n(h * n_ref * 1e6,
                                                            n_ref * 1e6))
                    / 1e6 for h in H])
 
-fig, ax = plt.subplots(figsize=(4.7, 3.0))
-fig.subplots_adjust(left=0.14, right=0.97, top=0.93, bottom=0.15)
+fig, ax = plt.subplots(figsize=(5.4, 3.4))
+fig.subplots_adjust(left=0.14, right=0.97, top=0.93, bottom=0.17)
+GIF_DPI = GIF_WIDTH_PX / fig.get_size_inches()[0]
 ax.semilogy(H, N_CONV, ls=(0, (4, 2)), color="0.35", lw=1.4,
             label="conventional $n$ = 1/($qR_H$)")
 ax.semilogy(H, N_Q1D, color="k", lw=1.8, label="Q1D inversion")
 ax.axhline(n_ref, color="0.55", lw=0.8, ls=(0, (1, 1.5)))
 ax.text(0.035, n_ref * 1.3, "$n_{ref}$ (1 charge/monomer)", fontsize=7.5,
         color="0.35")
+ax.axvline(1.0, color="0.55", lw=0.8, ls=(0, (2, 2)))
+ax.text(0.985, 4.2e18, "half filling", fontsize=7.0, color="0.35",
+        rotation=90, ha="right", va="bottom")
 (pt_conv,) = ax.plot([], [], "o", ms=6, mfc="none", mec="#E64B35", mew=1.4)
 (pt_q1d,) = ax.plot([], [], "o", ms=5, color="#E64B35", mec="none")
 txt = ax.text(0.045, 0.945, "", transform=ax.transAxes, fontsize=8.5,
               va="top",
               bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="0.7",
                         lw=0.6))
-ax.set_xlim(0, 1.4)
+ax.set_xlim(0, 1.05)
 ax.set_ylim(3e18, 1e23)
 ax.set_xlabel("filling level (charges per monomer)")
 ax.set_ylabel("$n$ (cm$^{-3}$)")
-ax.legend(loc="center left", handlelength=1.6)
+ax.legend(loc="lower right", handlelength=1.6, frameon=True,
+          facecolor="white", edgecolor="none", framealpha=0.92)
 
-frames = np.concatenate([np.linspace(0.05, 1.3, 70),
-                         np.linspace(1.3, 0.05, 30)])
+frames = np.concatenate([np.linspace(0.05, 0.95, 70),
+                         np.linspace(0.95, 0.05, 30)])
 
 
 def frame(h):
@@ -77,13 +94,18 @@ def frame(h):
     pt_conv.set_data([h], [n_conv])
     pt_q1d.set_data([h], [h * n_ref])
     over = n_conv / (h * n_ref)
-    tag = "" if n_conv < n_ref else "   $>$ 1 charge/monomer!"
+    status = "below site-density limit" if n_conv < n_ref else "exceeds site-density limit"
     txt.set_text("filling = %.2f charges/monomer\n"
-                 "conventional overestimates $\\times$%.1f%s"
-                 % (h, over, tag))
+                 "conventional / Q1D density = %.1f$\\times$\n%s"
+                 % (h, over, status))
     return pt_conv, pt_q1d, txt
 
 
+frame(0.90)
+fig.savefig(OUT / "anim_filling_poster.png", dpi=600)
+save_svg(fig, OUT / "anim_filling_poster.svg")
+fig.savefig(OUT / "anim_filling_poster.pdf")
 anim = FuncAnimation(fig, frame, frames=frames, interval=70, blit=True)
-anim.save(OUT / "anim_filling.gif", writer=PillowWriter(fps=14))
+anim.save(OUT / "anim_filling.gif", writer=PillowWriter(fps=14), dpi=GIF_DPI)
+plt.close(fig)
 print("saved", OUT / "anim_filling.gif")
