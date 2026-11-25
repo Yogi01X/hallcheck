@@ -60,7 +60,7 @@ N_CONV = np.array([
 ])
 
 fig, ax = plt.subplots(figsize=(6.7, 4.4))
-fig.subplots_adjust(left=0.13, right=0.965, top=0.65, bottom=0.17)
+fig.subplots_adjust(left=0.13, right=0.965, top=0.65, bottom=0.21)
 fig.text(0.065, 0.96, "Why $1/(qR_H)$ can overestimate carrier density",
          fontsize=15, weight="bold", color=INK, va="top")
 fig.text(0.065, 0.895, "PBTTT parameters  |  Q1D model calculation  |  "
@@ -73,7 +73,7 @@ step_texts = [fig.text(x, 0.815, label, ha="center", fontsize=10,
                                    "3  Conventional fails"))]
 stage_text = fig.text(0.5, 0.735, "", ha="center", fontsize=12,
                       weight="bold")
-takeaway = fig.text(0.5, 0.055, "", ha="center", fontsize=10, color=INK)
+takeaway = fig.text(0.5, 0.035, "", ha="center", fontsize=10, color=INK)
 
 ax.semilogy(H, N_CONV, color=ORANGE, lw=2.0, ls=(0, (4, 2)),
             label="conventional $n=1/(qR_H)$")
@@ -86,8 +86,8 @@ ax.set_ylim(3e18, 1e23)
 ax.set_xlabel("band filling $h$  (0 = empty, 1 = half filling)")
 ax.set_ylabel("estimated $n$ (cm$^{-3}$)")
 ax.legend(loc="lower right")
-(pt_conv,) = ax.plot([], [], "o", ms=7, color=ORANGE, mec="white", mew=0.8)
-(pt_q1d,) = ax.plot([], [], "o", ms=7, color=GREEN, mec="white", mew=0.8)
+(pt_conv,) = ax.plot([], [], "o", ms=8.0, mfc="white", mec=ORANGE, mew=1.6)
+(pt_q1d,) = ax.plot([], [], "o", ms=5.8, color=GREEN, mec="white", mew=0.8)
 guide = ax.axvline(0.1, color="#9aa6ad", lw=0.9, ls=":")
 value_box = ax.text(0.04, 0.94, "", transform=ax.transAxes, fontsize=10,
                     ha="left", va="top",

@@ -78,30 +78,30 @@ points = [5.32e-9, 5.63e-9, 5.90e-9, 5.91e-9]
 for rh in points:
     nq = model.n_q1d(rh, n_ref) / 1e6
     nc = 1.0 / (model.E_CHARGE * rh) / 1e6
-    a.plot(rh, nc, "o", ms=5.4, mfc="white", mec=C["coral"], mew=1.3, zorder=5)
-    a.plot(rh, nq, "o", ms=4.6, color=C["coral"], mec="white", mew=0.5, zorder=5)
+    a.plot(rh, nc, "o", ms=5.0, mfc="white", mec=C["coral"], mew=1.2, zorder=5)
+    a.plot(rh, nq, "o", ms=4.2, color=C["coral"], mec="white", mew=0.5, zorder=5)
 a.annotate("", xy=(5.32e-9, model.n_q1d(5.32e-9, n_ref) / 1e6),
            xytext=(5.32e-9, 1.0 / (model.E_CHARGE * 5.32e-9) / 1e6),
            arrowprops=dict(arrowstyle="<->", color=C["coral"], lw=1.1))
 a.annotate("PBTTT devices · Ma et al. 2026\n$V_G=-1.5$ V · Q1D lowers $n$ by 1.7$\\times$",
-           xy=(5.45e-9, 9.8e20), xytext=(0.07, 0.30), textcoords="axes fraction",
-           fontsize=8.4, color="#A53F46", va="bottom", ha="left",
-           bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="#E8C6C8", lw=0.8),
+           xy=(5.45e-9, 1.25e21), xytext=(2.60e-8, 3.2e22),
+           fontsize=8.2, color="#A53F46", va="center", ha="right",
+           bbox=dict(boxstyle="round,pad=0.32", fc="white", ec="#E8C6C8", lw=0.8),
            arrowprops=dict(arrowstyle="-", color=C["coral"], lw=0.9,
-                           connectionstyle="arc3,rad=-0.18"))
+                           connectionstyle="arc3,rad=0.12"))
 
-a.text(0.15, 0.965, "Q1D required", transform=a.transAxes, fontsize=8.4,
-       color="#A53F46", va="top", ha="center", weight="bold",
+a.text(0.15, 1.015, "Q1D required", transform=a.transAxes, fontsize=8.4,
+       color="#A53F46", va="bottom", ha="center", weight="bold",
        bbox=dict(boxstyle="round,pad=0.24", fc="white", ec="none", alpha=0.85))
-a.text(0.57, 0.965, "filling matters", transform=a.transAxes, fontsize=8.4,
-       color="#8B641C", va="top", ha="center", weight="bold",
+a.text(0.57, 1.015, "filling matters", transform=a.transAxes, fontsize=8.4,
+       color="#8B641C", va="bottom", ha="center", weight="bold",
        bbox=dict(boxstyle="round,pad=0.24", fc="white", ec="none", alpha=0.85))
-a.text(0.88, 0.965, "textbook valid", transform=a.transAxes, fontsize=8.4,
-       color="#24776E", va="top", ha="center", weight="bold",
+a.text(0.88, 1.015, "textbook valid", transform=a.transAxes, fontsize=8.4,
+       color="#24776E", va="bottom", ha="center", weight="bold",
        bbox=dict(boxstyle="round,pad=0.24", fc="white", ec="none", alpha=0.85))
-a.text(RH.max() * 0.84, n_ref_cm3 * 1.35,
+a.text(RH.min() * 1.15, n_ref_cm3 * 1.35,
        "site density  $n_{ref}$\n(1 charge per monomer)",
-       fontsize=8.2, color="#87621F", va="bottom", ha="right",
+       fontsize=8.2, color="#87621F", va="bottom", ha="left",
        bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="none", alpha=0.85))
 
 a.set_xlim(RH.min(), RH.max())
@@ -109,8 +109,8 @@ a.set_ylim(1e19, 1e23)
 a.set_xlabel("measured $R_H$  (m$^3$ C$^{-1}$)")
 a.set_ylabel("carrier density  $n$  (cm$^{-3}$)")
 a.legend(loc="lower left", bbox_to_anchor=(0.02, 0.02), handlelength=2.2)
-a.set_title("Textbook density inflates with band filling", loc="left", pad=12)
-a.text(-0.15, 1.105, "a", transform=a.transAxes, fontsize=13, weight="bold",
+a.set_title("Textbook density inflates with band filling", loc="left", pad=31)
+a.text(-0.15, 1.16, "a", transform=a.transAxes, fontsize=13, weight="bold",
        color=C["q1d"])
 
 # ---------------- (b) R_H(h): Q1D analytic vs 2D numeric ----------------
@@ -129,15 +129,15 @@ for ratio, color, marker in [(0.2, C["teal"], "o"),
            label="2D numeric · $t_y/t_x=1:%g$" % (1 / ratio), zorder=5)
 a.axhline(0, color="#7D8798", lw=0.9, zorder=1)
 a.axvline(1.0, color=C["coral"], ls=(0, (2, 2)), lw=1.1, zorder=2)
-a.text(1.025, 15.1, "half filling", fontsize=8.4, color="#A53F46",
-       rotation=90, va="top", ha="left")
+a.text(1.03, 14.7, "beyond half filling", fontsize=8.2, color="#A53F46",
+       va="top", ha="left")
 a.set_xlim(0, 1.45)
 a.set_ylim(-8, 16)
 a.set_xlabel("band filling  $h$  (charges per monomer)")
 a.set_ylabel("$R_H$  ($10^{-9}$ m$^3$ C$^{-1}$)")
 a.legend(loc="lower left", handlelength=1.5, labelspacing=0.45)
-a.set_title("Q1D agrees with exact 2D numerics", loc="left", pad=12)
-a.text(-0.16, 1.105, "b", transform=a.transAxes, fontsize=13, weight="bold",
+a.set_title("Q1D agrees with exact 2D numerics", loc="left", pad=31)
+a.text(-0.16, 1.16, "b", transform=a.transAxes, fontsize=13, weight="bold",
        color=C["q1d"])
 
 fig.savefig(OUT / "q1d_curve.svg")

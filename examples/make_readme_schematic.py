@@ -57,9 +57,9 @@ for i in range(4):
            solid_capstyle="round")
 a.text(3.08, 2.80, "monomer repeat units", ha="center", va="top",
        fontsize=9.4, color=C["muted"])
-a.add_patch(FancyArrowPatch((0.9, 2.25), (6.37, 2.25), arrowstyle="<->",
+a.add_patch(FancyArrowPatch((0.9, 2.10), (6.37, 2.10), arrowstyle="<->",
                             color=C["ink"], lw=1.0, mutation_scale=11))
-a.text(3.63, 1.78, "$a$ = 13.5 Å · backbone repeat", ha="center",
+a.text(3.63, 1.58, "$a$ = 13.5 Å · backbone repeat", ha="center",
        fontsize=9.5, color=C["ink"])
 a.add_patch(FancyArrowPatch((6.95, 3.35), (8.75, 3.35), arrowstyle="-|>",
                             color=C["q1d"], lw=1.2, mutation_scale=12))
@@ -111,7 +111,7 @@ a.axhline(0, color=C["conventional"], lw=0.9)
 a.axvline(1.0, color=C["coral"], lw=1.1, ls=(0, (2, 2)))
 a.plot([1.0], [0.0], "o", ms=6.0, color=C["coral"], mec="white", mew=0.8,
        zorder=5)
-a.annotate("half filling\n$h=1$,  $R_H=0$", xy=(1.0, 0.0), xytext=(0.47, 5.3),
+a.annotate("half filling\n$h=1$,  $R_H=0$", xy=(1.0, 0.0), xytext=(0.36, -4.3),
            fontsize=9.5, color=C["coral"], ha="center", va="center",
            bbox=dict(boxstyle="round,pad=0.30", fc="white", ec="#E8C6C8", lw=0.8),
            arrowprops=dict(arrowstyle="->", color=C["coral"], lw=1.0))
