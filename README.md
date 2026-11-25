@@ -48,17 +48,23 @@ R_H(h) against exact 2D tight-binding numerics. Numeric agreement at
 selected model anchors does not establish applicability to every randomly
 oriented film, transport regime or material.*
 
-| where the density scale comes from | band filling in motion (animated) |
-|---|---|
-| ![monomer packing and Q1D band schematic](docs/figures/fig_band_schematic.png) | ![conventional and Q1D density diverging as the band fills](docs/figures/anim_filling.gif) |
+**Where the density scale comes from**
 
-*Left: the site density n_ref = 1/(abc) sets the one-charge-per-monomer
-scale; right: three steps compare the two methods at low filling, follow
-their separation as the band fills, and show the conventional estimate
-exceeding n_ref near half filling. Regenerate with
-`examples/make_readme_schematic.py` and `examples/make_readme_anim.py`.
-Each generator also writes a high-resolution PNG plus editable SVG and PDF
-companion; animations include a static poster.*
+<img src="docs/figures/fig_band_schematic.png" alt="monomer packing and Q1D band schematic" width="820">
+
+*The site density n_ref = 1/(abc) sets the one-charge-per-monomer scale;
+doping fills the Q1D band, and the Hall coefficient changes sign at half
+filling. Regenerate with `examples/make_readme_schematic.py`.*
+
+**Band filling in motion: three stages**
+
+<img src="docs/figures/anim_filling.gif" alt="conventional and Q1D density diverging as the band fills" width="560">
+
+*Three steps compare the methods at low filling, follow their separation as
+the band fills, and show the conventional estimate exceeding n_ref near half
+filling. Regenerate with `examples/make_readme_anim.py`. Each generator also
+writes a high-resolution PNG plus editable SVG and PDF companion; the
+animation includes a static poster.*
 
 ## Install and run
 

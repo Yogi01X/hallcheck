@@ -45,8 +45,9 @@ plt.rcParams.update({
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
+# Match the static figures: slate = conventional, blue = Q1D.
 ORANGE, GREEN, RED, INK, GRAY = (
-    "#C65D21", "#007C67", "#B5392F", "#1b252d", "#65717a")
+    "#6F7C91", "#245A9C", "#D45757", "#17233B", "#667085")
 
 n_ref = model.site_density(13.5, 3.7, 20.2) / 1e6     # cm^-3
 H = np.linspace(0.03, 0.98, 400)
@@ -72,7 +73,7 @@ stage_text = fig.text(0.5, 0.735, "", ha="center", fontsize=12,
                       weight="bold")
 takeaway = fig.text(0.5, 0.055, "", ha="center", fontsize=10, color=INK)
 
-ax.semilogy(H, N_CONV, color=ORANGE, lw=2.0,
+ax.semilogy(H, N_CONV, color=ORANGE, lw=2.0, ls=(0, (4, 2)),
             label="conventional $n=1/(qR_H)$")
 ax.semilogy(H, N_Q1D, color=GREEN, lw=2.0, label="Q1D inversion")
 ax.axhline(n_ref, color=GRAY, lw=1.0, ls=(0, (3, 2)))
@@ -114,7 +115,7 @@ def frame(state):
         2: "As the band fills, the conventional estimate rises too quickly",
         3: "Near half filling, the conventional estimate exceeds $n_{ref}$",
     }
-    colors = {1: GREEN, 2: ORANGE, 3: RED}
+    colors = {1: "#24968B", 2: "#C99532", 3: RED}
     stage_text.set_text(titles[stage])
     stage_text.set_color(colors[stage])
     for index, text in enumerate(step_texts, start=1):
