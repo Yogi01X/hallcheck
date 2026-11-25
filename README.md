@@ -1,9 +1,17 @@
-# hallcheck — model-aware Hall carrier-density checks
+# hallcheck — model-aware reliability checks for Hall carrier density
 
-`hallcheck` version 0.2.1 (release candidate) is a standalone Python package
-and an OECheck database plugin.
+[![tests](https://github.com/Yogi01X/hallcheck/actions/workflows/tests.yml/badge.svg)](https://github.com/Yogi01X/hallcheck/actions/workflows/tests.yml)
+[![python ≥3.9](https://img.shields.io/badge/python-%E2%89%A53.9-blue.svg)](https://www.python.org/downloads/)
+[![version 0.2.1](https://img.shields.io/badge/version-0.2.1-informational.svg)]()
+[![license MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-Implements the Q1D tight-binding Hall framework of
+**Conventional and Q1D Hall carrier density — computed side by side from a
+Hall record, gated on the transport model the caller supplies, and returned
+with an applicability-aware verdict and, where the evidence allows, a
+corrected density with full provenance.**
+
+`hallcheck` is an **OECheck** package (version 0.2.1, release candidate).
+It implements the Q1D tight-binding Hall framework of
 [Ma et al., Science Advances 2026](https://doi.org/10.1126/sciadv.aej6501).
 It compares conventional and Q1D estimates conditionally on the chosen model.
 
@@ -17,6 +25,16 @@ highly doped regime. `hallcheck` wraps that inversion into a checker: it
 takes a Hall record and returns conventional and Q1D estimates side by side,
 an applicability-gated verdict, and the corrected density with full
 provenance.
+
+## Contents
+
+- [What hallcheck compares](#what-hallcheck-compares)
+- [Install and run](#install-and-run)
+- [Model and applicability](#model-and-applicability)
+- [Uncertainty and provenance](#uncertainty-and-provenance)
+- [Migration and validation](#migration-and-validation)
+
+## What hallcheck compares
 
 ![Conventional vs Q1D carrier density](docs/figures/q1d_curve.png)
 
