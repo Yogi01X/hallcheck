@@ -1,4 +1,4 @@
-# hallcheck — model-aware reliability checks for Hall carrier density
+# HallCheck: Q1D tight-binding Hall inversion for highly doped polymers — model-aware, applicability-gated reliability checks
 
 [![tests](https://github.com/Yogi01X/hallcheck/actions/workflows/tests.yml/badge.svg)](https://github.com/Yogi01X/hallcheck/actions/workflows/tests.yml)
 [![python ≥3.9](https://img.shields.io/badge/python-%E2%89%A53.9-blue.svg)](https://www.python.org/downloads/)
@@ -50,7 +50,7 @@ oriented film, transport regime or material.*
 
 | where the density scale comes from | band filling in motion (animated) |
 |---|---|
-| ![monomer packing and Q1D band schematic](docs/figures/fig_band_schematic.svg) | ![conventional and Q1D density diverging as the band fills](docs/figures/anim_filling.gif) |
+| ![monomer packing and Q1D band schematic](docs/figures/fig_band_schematic.png) | ![conventional and Q1D density diverging as the band fills](docs/figures/anim_filling.gif) |
 
 *Left: the site density n_ref = 1/(abc) sets the one-charge-per-monomer
 scale; right: doping raises E_F along the Q1D band and the conventional
