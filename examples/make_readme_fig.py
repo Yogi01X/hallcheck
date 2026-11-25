@@ -67,8 +67,6 @@ n_q1d = np.array([model.n_q1d(r, n_ref) for r in RH]) / 1e6
 a.axvspan(RH_2, RH_12, color=C["gold"], alpha=0.15, lw=0)
 a.axvspan(RH.min(), RH_2, color=C["coral"], alpha=0.12, lw=0)
 a.axvspan(RH_12, RH.max(), color=C["teal"], alpha=0.11, lw=0)
-a.grid(axis="y", which="major", color=C["grid"], lw=0.7, alpha=0.75)
-a.set_axisbelow(True)
 
 a.loglog(RH, n_conv, ls=(0, (4, 2)), color=C["conventional"], lw=1.8,
          label="conventional  $n=1/(qR_H)$")
@@ -121,8 +119,6 @@ h = np.linspace(0.04, 1.42, 400)
 n = h * n_ref
 RH_q1d = np.array([model.RH_from_n(ni, n_ref) for ni in n])
 a.axvspan(1.0, 1.45, color=C["coral"], alpha=0.08, lw=0)
-a.grid(axis="y", which="major", color=C["grid"], lw=0.7, alpha=0.75)
-a.set_axisbelow(True)
 a.plot(h, RH_q1d / 1e-9, color=C["q1d"], lw=2.5, label="Q1D analytic", zorder=4)
 hs = np.linspace(0.05, 1.3, 27)
 for ratio, color, marker in [(0.2, C["teal"], "o"),

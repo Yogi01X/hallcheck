@@ -31,8 +31,9 @@ plt.rcParams.update({
     "axes.labelsize": 10,
     "axes.titlesize": 11,
     "axes.linewidth": 0.8,
-    "axes.spines.top": False,
-    "axes.spines.right": False,
+    "axes.spines.top": True,
+    "axes.spines.right": True,
+    "axes.grid": False,
     "xtick.labelsize": 9,
     "ytick.labelsize": 9,
     "legend.fontsize": 9,
@@ -83,8 +84,6 @@ ax.set_xlim(0, 1.03)
 ax.set_ylim(3e18, 1e23)
 ax.set_xlabel("band filling $h$  (0 = empty, 1 = half filling)")
 ax.set_ylabel("estimated $n$ (cm$^{-3}$)")
-ax.grid(axis="y", color="#e7ecef", lw=0.7)
-ax.set_axisbelow(True)
 ax.legend(loc="lower right")
 (pt_conv,) = ax.plot([], [], "o", ms=7, color=ORANGE, mec="white", mew=0.8)
 (pt_q1d,) = ax.plot([], [], "o", ms=7, color=GREEN, mec="white", mew=0.8)
