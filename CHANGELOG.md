@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Add a pre-optimization eight-dimension audit, exact search log, quickstart,
+  artifact-level workflow and failure-recovery documentation.
+- Enforce report-envelope validation whenever a report is finished.
+- Add a deterministic 70-case boundary evaluation with false-acceptance,
+  false-refusal and numerical checks; replay it in CI.
+- Persist dashboard review state locally and support JSON review export without
+  remote telemetry; remove the unsupported per-record timing claim.
+- Record available Agent-runtime metadata and an internal-only failure register;
+  external-user recruitment remains excluded.
+
 - Add a five-stage opening workflow animation and static poster, with visual
   dimension/frame-count regression coverage.
 - Add a value/evidence/attribution guide and a reproducible seven-case audit

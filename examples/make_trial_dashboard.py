@@ -1,12 +1,12 @@
 """Render every literature-trial report into a single-page HTML review board.
 
 Run from the repository root: python examples/make_trial_dashboard.py
-Output: docs/literature_trial/dashboard.html (self-contained, no JS).
+Output: docs/literature_trial/dashboard.html (self-contained, browser-local state).
 
 Purpose: the verdict pipeline is mechanical, but the human review steps
 (DOI resolves? numbers transcribed from the source? assumptions accepted?)
-stay manual. This page puts all of them on one screen with checkboxes, so a
-reviewer spends seconds per record instead of opening a dozen JSON files.
+stay manual. This page puts all of them on one screen with persistent local
+checkboxes and JSON export, avoiding the need to open a dozen JSON files.
 """
 from pathlib import Path
 import json
@@ -105,7 +105,9 @@ def card(rel, report, record):
         review_items.insert(3, "Legend name\u2194color mapping verified (swatch order and ON-current ranking)")
         review_items.insert(4, "Re-plotted curve matches the source figure (QA comparison above)")
     review = "\n".join(
-        f'<li><label><input type="checkbox"> {t}</label></li>' for t in review_items)
+        f'<li><label><input type="checkbox" data-review-key="'
+        f'{esc(report.get("record_id", rel))}:{index}"> {t}</label></li>'
+        for index, t in enumerate(review_items))
     return f"""
     <div class="card" style="border-left:4px solid {color}">
       <div class="head">
@@ -161,12 +163,49 @@ def main():
  li {{ font-size: .72rem; margin: .12rem 0; }} .lim {{ font-size: .74rem; color: #445; }}
  .target {{ color: #889; font-size: .65rem; }}
  input {{ transform: scale(.8); }}
+ button {{ font: inherit; font-size: .75rem; padding: .25rem .55rem; cursor: pointer; }}
 </style></head><body>
 <h1>{TITLE}</h1>
 <p class="sub">Generated {date.today().isoformat()} · {len(rows)} records · {summary}</p>
 <p class="sub">Checkboxes are for the human pass: each unchecked item is a review step that
-the pipeline deliberately does not automate.</p>
+the pipeline deliberately does not automate. Review state stays in this browser; export it
+as JSON for an audit trail. No review data are transmitted.</p>
+<button type="button" id="export-review">Export review state</button>
+<span class="sub" id="review-status"></span>
 {cards}
+<script>
+const reviewBoxes = Array.from(document.querySelectorAll("input[data-review-key]"));
+let storageAvailable = true;
+try {{
+  localStorage.setItem("hallcheck-review-probe", "1");
+  localStorage.removeItem("hallcheck-review-probe");
+}} catch (error) {{
+  storageAvailable = false;
+  document.getElementById("review-status").textContent =
+    " Browser storage unavailable; use JSON export.";
+}}
+reviewBoxes.forEach((box) => {{
+  const key = "hallcheck-review-v1:" + box.dataset.reviewKey;
+  if (storageAvailable) {{
+    box.checked = localStorage.getItem(key) === "1";
+    box.addEventListener("change", () => {{
+      localStorage.setItem(key, box.checked ? "1" : "0");
+    }});
+  }}
+}});
+document.getElementById("export-review").addEventListener("click", () => {{
+  const review = {{}};
+  reviewBoxes.forEach((box) => {{ review[box.dataset.reviewKey] = box.checked; }});
+  const payload = {{schema_version: "0.1", generated_at: new Date().toISOString(), review: review}};
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {{type: "application/json"}});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "hallcheck-review-state.json";
+  link.click();
+  URL.revokeObjectURL(url);
+}});
+</script>
 </body></html>"""
     OUT.write_text(html, encoding="utf-8")
     print(f"dashboard written: {OUT} ({len(rows)} records)")

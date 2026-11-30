@@ -25,11 +25,15 @@
  li { font-size: .72rem; margin: .12rem 0; } .lim { font-size: .74rem; color: #445; }
  .target { color: #889; font-size: .65rem; }
  input { transform: scale(.8); }
+ button { font: inherit; font-size: .75rem; padding: .25rem .55rem; cursor: pointer; }
 </style></head><body>
 <h1>hallcheck · literature trial review board</h1>
-<p class="sub">Generated 2026-11-22 · 9 records · <span style="color:#E9A319">CAUTION 3</span> · <span style="color:#8492A6">INSUFFICIENT DATA 2</span> · <span style="color:#5A7BB0">NOT APPLICABLE 2</span> · <span style="color:#E64B35">UNRELIABLE 2</span></p>
+<p class="sub">Generated 2026-11-30 · 9 records · <span style="color:#E9A319">CAUTION 3</span> · <span style="color:#8492A6">INSUFFICIENT DATA 2</span> · <span style="color:#5A7BB0">NOT APPLICABLE 2</span> · <span style="color:#E64B35">UNRELIABLE 2</span></p>
 <p class="sub">Checkboxes are for the human pass: each unchecked item is a review step that
-the pipeline deliberately does not automate.</p>
+the pipeline deliberately does not automate. Review state stays in this browser; export it
+as JSON for an audit trail. No review data are transmitted.</p>
+<button type="button" id="export-review">Export review state</button>
+<span class="sub" id="review-status"></span>
 
     <div class="card" style="border-left:4px solid #E9A319">
       <div class="head">
@@ -42,11 +46,11 @@ the pipeline deliberately does not automate.</p>
       <div class="flags"><span class="flag OK" title="Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability.">hall.model_applicability</span><span class="flag OK" title="Below-half branch under the supplied carrier convention.">hall.branch</span><span class="flag WARN" title="Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality.">hall.conventional_comparison</span><span class="flag NOTE" title="Uncertainty components are reported separately; absent uncertainty is not zero.">hall.uncertainty</span></div>
       <details>
         <summary>human review · evidence · all checks</summary>
-        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
-<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
-<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
-<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
-<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox" data-review-key="guo2024_pbttt_fecl3_regionB:0"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox" data-review-key="guo2024_pbttt_fecl3_regionB:1"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox" data-review-key="guo2024_pbttt_fecl3_regionB:2"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox" data-review-key="guo2024_pbttt_fecl3_regionB:3"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox" data-review-key="guo2024_pbttt_fecl3_regionB:4"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim">Equivalent R_H = 1/(q n_Hall) back-computed from n_Hall = alpha * n_XPS with midpoint alpha = 1.4 (n_Hall ~ 9.8e20 cm^-3). sigma recorded as the paper's stated lower bound (100 S/cm).</p>
         
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>hall.model_applicability</b> — Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>hall.branch</b> — Below-half branch under the supplied carrier convention. <span class="target">[model_applicability]</span></li><li><span class="flag WARN">WARN</span> <b>hall.conventional_comparison</b> — Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality. <span class="target">[conventional_extraction]</span></li><li><span class="flag NOTE">NOTE</span> <b>hall.uncertainty</b> — Uncertainty components are reported separately; absent uncertainty is not zero. <span class="target">[model_estimate]</span></li></ul>
@@ -64,11 +68,11 @@ the pipeline deliberately does not automate.</p>
       <div class="flags"><span class="flag OK" title="Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability.">hall.model_applicability</span><span class="flag OK" title="Below-half branch under the supplied carrier convention.">hall.branch</span><span class="flag FAIL" title="Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality.">hall.conventional_comparison</span><span class="flag NOTE" title="Uncertainty components are reported separately; absent uncertainty is not zero.">hall.uncertainty</span></div>
       <details>
         <summary>human review · evidence · all checks</summary>
-        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
-<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
-<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
-<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
-<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox" data-review-key="guo2024_pbttt_fecl3_regionC:0"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox" data-review-key="guo2024_pbttt_fecl3_regionC:1"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox" data-review-key="guo2024_pbttt_fecl3_regionC:2"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox" data-review-key="guo2024_pbttt_fecl3_regionC:3"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox" data-review-key="guo2024_pbttt_fecl3_regionC:4"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim">Equivalent R_H = 1/(q n_Hall) back-computed from the paper's order-of-magnitude statement n_Hall ~ 1e22 cm^-3.</p>
         
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>hall.model_applicability</b> — Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>hall.branch</b> — Below-half branch under the supplied carrier convention. <span class="target">[model_applicability]</span></li><li><span class="flag FAIL">FAIL</span> <b>hall.conventional_comparison</b> — Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality. <span class="target">[conventional_extraction]</span></li><li><span class="flag NOTE">NOTE</span> <b>hall.uncertainty</b> — Uncertainty components are reported separately; absent uncertainty is not zero. <span class="target">[model_estimate]</span></li></ul>
@@ -86,11 +90,11 @@ the pipeline deliberately does not automate.</p>
       <div class="flags"><span class="flag NOTE" title="Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability.">hall.model_applicability</span></div>
       <details>
         <summary>human review · evidence · all checks</summary>
-        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
-<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
-<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
-<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
-<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox" data-review-key="guo2024_pbttt_lowdoping_bps:0"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox" data-review-key="guo2024_pbttt_lowdoping_bps:1"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox" data-review-key="guo2024_pbttt_lowdoping_bps:2"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox" data-review-key="guo2024_pbttt_lowdoping_bps:3"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox" data-review-key="guo2024_pbttt_lowdoping_bps:4"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim">Equivalent R_H = 1/(q n_Hall) from the reported Hall density. Low-temperature point where conduction 'almost disappears' below 100 K per the paper - thermally activated transport.</p>
         
         <h4>All checks</h4><ul class="checks"><li><span class="flag NOTE">NOTE</span> <b>hall.model_applicability</b> — Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability. <span class="target">[model_applicability]</span></li></ul>
@@ -108,11 +112,11 @@ the pipeline deliberately does not automate.</p>
       <div class="flags"><span class="flag NOTE" title="Supply measured a,b,c, n_ref_cm3, or an explicit material preset.">hall.structure</span></div>
       <details>
         <summary>human review · evidence · all checks</summary>
-        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
-<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
-<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
-<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
-<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox" data-review-key="guo2024_pdpp4t_fecl3_rt:0"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox" data-review-key="guo2024_pdpp4t_fecl3_rt:1"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox" data-review-key="guo2024_pdpp4t_fecl3_rt:2"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox" data-review-key="guo2024_pdpp4t_fecl3_rt:3"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox" data-review-key="guo2024_pdpp4t_fecl3_rt:4"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim">Equivalent R_H = 1/(q n_Hall). No structural parameters (a, b, c) for PDPP-4T are given in the paper's accessible text, and none are supplied here; the record deliberately omits the material preset to test the applicability gate.</p>
         
         <h4>All checks</h4><ul class="checks"><li><span class="flag NOTE">NOTE</span> <b>hall.structure</b> — Supply measured a,b,c, n_ref_cm3, or an explicit material preset. <span class="target">[extraction_method]</span></li></ul>
@@ -130,11 +134,11 @@ the pipeline deliberately does not automate.</p>
       <div class="flags"><span class="flag OK" title="Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability.">hall.model_applicability</span><span class="flag OK" title="Below-half branch under the supplied carrier convention.">hall.branch</span><span class="flag WARN" title="Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality.">hall.conventional_comparison</span><span class="flag NOTE" title="Uncertainty components are reported separately; absent uncertainty is not zero.">hall.uncertainty</span></div>
       <details>
         <summary>human review · evidence · all checks</summary>
-        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
-<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
-<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
-<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
-<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox" data-review-key="kang2016_pbttt_f4tcnq_hall:0"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox" data-review-key="kang2016_pbttt_f4tcnq_hall:1"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox" data-review-key="kang2016_pbttt_f4tcnq_hall:2"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox" data-review-key="kang2016_pbttt_f4tcnq_hall:3"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox" data-review-key="kang2016_pbttt_f4tcnq_hall:4"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim">Equivalent R_H = mu_H/sigma = 7.2e-3 cm3/C derived from the two reported numbers (conventional analysis implied).</p>
         
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>hall.model_applicability</b> — Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>hall.branch</b> — Below-half branch under the supplied carrier convention. <span class="target">[model_applicability]</span></li><li><span class="flag WARN">WARN</span> <b>hall.conventional_comparison</b> — Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality. <span class="target">[conventional_extraction]</span></li><li><span class="flag NOTE">NOTE</span> <b>hall.uncertainty</b> — Uncertainty components are reported separately; absent uncertainty is not zero. <span class="target">[model_estimate]</span></li></ul>
@@ -152,11 +156,11 @@ the pipeline deliberately does not automate.</p>
       <div class="flags"><span class="flag NOTE" title="Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability.">hall.model_applicability</span></div>
       <details>
         <summary>human review · evidence · all checks</summary>
-        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
-<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
-<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
-<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
-<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox" data-review-key="wang2012_p3ht_iongel_highest_doping:0"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox" data-review-key="wang2012_p3ht_iongel_highest_doping:1"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox" data-review-key="wang2012_p3ht_iongel_highest_doping:2"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox" data-review-key="wang2012_p3ht_iongel_highest_doping:3"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox" data-review-key="wang2012_p3ht_iongel_highest_doping:4"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim">Equivalent R_H = mu_H/sigma = 9.64e-3 cm3/C derived from the two reported numbers. Site density n_ref = 4.0e21 cm^-3 derived from the paper's own conversion (0.2 holes per thiophene ring at p = 8e20 cm^-3).</p>
         
         <h4>All checks</h4><ul class="checks"><li><span class="flag NOTE">NOTE</span> <b>hall.model_applicability</b> — Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability. <span class="target">[model_applicability]</span></li></ul>
@@ -174,11 +178,11 @@ the pipeline deliberately does not automate.</p>
       <div class="flags"><span class="flag NOTE" title="Supply measured a,b,c, n_ref_cm3, or an explicit material preset.">hall.structure</span></div>
       <details>
         <summary>human review · evidence · all checks</summary>
-        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
-<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
-<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
-<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
-<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox" data-review-key="wang2018_ocvd_pedot_300C_faceon:0"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox" data-review-key="wang2018_ocvd_pedot_300C_faceon:1"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox" data-review-key="wang2018_ocvd_pedot_300C_faceon:2"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox" data-review-key="wang2018_ocvd_pedot_300C_faceon:3"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox" data-review-key="wang2018_ocvd_pedot_300C_faceon:4"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim">Equivalent R_H = 1/(q n_Hall) from the reported Hall density. No PEDOT structure parameters (a,b,c) or site density are supplied: the paper quotes a 'metallic polymers' density range (2-5)e21 cm^-3 but no unit-cell scale, and none is assumed here - the record deliberately omits them to exercise the applicability gate for a material outside the built-in presets.</p>
         
         <h4>All checks</h4><ul class="checks"><li><span class="flag NOTE">NOTE</span> <b>hall.structure</b> — Supply measured a,b,c, n_ref_cm3, or an explicit material preset. <span class="target">[extraction_method]</span></li></ul>
@@ -196,11 +200,11 @@ the pipeline deliberately does not automate.</p>
       <div class="flags"><span class="flag OK" title="Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability.">hall.model_applicability</span><span class="flag OK" title="Below-half branch under the supplied carrier convention.">hall.branch</span><span class="flag FAIL" title="Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality.">hall.conventional_comparison</span><span class="flag NOTE" title="Uncertainty components are reported separately; absent uncertainty is not zero.">hall.uncertainty</span></div>
       <details>
         <summary>human review · evidence · all checks</summary>
-        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
-<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
-<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
-<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
-<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox" data-review-key="wood2023_pbtttc14_iex_200K_hall:0"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox" data-review-key="wood2023_pbtttc14_iex_200K_hall:1"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox" data-review-key="wood2023_pbtttc14_iex_200K_hall:2"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox" data-review-key="wood2023_pbtttc14_iex_200K_hall:3"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox" data-review-key="wood2023_pbtttc14_iex_200K_hall:4"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim">Equivalent R_H back-computed from the conventionally extracted Hall density. Low-temperature value; the paper's own deflectability analysis already treats it as non-physical.</p>
         
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>hall.model_applicability</b> — Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>hall.branch</b> — Below-half branch under the supplied carrier convention. <span class="target">[model_applicability]</span></li><li><span class="flag FAIL">FAIL</span> <b>hall.conventional_comparison</b> — Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality. <span class="target">[conventional_extraction]</span></li><li><span class="flag NOTE">NOTE</span> <b>hall.uncertainty</b> — Uncertainty components are reported separately; absent uncertainty is not zero. <span class="target">[model_estimate]</span></li></ul>
@@ -218,14 +222,47 @@ the pipeline deliberately does not automate.</p>
       <div class="flags"><span class="flag OK" title="Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability.">hall.model_applicability</span><span class="flag OK" title="Below-half branch under the supplied carrier convention.">hall.branch</span><span class="flag WARN" title="Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality.">hall.conventional_comparison</span><span class="flag NOTE" title="Uncertainty components are reported separately; absent uncertainty is not zero.">hall.uncertainty</span></div>
       <details>
         <summary>human review · evidence · all checks</summary>
-        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
-<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
-<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
-<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
-<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox" data-review-key="yamashita2019_pbttt_iex_hall:0"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox" data-review-key="yamashita2019_pbttt_iex_hall:1"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox" data-review-key="yamashita2019_pbttt_iex_hall:2"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox" data-review-key="yamashita2019_pbttt_iex_hall:3"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox" data-review-key="yamashita2019_pbttt_iex_hall:4"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim">Equivalent R_H = 1/(q n_conv) back-computed from the conventionally extracted Hall density, assuming the paper used R_H = 1/(qn). Conductivity not included in this record.</p>
         
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>hall.model_applicability</b> — Caller must justify near-metallic single-band Q1D transport and carrier convention; a lattice parameter or negative Hall sign alone does not establish applicability. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>hall.branch</b> — Below-half branch under the supplied carrier convention. <span class="target">[model_applicability]</span></li><li><span class="flag WARN">WARN</span> <b>hall.conventional_comparison</b> — Conditional comparison with 1/(q|RH|); not a verdict on Hall measurement quality. <span class="target">[conventional_extraction]</span></li><li><span class="flag NOTE">NOTE</span> <b>hall.uncertainty</b> — Uncertainty components are reported separately; absent uncertainty is not zero. <span class="target">[model_estimate]</span></li></ul>
       </details>
     </div>
+<script>
+const reviewBoxes = Array.from(document.querySelectorAll("input[data-review-key]"));
+let storageAvailable = true;
+try {
+  localStorage.setItem("hallcheck-review-probe", "1");
+  localStorage.removeItem("hallcheck-review-probe");
+} catch (error) {
+  storageAvailable = false;
+  document.getElementById("review-status").textContent =
+    " Browser storage unavailable; use JSON export.";
+}
+reviewBoxes.forEach((box) => {
+  const key = "hallcheck-review-v1:" + box.dataset.reviewKey;
+  if (storageAvailable) {
+    box.checked = localStorage.getItem(key) === "1";
+    box.addEventListener("change", () => {
+      localStorage.setItem(key, box.checked ? "1" : "0");
+    });
+  }
+});
+document.getElementById("export-review").addEventListener("click", () => {
+  const review = {};
+  reviewBoxes.forEach((box) => { review[box.dataset.reviewKey] = box.checked; });
+  const payload = {schema_version: "0.1", generated_at: new Date().toISOString(), review: review};
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "hallcheck-review-state.json";
+  link.click();
+  URL.revokeObjectURL(url);
+});
+</script>
 </body></html>

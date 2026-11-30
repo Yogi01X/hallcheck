@@ -73,8 +73,11 @@ cluster of individual points. [Ma et al. 2026](https://doi.org/10.1126/sciadv.ae
 
 The repository also contains nine external literature reports, including
 refusals for hopping transport, missing structural parameters and an
-out-of-scope bipolaron/sign case. The numerical package passes 32 numerical/schema
-tests plus visual-asset checks locally and in the three-job GitHub Actions matrix.
+out-of-scope bipolaron/sign case. The 37-test suite includes a deterministic
+70-case boundary evaluation: 40 filling anchors, 20 invalid/missing inputs and
+10 applicability/sign cases. All 70 pass with zero false acceptance or refusal;
+see `evaluation/run_boundary_evaluation.py` and `evaluation/boundary_scores.json`.
+The suite runs locally and in the three-job GitHub Actions matrix.
 
 ### 3.2 Blank Agent versus simple Prompt versus HallCheck
 
@@ -113,7 +116,8 @@ python evaluation/run_evaluation.py
 
 A scoped GitHub search on 2026-11-30 found no public SKILL dedicated to Q1D Hall
 inversion or applicability-gated Hall screening for highly doped conducting
-polymers. The high-star general scientific collection contains broad scientific
+polymers. Actual queries, dated repository snapshots and search limitations are
+recorded in [`docs/SEARCH_LOG.md`](SEARCH_LOG.md). The high-star general scientific collection contains broad scientific
 workflows, including uncertainty and units, but its repository tree did not
 contain a Hall-specific skill in this search.
 [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills)
@@ -139,6 +143,8 @@ feature comparison is not evidence of superior general performance.
 - Independent raw $R_H(V_G)$ curves for curve-level rather than reported-point
   validation.
 - Repeated, multi-model agent runs before generalising the 6/7 and 7/7 results.
+- External-user sessions and failure logs; recruitment is not performed in this
+  phase, so no adoption or usability claim is made.
 - A head-to-head benchmark if a public same-task Q1D Hall skill becomes
   available.
 

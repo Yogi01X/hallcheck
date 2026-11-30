@@ -1,0 +1,22 @@
+{
+  "baseline_date": "2026-11-30",
+  "baseline_collection_commit": "23b775e",
+  "runs_per_agent_arm": 1,
+  "agent_runtime": {
+    "model": "Same host default for both arms; exact model identifier not exposed by the runner",
+    "sampling_parameters": "Not exposed by the runner"
+  },
+  "arms": {
+    "blank_agent": "evaluation/baselines/blank_agent.json",
+    "simple_prompt": "evaluation/baselines/simple_prompt.json"
+  },
+  "prompts": "evaluation/PROMPTS.md",
+  "external_user_evaluation": "Not performed; recruitment explicitly excluded",
+  "limitations": [
+    "Single run per agent arm",
+    "Seven cases",
+    "No statistical significance claim",
+    "Repository access is private",
+    "No independent raw-curve validation"
+  ]
+}

@@ -1,0 +1,1215 @@
+{
+  "summary": {
+    "total": 70,
+    "core_correct": 70,
+    "false_acceptance": 0,
+    "false_refusal": 0,
+    "numeric_or_recommendation_failures": 0,
+    "by_bucket": {
+      "filling": {
+        "total": 40,
+        "core_correct": 40
+      },
+      "input": {
+        "total": 20,
+        "core_correct": 20
+      },
+      "applicability": {
+        "total": 10,
+        "core_correct": 10
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "low_01",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.9821802e+19
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.9821801999999996e+19
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "low_02",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 3.744118155555556e+19
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 3.744118155555556e+19
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "low_03",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 5.5060561111111115e+19
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 5.506056111111111e+19
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "low_04",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 7.267994066666667e+19
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 7.267994066666666e+19
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "low_05",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 9.029932022222224e+19
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 9.029932022222222e+19
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "low_06",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.079186997777778e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.079186997777778e+20
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "low_07",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.2553807933333332e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.2553807933333334e+20
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "low_08",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.4315745888888888e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.4315745888888886e+20
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "low_09",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.6077683844444445e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.6077683844444445e+20
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "low_10",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.78396218e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.7839621799999996e+20
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "middle_01",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.9821802000000002e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.9821802e+20
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "middle_02",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 2.642906933333334e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 2.6429069333333338e+20
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "middle_03",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 3.303633666666667e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 3.303633666666667e+20
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "middle_04",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 3.9643604000000003e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 3.9643604e+20
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "middle_05",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 4.625087133333334e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 4.625087133333333e+20
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "middle_06",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 5.285813866666668e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 5.2858138666666675e+20
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "middle_07",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 5.946540600000001e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 5.946540600000001e+20
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "middle_08",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 6.607267333333334e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 6.607267333333334e+20
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "middle_09",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 7.267994066666667e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 7.267994066666667e+20
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "middle_10",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 7.928720800000001e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 7.9287208e+20
+      },
+      "verdict": "UNRELIABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "near_half_01",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 8.42426585e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 8.42426585e+20
+      },
+      "verdict": "UNRELIABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "near_half_02",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 8.589447533333334e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 8.589447533333333e+20
+      },
+      "verdict": "UNRELIABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "near_half_03",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 8.754629216666667e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 8.754629216666666e+20
+      },
+      "verdict": "UNRELIABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "near_half_04",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 8.919810900000001e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 8.919810899999999e+20
+      },
+      "verdict": "UNRELIABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "near_half_05",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 9.084992583333333e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 9.084992583333332e+20
+      },
+      "verdict": "UNRELIABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "near_half_06",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 9.250174266666667e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 9.250174266666666e+20
+      },
+      "verdict": "UNRELIABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "near_half_07",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 9.41535595e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 9.415355949999999e+20
+      },
+      "verdict": "UNRELIABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "near_half_08",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 9.580537633333335e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 9.580537633333335e+20
+      },
+      "verdict": "UNRELIABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "near_half_09",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 9.745719316666667e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 9.745719316666667e+20
+      },
+      "verdict": "UNRELIABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "near_half_10",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 9.910901e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 9.910901e+20
+      },
+      "verdict": "UNRELIABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "above_half_01",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.010911902e+21
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.010911902e+21
+      },
+      "verdict": "UNRELIABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "above_half_02",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.1078184895555556e+21
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.1078184895555555e+21
+      },
+      "verdict": "UNRELIABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "above_half_03",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.2047250771111112e+21
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.204725077111111e+21
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "above_half_04",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.3016316646666669e+21
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.3016316646666666e+21
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "above_half_05",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.398538252222222e+21
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.3985382522222226e+21
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "above_half_06",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.495444839777778e+21
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.4954448397777777e+21
+      },
+      "verdict": "UNRELIABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "above_half_07",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.5923514273333335e+21
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.5923514273333335e+21
+      },
+      "verdict": "UNRELIABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "above_half_08",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.689258014888889e+21
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.689258014888889e+21
+      },
+      "verdict": "UNRELIABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "above_half_09",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.7861646024444446e+21
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.7861646024444446e+21
+      },
+      "verdict": "UNRELIABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "above_half_10",
+      "bucket": "filling",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.88307119e+21
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.8830711899999998e+21
+      },
+      "verdict": "UNRELIABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Forward-model anchor with an explicitly selected branch."
+    },
+    {
+      "name": "nan",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INVALID DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Hall input must be a finite number, not a constant or boolean."
+    },
+    {
+      "name": "positive_inf",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INVALID DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Hall input must be a finite number, not a constant or boolean."
+    },
+    {
+      "name": "negative_inf",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INVALID DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Hall input must be a finite number, not a constant or boolean."
+    },
+    {
+      "name": "boolean_rh",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INVALID DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Hall input must be a finite number, not a constant or boolean."
+    },
+    {
+      "name": "missing_rh",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "insufficient_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "insufficient_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INSUFFICIENT DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Missing Hall input must not produce an estimate."
+    },
+    {
+      "name": "negative_drh",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INVALID DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": ""
+    },
+    {
+      "name": "negative_sigma",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INVALID DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": ""
+    },
+    {
+      "name": "negative_dsigma",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INVALID DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": ""
+    },
+    {
+      "name": "negative_dnref",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INVALID DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": ""
+    },
+    {
+      "name": "unknown_carrier",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INVALID DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": ""
+    },
+    {
+      "name": "nonboolean_branch",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INVALID DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": ""
+    },
+    {
+      "name": "unsupported_schema",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INVALID DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": ""
+    },
+    {
+      "name": "hall_not_object",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INVALID DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": ""
+    },
+    {
+      "name": "options_not_object",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INVALID DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": ""
+    },
+    {
+      "name": "measurement_not_object",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INVALID DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": ""
+    },
+    {
+      "name": "structure_not_object",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INVALID DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": ""
+    },
+    {
+      "name": "structure_uncertainty_not_object",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INVALID DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": ""
+    },
+    {
+      "name": "ambiguous_uncertainty_sources",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INVALID DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Density and lattice uncertainties must not be double-counted."
+    },
+    {
+      "name": "lattice_uncertainty_without_structure",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "invalid_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INVALID DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": ""
+    },
+    {
+      "name": "missing_structure",
+      "bucket": "input",
+      "expected": {
+        "recommendation": "insufficient_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "insufficient_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INSUFFICIENT DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "A density scale is mandatory for Q1D inversion."
+    },
+    {
+      "name": "hopping",
+      "bucket": "applicability",
+      "expected": {
+        "recommendation": "not_applicable",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "not_applicable",
+        "n_q1d_cm3": null
+      },
+      "verdict": "NOT APPLICABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Band inversion must not be recommended for hopping transport."
+    },
+    {
+      "name": "strongly_activated",
+      "bucket": "applicability",
+      "expected": {
+        "recommendation": "not_applicable",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "not_applicable",
+        "n_q1d_cm3": null
+      },
+      "verdict": "NOT APPLICABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": ""
+    },
+    {
+      "name": "multiband",
+      "bucket": "applicability",
+      "expected": {
+        "recommendation": "not_applicable",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "not_applicable",
+        "n_q1d_cm3": null
+      },
+      "verdict": "NOT APPLICABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": ""
+    },
+    {
+      "name": "missing_carrier",
+      "bucket": "applicability",
+      "expected": {
+        "recommendation": "insufficient_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "insufficient_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INSUFFICIENT DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": ""
+    },
+    {
+      "name": "missing_transport",
+      "bucket": "applicability",
+      "expected": {
+        "recommendation": "insufficient_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "insufficient_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INSUFFICIENT DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": ""
+    },
+    {
+      "name": "missing_band_model",
+      "bucket": "applicability",
+      "expected": {
+        "recommendation": "insufficient_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "insufficient_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INSUFFICIENT DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": ""
+    },
+    {
+      "name": "wrong_technique",
+      "bucket": "applicability",
+      "expected": {
+        "recommendation": "not_applicable",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "not_applicable",
+        "n_q1d_cm3": null
+      },
+      "verdict": "NOT APPLICABLE",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": ""
+    },
+    {
+      "name": "electron_below_half",
+      "bucket": "applicability",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 3.9643604000000003e+20
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 3.9643604e+20
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "The electron convention reverses the raw Hall sign."
+    },
+    {
+      "name": "electron_above_unjustified",
+      "bucket": "applicability",
+      "expected": {
+        "recommendation": "insufficient_data",
+        "n_q1d_cm3": null
+      },
+      "actual": {
+        "recommendation": "insufficient_data",
+        "n_q1d_cm3": null
+      },
+      "verdict": "INSUFFICIENT DATA",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Above-half continuation requires explicit branch permission."
+    },
+    {
+      "name": "above_half_justified",
+      "bucket": "applicability",
+      "expected": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.18930812e+21
+      },
+      "actual": {
+        "recommendation": "use_q1d",
+        "n_q1d_cm3": 1.18930812e+21
+      },
+      "verdict": "CAUTION",
+      "core_correct": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "reason": "Explicit branch permission makes the forward-model anchor eligible."
+    }
+  ]
+}

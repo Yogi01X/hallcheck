@@ -49,3 +49,5 @@ jobs:
         run: hallcheck assess examples/record.json -o example-report.json
       - name: Evaluation replay
         run: python evaluation/run_evaluation.py
+      - name: Boundary evaluation
+        run: python evaluation/run_boundary_evaluation.py

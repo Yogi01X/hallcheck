@@ -1,0 +1,2 @@
+date,source,case_id,input_sha256,observed,expected,status,external_user
+2026-11-30,blank_agent,zero_hall,,invalid_data with null Q1D,use_q1d with finite n_ref,baseline-only; no HallCheck defect,no

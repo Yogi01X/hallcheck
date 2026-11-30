@@ -132,3 +132,12 @@ def test_schema():
     Draft202012Validator.check_schema(schema)
     for r in [sample(),{},{"hall":{"RH_m3_C":float("nan")}}]:
         Draft202012Validator(schema).validate(assess_record(r))
+
+
+def test_finish_invokes_report_envelope_validation(monkeypatch):
+    from hallcheck import _report
+    report = _report.report_for({"record_id": "validation-call"}, "hallcheck", "test", "test")
+    called = []
+    monkeypatch.setattr(_report, "validate_report", lambda result: called.append(result) or result)
+    _report.finish(report)
+    assert called and called[0]["record_id"] == "validation-call"

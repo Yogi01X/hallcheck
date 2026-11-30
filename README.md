@@ -47,9 +47,13 @@ percentage comparison.
 [Full business value, methods, benchmark evidence, adjacent GitHub projects and
 attribution](docs/EVALUATION.md).
 
+[Quickstart](docs/QUICKSTART.md) · [Workflow and failure recovery](docs/WORKFLOW.md) ·
+[Evidence-based project audit](docs/PROJECT_AUDIT.md) · [Search log](docs/SEARCH_LOG.md)
+
 ## Contents
 
 - [Why it matters](#why-it-matters)
+- [Quickstart and workflow](#install-and-run)
 - [What hallcheck compares](#what-hallcheck-compares)
 - [Install and run](#install-and-run)
 - [Model and applicability](#model-and-applicability)
@@ -179,7 +183,10 @@ python -m pytest tests -q
 
 Tests cover paper-value anchors, model limits, zero Hall, non-finite input,
 sign conventions, structure uncertainty, custom 2D geometry, strict schema
-and batch isolation. examples/record.json is a single reported-value anchor;
+and batch isolation. The 37-test suite includes a deterministic 70-case
+boundary evaluation with 40 filling anchors, 20 invalid/missing inputs and 10
+applicability/sign cases; all 70 pass with zero false acceptance or refusal.
+The separate seven-case Agent comparison remains a single-run pilot. examples/record.json is a single reported-value anchor;
 illustrative entries in demo_literature.csv are not independent measured datasets.
 An external trial of nine records includes Kang 2016, Yamashita 2019, Wood 2023,
 independent Guo 2024 XPS comparisons and explicit out-of-scope refusals; see

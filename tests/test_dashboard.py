@@ -17,3 +17,11 @@ def test_trial_dashboard_pairs_records_by_record_id():
                for _, report, record in rows)
     assert all(record.get("source")
                for rel, _, record in rows if rel.startswith("reports/"))
+
+
+def test_dashboard_review_items_have_persistent_keys():
+    dashboard = _dashboard()
+    rel, report, record = dashboard.collect()[0]
+    html = dashboard.card(rel, report, record)
+    assert 'data-review-key="' in html
+    assert report["record_id"] in html
