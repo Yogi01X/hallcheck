@@ -143,7 +143,9 @@ feature comparison is not evidence of superior general performance.
 ### Evidence still needed
 
 - Independent raw $R_H(V_G)$ curves for curve-level rather than reported-point
-  validation.
+  validation. A 2026-11-30 follow-up found the article-level Cambridge record
+  [10.17863/CAM.134430](https://doi.org/10.17863/CAM.134430); the retrieved record
+  supplied the abstract but no raw curve files, so no new validation is claimed.
 - Repeated, multi-model agent runs before generalising the 6/7 and 7/7 results.
 - External-user sessions and failure logs; recruitment is not performed in this
   phase, so no adoption or usability claim is made.
