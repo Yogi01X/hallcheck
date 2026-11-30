@@ -106,7 +106,9 @@ that a capable agent cannot solve these seven cases once.
 
 This is a small, non-repeated workflow audit, not a statistical model ranking.
 Exact prompts, raw responses, expectations, scoring rules and reproduction code
-are in [`evaluation/`](../evaluation/). Run:
+are in [`evaluation/`](../evaluation/). The retrospective scope and future
+preregistered design are in [`evaluation/PROTOCOL.md`](../evaluation/PROTOCOL.md);
+stored run-level records and a blank future template are also provided there. Run:
 
 ```bash
 python evaluation/run_evaluation.py
