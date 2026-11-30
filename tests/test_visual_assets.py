@@ -21,6 +21,20 @@ def test_readme_animation_is_legible_and_animated():
         assert image.height >= 350
 
 
+def test_workflow_animation_is_legible_and_animated():
+    with Image.open(FIGURES / "workflow_flow.gif") as image:
+        assert image.is_animated
+        assert image.n_frames == 5
+        assert image.width >= 1500
+        assert image.height >= 500
+
+
+def test_workflow_keeps_editable_svg_text():
+    root = ElementTree.parse(FIGURES / "workflow_flow.svg").getroot()
+    namespace = {"svg": "http://www.w3.org/2000/svg"}
+    assert root.findall(".//svg:text", namespace)
+
+
 def test_schematic_keeps_editable_svg_text():
     root = ElementTree.parse(FIGURES / "fig_band_schematic.svg").getroot()
     namespace = {"svg": "http://www.w3.org/2000/svg"}

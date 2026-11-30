@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a five-stage opening workflow animation and static poster, with visual
+  dimension/frame-count regression coverage.
 - Add a value/evidence/attribution guide and a reproducible seven-case audit
   against blank-Agent and simple-Prompt baselines.
 - Quantify independent XPS error reductions and add evaluation replay to CI.

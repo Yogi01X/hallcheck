@@ -73,8 +73,8 @@ cluster of individual points. [Ma et al. 2026](https://doi.org/10.1126/sciadv.ae
 
 The repository also contains nine external literature reports, including
 refusals for hopping transport, missing structural parameters and an
-out-of-scope bipolaron/sign case. The numerical package passes 32 tests locally
-and in the three-job GitHub Actions matrix.
+out-of-scope bipolaron/sign case. The numerical package passes 32 numerical/schema
+tests plus visual-asset checks locally and in the three-job GitHub Actions matrix.
 
 ### 3.2 Blank Agent versus simple Prompt versus HallCheck
 
@@ -151,7 +151,9 @@ applicability and input-validation rules; uncertainty/report schemas; batch and
 self-check workflows; literature dashboard; project-specific figures; and the
 agent-audit harness. See [`CITATION.cff`](../CITATION.cff) for software authorship
 and the MIT licence for reuse terms. “Original” here describes the software
-implementation, not the underlying scientific theory.
+implementation, not the underlying scientific theory. The opening workflow began
+as an AI-assisted concept draft and was redrawn as an editable Python vector
+illustration; it contains no measured data.
 
 ### Scientific framework and data
 

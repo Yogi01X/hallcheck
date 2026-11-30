@@ -5,6 +5,12 @@
 [![version 0.2.1](https://img.shields.io/badge/version-0.2.1-informational.svg)]()
 [![license MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
+<img src="docs/figures/workflow_flow.gif" alt="Five-step HallCheck workflow: Hall record, applicability, Q1D inversion, audit and database-ready report" width="1000">
+
+*Applicability first: only validated, model-compatible records produce a
+recommended Q1D density. Conceptual workflow; no measured data are shown.
+[Static poster](docs/figures/workflow_flow.png).*
+
 **Conventional and Q1D Hall carrier density — computed side by side from a
 Hall record, gated on the transport model the caller supplies, and returned
 with an applicability-aware verdict and, where the evidence allows, a
