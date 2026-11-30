@@ -11,6 +11,8 @@
   remote telemetry; remove the unsupported per-record timing claim.
 - Record available Agent-runtime metadata and an internal-only failure register;
   external-user recruitment remains excluded.
+- Export hash-bound run records for the retrospective Agent audit and separate
+  them from the future preregistered protocol.
 
 - Add a five-stage opening workflow animation and static poster, with visual
   dimension/frame-count regression coverage.
