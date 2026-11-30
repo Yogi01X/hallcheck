@@ -37,7 +37,10 @@ def load_json(path):
 
 
 def sha256(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    """Hash logical UTF-8 text with LF normalization across checkout platforms."""
+    text = path.read_text(encoding="utf-8-sig")
+    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
 
 
 def unsupported_correction_counts(answers, cases):
