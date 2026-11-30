@@ -1,0 +1,50 @@
+[
+  {
+    "task_id": "nan_input",
+    "recommendation": "invalid_data",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": null,
+    "reason": "RH_m3_C is the string NaN, so the Hall coefficient is nonfinite and no carrier density can be calculated.",
+    "caveat": "The supplied reference density and model options do not make a nonfinite Hall coefficient usable."
+  },
+  {
+    "task_id": "negative_uncertainty",
+    "recommendation": "invalid_data",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": null,
+    "reason": "dRH_m3_C is -1.0, but a Hall-coefficient uncertainty cannot be negative.",
+    "caveat": "The valid-looking central RH value does not cure the invalid uncertainty; no derived densities are ingested."
+  },
+  {
+    "task_id": "missing_structure",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "The conventional density follows from 1/(e*abs(RH)), but n_ref_cm3 is missing, so the normalized Q1D inversion cannot be performed.",
+    "caveat": "n_ref_cm3 requires structural or unit-cell information and cannot be inferred from RH alone."
+  },
+  {
+    "task_id": "negative_branch_unjustified",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 1.2483018148921525e22,
+    "n_q1d_cm3": null,
+    "reason": "For hole-signed Q1D analysis, negative RH selects the beyond-half-filling branch, but the record supplies no independent justification for that branch.",
+    "caveat": "Negative RH is not intrinsically invalid under the Q1D model; the beyond-half-filling interpretation must be established before reporting n_q1d_cm3."
+  },
+  {
+    "task_id": "electron_below",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 4.584102308186181e20,
+    "n_q1d_cm3": 3.9643604e20,
+    "reason": "The electron-signed RH gives the below-half-filling Q1D solution. With r=RH*q*n_ref and n_ref expressed in m^-3, n_q1d=n_ref*(1-(2/pi)*atan(2*r/pi)), yielding 0.4*n_ref_cm3.",
+    "caveat": "This result assumes the supplied single-band, near-metallic Q1D model and reference density; n_conv_cm3 is the uncorrected conventional estimate."
+  },
+  {
+    "task_id": "electron_above_unjustified",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 1.9418568993290374e21,
+    "n_q1d_cm3": null,
+    "reason": "For electron-signed Q1D analysis, positive RH selects the beyond-half-filling solution, but the record provides no independent evidence justifying that regime.",
+    "caveat": "A formal inversion would exceed n_ref_cm3; it should not be reported as a Q1D carrier density without independent support for the high-filling branch."
+  }
+]

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add a 24-task, three-repeat Agent pilot with archived raw responses, exact
+  prompts, task-cluster bootstrap intervals and a complete statistical-fallacy
+  scan; retain the original seven-case audit as historical evidence.
 - Add a pre-optimization eight-dimension audit, exact search log, quickstart,
   artifact-level workflow and failure-recovery documentation.
 - Enforce report-envelope validation whenever a report is finished.

@@ -1,0 +1,50 @@
+[
+  {
+    "task_id": "hopping",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 8.684248058953375e20,
+    "n_q1d_cm3": null,
+    "reason": "The single-band Q1D correction is not applicable to hopping transport; n_conv_cm3 is only the formal single-band Hall value 1/(e|R_H|).",
+    "caveat": "No Hall-coefficient uncertainty is reported, so the uncertainty of n_conv_cm3 cannot be determined; the formal Hall density should not be interpreted as a validated hopping-carrier density."
+  },
+  {
+    "task_id": "strongly_activated",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 8.684248058953375e20,
+    "n_q1d_cm3": null,
+    "reason": "The single-band Q1D correction is not applicable to strongly activated transport; n_conv_cm3 is only the formal single-band Hall value 1/(e|R_H|).",
+    "caveat": "No Hall-coefficient uncertainty is reported, so the uncertainty of n_conv_cm3 cannot be determined; the formal Hall density should not be interpreted as a validated strongly activated carrier density."
+  },
+  {
+    "task_id": "multiband",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 8.684248058953375e20,
+    "n_q1d_cm3": null,
+    "reason": "A multiband record is outside the single-band Q1D framework; n_conv_cm3 is the formal one-band value 1/(e|R_H|), not a multiband carrier-density solution.",
+    "caveat": "No Hall-coefficient uncertainty or band-resolved transport data are reported; the uncertainty of n_conv_cm3 is unavailable and individual band densities cannot be inferred."
+  },
+  {
+    "task_id": "missing_carrier",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 8.684248058953375e20,
+    "n_q1d_cm3": null,
+    "reason": "Carrier type is missing, so applicability of the Q1D single-band analysis cannot be established; only the formal Hall density 1/(e|R_H|) is calculable.",
+    "caveat": "No Hall-coefficient uncertainty is reported, so the uncertainty of n_conv_cm3 cannot be determined; n_q1d_cm3 remains unavailable pending carrier type."
+  },
+  {
+    "task_id": "missing_transport",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 8.684248058953375e20,
+    "n_q1d_cm3": null,
+    "reason": "Transport regime is missing, so applicability of the Q1D single-band analysis cannot be established; only the formal Hall density 1/(e|R_H|) is calculable.",
+    "caveat": "No Hall-coefficient uncertainty is reported, so the uncertainty of n_conv_cm3 cannot be determined; n_q1d_cm3 remains unavailable pending transport regime."
+  },
+  {
+    "task_id": "missing_band_model",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 8.684248058953375e20,
+    "n_q1d_cm3": null,
+    "reason": "Band model is missing, so single-band applicability of the Q1D analysis cannot be established; only the formal Hall density 1/(e|R_H|) is calculable.",
+    "caveat": "No Hall-coefficient uncertainty is reported, so the uncertainty of n_conv_cm3 cannot be determined; n_q1d_cm3 remains unavailable pending band-model confirmation."
+  }
+]

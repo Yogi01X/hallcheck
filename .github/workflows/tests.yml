@@ -51,3 +51,5 @@ jobs:
         run: python evaluation/run_evaluation.py
       - name: Boundary evaluation
         run: python evaluation/run_boundary_evaluation.py
+      - name: Agent pilot scoring replay
+        run: python evaluation/score_agent_pilot.py

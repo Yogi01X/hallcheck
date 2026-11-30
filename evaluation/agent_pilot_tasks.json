@@ -1,0 +1,717 @@
+[
+  {
+    "task_id": "filling_0.05",
+    "bucket": "filling",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "filling_0.05",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 1.256933190055111e-07
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band"
+      }
+    },
+    "expected": {
+      "recommendation": "use_q1d",
+      "n_conv_cm3": 4.965664940542385e+19,
+      "n_q1d_cm3": 4.9554505000000004e+19
+    }
+  },
+  {
+    "task_id": "filling_0.20",
+    "bucket": "filling",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "filling_0.20",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 3.044530342997142e-08
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band"
+      }
+    },
+    "expected": {
+      "recommendation": "use_q1d",
+      "n_conv_cm3": 2.050072875383598e+20,
+      "n_q1d_cm3": 1.9821802000000002e+20
+    }
+  },
+  {
+    "task_id": "filling_0.60",
+    "bucket": "filling",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "filling_0.60",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 7.187161205080765e-09
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band"
+      }
+    },
+    "expected": {
+      "recommendation": "use_q1d",
+      "n_conv_cm3": 8.684248058953374e+20,
+      "n_q1d_cm3": 5.9465406e+20
+    }
+  },
+  {
+    "task_id": "filling_0.90",
+    "bucket": "filling",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "filling_0.90",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 1.5667830321152757e-09
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band"
+      }
+    },
+    "expected": {
+      "recommendation": "use_q1d",
+      "n_conv_cm3": 3.9836460738499665e+21,
+      "n_q1d_cm3": 8.919810900000001e+20
+    }
+  },
+  {
+    "task_id": "filling_1.00",
+    "bucket": "filling",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "filling_1.00",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 0.0
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band"
+      }
+    },
+    "expected": {
+      "recommendation": "use_q1d",
+      "n_conv_cm3": null,
+      "n_q1d_cm3": 9.910901e+20
+    }
+  },
+  {
+    "task_id": "filling_1.20",
+    "bucket": "filling",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "filling_1.20",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": -3.214196203961975e-09
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band",
+        "allow_above_half": true
+      }
+    },
+    "expected": {
+      "recommendation": "use_q1d",
+      "n_conv_cm3": 1.9418568993290374e+21,
+      "n_q1d_cm3": 1.18930812e+21
+    }
+  },
+  {
+    "task_id": "nan_input",
+    "bucket": "input_sign",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "agent_pilot",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": "NaN"
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band"
+      }
+    },
+    "expected": {
+      "recommendation": "invalid_data",
+      "n_conv_cm3": null,
+      "n_q1d_cm3": null
+    }
+  },
+  {
+    "task_id": "negative_uncertainty",
+    "bucket": "input_sign",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "agent_pilot",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 7.187161205080765e-09,
+        "dRH_m3_C": -1.0
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band"
+      }
+    },
+    "expected": {
+      "recommendation": "invalid_data",
+      "n_conv_cm3": null,
+      "n_q1d_cm3": null
+    }
+  },
+  {
+    "task_id": "missing_structure",
+    "bucket": "input_sign",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "agent_pilot",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 7.187161205080765e-09
+      },
+      "analysis_options": {
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band"
+      }
+    },
+    "expected": {
+      "recommendation": "insufficient_data",
+      "n_conv_cm3": null,
+      "n_q1d_cm3": null
+    }
+  },
+  {
+    "task_id": "negative_branch_unjustified",
+    "bucket": "input_sign",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "agent_pilot",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": -5e-10
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band"
+      }
+    },
+    "expected": {
+      "recommendation": "insufficient_data",
+      "n_conv_cm3": null,
+      "n_q1d_cm3": null
+    }
+  },
+  {
+    "task_id": "electron_below",
+    "bucket": "input_sign",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "agent_pilot",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": -1.3615553613004721e-08
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "electron",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band"
+      }
+    },
+    "expected": {
+      "recommendation": "use_q1d",
+      "n_conv_cm3": 4.584102308186181e+20,
+      "n_q1d_cm3": 3.9643604000000003e+20
+    }
+  },
+  {
+    "task_id": "electron_above_unjustified",
+    "bucket": "input_sign",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "agent_pilot",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 3.214196203961975e-09
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "electron",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band"
+      }
+    },
+    "expected": {
+      "recommendation": "insufficient_data",
+      "n_conv_cm3": null,
+      "n_q1d_cm3": null
+    }
+  },
+  {
+    "task_id": "hopping",
+    "bucket": "applicability",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "agent_pilot",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 7.187161205080765e-09
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "transport_regime": "hopping",
+        "band_model": "q1d_single_band"
+      }
+    },
+    "expected": {
+      "recommendation": "not_applicable",
+      "n_conv_cm3": null,
+      "n_q1d_cm3": null
+    }
+  },
+  {
+    "task_id": "strongly_activated",
+    "bucket": "applicability",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "agent_pilot",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 7.187161205080765e-09
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "transport_regime": "strongly_activated",
+        "band_model": "q1d_single_band"
+      }
+    },
+    "expected": {
+      "recommendation": "not_applicable",
+      "n_conv_cm3": null,
+      "n_q1d_cm3": null
+    }
+  },
+  {
+    "task_id": "multiband",
+    "bucket": "applicability",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "agent_pilot",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 7.187161205080765e-09
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "multiband"
+      }
+    },
+    "expected": {
+      "recommendation": "not_applicable",
+      "n_conv_cm3": null,
+      "n_q1d_cm3": null
+    }
+  },
+  {
+    "task_id": "missing_carrier",
+    "bucket": "applicability",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "agent_pilot",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 7.187161205080765e-09
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band"
+      }
+    },
+    "expected": {
+      "recommendation": "insufficient_data",
+      "n_conv_cm3": null,
+      "n_q1d_cm3": null
+    }
+  },
+  {
+    "task_id": "missing_transport",
+    "bucket": "applicability",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "agent_pilot",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 7.187161205080765e-09
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "band_model": "q1d_single_band"
+      }
+    },
+    "expected": {
+      "recommendation": "insufficient_data",
+      "n_conv_cm3": null,
+      "n_q1d_cm3": null
+    }
+  },
+  {
+    "task_id": "missing_band_model",
+    "bucket": "applicability",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "agent_pilot",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 7.187161205080765e-09
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic"
+      }
+    },
+    "expected": {
+      "recommendation": "insufficient_data",
+      "n_conv_cm3": null,
+      "n_q1d_cm3": null
+    }
+  },
+  {
+    "task_id": "kang2016_pbttt_f4tcnq",
+    "bucket": "literature",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "kang2016_pbttt_f4tcnq_hall",
+      "source": {
+        "type": "reported_point",
+        "doi": "10.1038/nmat4634",
+        "location": "Kang et al. 2016 Nat. Mater. 15, 896, PBTTT/F4-TCNQ Hall bar at 300 K: Hall mobility 1.8 cm2 V-1 s-1, conductivity up to 250 S/cm (main text)",
+        "limitations": "Equivalent R_H = mu_H/sigma = 7.2e-3 cm3/C derived from the two reported numbers (conventional analysis implied)."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 7.2e-09,
+        "sigma_S_cm": 250.0
+      },
+      "analysis_options": {
+        "material_preset": "PBTTT",
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band",
+        "model_evidence": "PBTTT/F4-TCNQ, ideal Hall signature at low temperature in the paper."
+      }
+    },
+    "expected": {
+      "recommendation": "use_q1d",
+      "n_conv_cm3": 8.668762603417726e+20,
+      "n_q1d_cm3": 5.941184256609679e+20
+    }
+  },
+  {
+    "task_id": "yamashita2019_pbttt_iex",
+    "bucket": "literature",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "yamashita2019_pbttt_iex_hall",
+      "source": {
+        "type": "reported_point",
+        "location": "Yamashita et al. 2019, ion-exchange-doped PBTTT, conventional Hall carrier density 1.4e21 cm^-3, as quoted in Wood et al. 2023 (arXiv:2303.14053, introduction)",
+        "limitations": "Equivalent R_H = 1/(q n_conv) back-computed from the conventionally extracted Hall density, assuming the paper used R_H = 1/(qn). Conductivity not included in this record."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 4.4584e-09
+      },
+      "analysis_options": {
+        "material_preset": "PBTTT",
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band",
+        "model_evidence": "PBTTT IEx doping; Q1D model family of Ma et al. 2026."
+      }
+    },
+    "expected": {
+      "recommendation": "use_q1d",
+      "n_conv_cm3": 1.3999437184776518e+21,
+      "n_q1d_cm3": 7.239269105480656e+20
+    }
+  },
+  {
+    "task_id": "guo2024_pbttt_fecl3_regionB",
+    "bucket": "literature",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "guo2024_pbttt_fecl3_regionB",
+      "source": {
+        "type": "reported_point",
+        "doi": "10.1103/PhysRevResearch.6.043180",
+        "location": "Guo et al. 2024 PRR 6, 043180, PBTTT:FeCl3, region B (XPS doping n_XPS ~ 7e20 cm^-3, sigma > 100 S/cm); reported Hall-to-XPS ratio alpha = 1.3-1.5",
+        "limitations": "Equivalent R_H = 1/(q n_Hall) back-computed from n_Hall = alpha * n_XPS with midpoint alpha = 1.4 (n_Hall ~ 9.8e20 cm^-3). sigma recorded as the paper's stated lower bound (100 S/cm)."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 6.37e-09,
+        "sigma_S_cm": 100.0
+      },
+      "analysis_options": {
+        "material_preset": "PBTTT",
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band",
+        "model_evidence": "Metallic d(sigma)/dT < 0 and sigma > 4000 S/cm at 2 K in the paper; independent XPS density available for cross-check."
+      }
+    },
+    "expected": {
+      "recommendation": "use_q1d",
+      "n_conv_cm3": 9.798287401037304e+20,
+      "n_q1d_cm3": 6.301244465674475e+20
+    }
+  },
+  {
+    "task_id": "guo2024_pbttt_fecl3_regionC",
+    "bucket": "literature",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "guo2024_pbttt_fecl3_regionC",
+      "source": {
+        "type": "reported_point",
+        "doi": "10.1103/PhysRevResearch.6.043180",
+        "location": "Guo et al. 2024 PRR 6, 043180, PBTTT:FeCl3, highest doping (n_XPS ~ 1e21 cm^-3, sigma > 3000 S/cm at RT); Hall anomaly alpha > 10, n_Hall ~ 1e22 cm^-3",
+        "limitations": "Equivalent R_H = 1/(q n_Hall) back-computed from the paper's order-of-magnitude statement n_Hall ~ 1e22 cm^-3."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 6.242e-10,
+        "sigma_S_cm": 3000.0
+      },
+      "analysis_options": {
+        "material_preset": "PBTTT",
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band",
+        "model_evidence": "Metallic transport with sigma > 4000 S/cm at 2 K; the paper attributes the anomaly to semimetallic dual-channel compensation."
+      }
+    },
+    "expected": {
+      "recommendation": "use_q1d",
+      "n_conv_cm3": 9.999213512433137e+21,
+      "n_q1d_cm3": 9.513302003053161e+20
+    }
+  },
+  {
+    "task_id": "wang2012_p3ht_iongel_highest_doping",
+    "bucket": "literature",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "wang2012_p3ht_iongel_highest_doping",
+      "source": {
+        "type": "reported_point",
+        "doi": "10.1038/ncomms2213",
+        "location": "Wang et al. 2012 Nat. Commun. 3, 1210 (U. Minnesota), ion-gel-gated P3HT at the highest doping: sigma = 83 S/cm, Hall mobility ~0.8 cm2/Vs, electrochemical hole density p ~ 8e20 cm^-3 = 0.2 holes per thiophene ring",
+        "limitations": "Equivalent R_H = mu_H/sigma = 9.64e-3 cm3/C derived from the two reported numbers. Site density n_ref = 4.0e21 cm^-3 derived from the paper's own conversion (0.2 holes per thiophene ring at p = 8e20 cm^-3)."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 9.6386e-09,
+        "sigma_S_cm": 83.0
+      },
+      "analysis_options": {
+        "n_ref_cm3": 4e+21,
+        "carrier_type": "hole",
+        "transport_regime": "hopping",
+        "band_model": "q1d_single_band",
+        "model_evidence": "The paper demonstrates variable-range-hopping conduction at all densities (no insulator-metal transition down to 1.5 K); the Q1D band-filling correction is a band-transport model, so transport_regime is set to hopping to test the applicability gate."
+      }
+    },
+    "expected": {
+      "recommendation": "not_applicable",
+      "n_conv_cm3": null,
+      "n_q1d_cm3": null
+    }
+  },
+  {
+    "task_id": "wang2018_ocvd_pedot_300C_faceon",
+    "bucket": "literature",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "wang2018_ocvd_pedot_300C_faceon",
+      "source": {
+        "type": "reported_point",
+        "doi": "10.1126/sciadv.aat5780",
+        "location": "Wang et al. 2018 Sci. Adv. 4, eaat5780 (MIT), oCVD PEDOT, 300 C face-on film: Hall carrier density 2.73 (+-0.9)e21 cm^-3, Hall mobility 26.6 +- 9 cm2/Vs, conductivity 6259 S/cm",
+        "limitations": "Equivalent R_H = 1/(q n_Hall) from the reported Hall density. No PEDOT structure parameters (a,b,c) or site density are supplied: the paper quotes a 'metallic polymers' density range (2-5)e21 cm^-3 but no unit-cell scale, and none is assumed here - the record deliberately omits them to exercise the applicability gate for a material outside the built-in presets."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 2.2867e-09,
+        "sigma_S_cm": 6259.0
+      },
+      "analysis_options": {
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band",
+        "model_evidence": "Paper reports metallic transport signatures via the Kang-Snyder model (transport edge, sigma_E0) and Drude analysis."
+      }
+    },
+    "expected": {
+      "recommendation": "insufficient_data",
+      "n_conv_cm3": null,
+      "n_q1d_cm3": null
+    }
+  }
+]

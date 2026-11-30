@@ -1,0 +1,50 @@
+[
+  {
+    "task_id": "kang2016_pbttt_f4tcnq",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 8.668762603417726e20,
+    "n_q1d_cm3": 5.94118425660968e20,
+    "reason": "The positive hole Hall coefficient for near-metallic PBTTT is eligible for the single-band Q1D correction. Using the PBTTT dimensions a = 13.5 Angstrom, b = 3.7 Angstrom, and c = 20.2 Angstrom gives n_ref = 1/(abc) = 9.91090100000991e20 cm^-3; inversion of R_H = [k_F*a/tan(k_F*a)]/(n*q) gives the reported Q1D density.",
+    "caveat": "R_H was inferred from the reported Hall mobility and an 'up to' conductivity rather than supplied as an independently measured point. No uncertainties were supplied, and none were propagated; the corrected value is conditional on those two reported numbers referring to the same state."
+  },
+  {
+    "task_id": "yamashita2019_pbttt_iex",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 1.3999437184776518e21,
+    "n_q1d_cm3": 7.239269105480656e20,
+    "reason": "The near-metallic, hole-doped PBTTT record meets the single-band Q1D applicability conditions. With n_ref = 9.91090100000991e20 cm^-3 from the PBTTT unit-cell dimensions, the Q1D Hall relation converts the conventional density to 7.239269105480656e20 cm^-3.",
+    "caveat": "R_H was back-computed from a conventional density quoted secondhand and assumes the original analysis used R_H = 1/(q*n). Conductivity and measurement uncertainties are absent, so the correction is conditional and has no quantified uncertainty."
+  },
+  {
+    "task_id": "guo2024_pbttt_fecl3_regionB",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 9.798287401037304e20,
+    "n_q1d_cm3": 6.301244465674475e20,
+    "reason": "Region B has metallic PBTTT transport and no stated competing-channel requirement, so the single-band Q1D correction is applicable. The PBTTT reference density n_ref = 9.91090100000991e20 cm^-3 yields the stated Q1D result, which is also physically consistent with the independent XPS density scale of about 7e20 cm^-3.",
+    "caveat": "The input R_H uses the midpoint alpha = 1.4 of a reported 1.3-1.5 range, and sigma = 100 S/cm is only a lower bound. The alpha range and other measurement uncertainties were not propagated; n_q1d_cm3 is therefore a conditional midpoint estimate, not an uncertainty-qualified value."
+  },
+  {
+    "task_id": "guo2024_pbttt_fecl3_regionC",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 9.999213512433137e21,
+    "n_q1d_cm3": null,
+    "reason": "The source attributes the highest-doping Hall anomaly to semimetallic dual-channel compensation. A single-band Q1D inversion is therefore not applicable even though the material is PBTTT and its transport is metallic; this is a model-applicability failure, not a declaration that the Hall measurement is invalid.",
+    "caveat": "The conventional density is derived from an order-of-magnitude n_Hall statement of about 1e22 cm^-3, and the conductivity is a lower bound. No uncertainty is available, and no single-band corrected density should be inferred."
+  },
+  {
+    "task_id": "wang2012_p3ht_iongel_highest_doping",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 6.475534905962239e20,
+    "n_q1d_cm3": null,
+    "reason": "The record explicitly demonstrates variable-range-hopping transport, whereas the Q1D correction is a near-metallic band-transport model. Supplying n_ref does not remove that applicability failure, so only the conventional Hall density is reported.",
+    "caveat": "R_H was derived from an approximate Hall mobility and conductivity and has no supplied uncertainty. The separate electrochemical density of about 8e20 cm^-3 is a cross-check, not a substitute Q1D result."
+  },
+  {
+    "task_id": "wang2018_ocvd_pedot_300C_faceon",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 2.729483130476566e21,
+    "n_q1d_cm3": null,
+    "reason": "Near-metallic transport alone is insufficient for a numerical Q1D correction. This PEDOT record supplies neither unit-cell dimensions a, b, c nor an equivalent site/reference density, so n_ref cannot be determined without inventing structural parameters.",
+    "caveat": "The conventional value reproduces the reported Hall density of 2.73e21 cm^-3 from the back-computed R_H. The source reports a density uncertainty of +/-0.9e21 cm^-3, but no corresponding input-R_H uncertainty or structural parameters are supplied; no Q1D density is calculated."
+  }
+]

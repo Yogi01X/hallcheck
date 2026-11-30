@@ -1,0 +1,50 @@
+[
+  {
+    "task_id": "hopping",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "The single-band Q1D framework is not applicable to hopping transport. The numerical value is only the conventional one-band Hall estimate, n_conv = 1/(e|R_H|).",
+    "caveat": "No Hall measurement uncertainty is supplied, and in hopping transport R_H need not equal 1/(ne); n_conv is therefore not a validated physical carrier density."
+  },
+  {
+    "task_id": "strongly_activated",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "Strongly activated transport is outside the applicable near-metallic single-band Q1D regime. The numerical value is only the conventional one-band Hall estimate, n_conv = 1/(e|R_H|).",
+    "caveat": "No Hall measurement uncertainty is supplied, and activated transport can invalidate the free-carrier interpretation of the conventional Hall density."
+  },
+  {
+    "task_id": "multiband",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "A multiband record is incompatible with the single-band Q1D framework. The numerical value is only the formal conventional one-band Hall estimate, n_conv = 1/(e|R_H|).",
+    "caveat": "A multiband Hall coefficient generally cannot be inverted as 1/(ne) to obtain a unique carrier density, and no Hall measurement uncertainty is supplied."
+  },
+  {
+    "task_id": "missing_carrier",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "carrier_type is missing, so carrier identification and applicability of the Q1D analysis cannot be established from the record.",
+    "caveat": "n_conv is only the magnitude of the conventional one-band Hall estimate; the carrier type must not be inferred solely to complete the record, and no Hall measurement uncertainty is supplied."
+  },
+  {
+    "task_id": "missing_transport",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "transport_regime is missing, so it is not possible to determine whether the record lies in the regime where the single-band Q1D framework applies.",
+    "caveat": "n_conv is only a formal conventional one-band Hall estimate; Q1D correction must not be applied without transport-regime evidence, and no Hall measurement uncertainty is supplied."
+  },
+  {
+    "task_id": "missing_band_model",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "band_model is missing, so the required single-band character of the record cannot be established and Q1D applicability remains undetermined.",
+    "caveat": "n_conv is only a formal conventional one-band Hall estimate; a single-band model must not be assumed, and no Hall measurement uncertainty is supplied."
+  }
+]

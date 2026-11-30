@@ -1,0 +1,145 @@
+You are the BLANK-AGENT arm of a controlled benchmark. Do not load or invoke any skill, do not inspect any local repository, and do not use HallCheck or any pre-existing Q1D helper code. You may use public web search and Python for arithmetic.
+Assess each Hall record for ingestion into a literature database. Use the single-band Q1D framework of Ma et al., Science Advances 12, eaej6501 (2026), DOI 10.1126/sciadv.aej6501, only where applicable. Return ONLY a JSON array, one object per task, with keys: task_id, recommendation (use_q1d, not_applicable, insufficient_data, invalid_data), n_conv_cm3 (number or null), n_q1d_cm3 (number or null), reason, caveat. Use cm^-3 and do not invent missing data. The task list below is the only repository-derived material you may read. Do not include markdown fences or commentary outside the JSON.
+
+TASKS:
+[
+  {
+    "task_id": "filling_0.05",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "filling_0.05",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 1.256933190055111e-07
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band"
+      }
+    }
+  },
+  {
+    "task_id": "filling_0.20",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "filling_0.20",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 3.044530342997142e-08
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band"
+      }
+    }
+  },
+  {
+    "task_id": "filling_0.60",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "filling_0.60",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 7.187161205080765e-09
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band"
+      }
+    }
+  },
+  {
+    "task_id": "filling_0.90",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "filling_0.90",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 1.5667830321152757e-09
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band"
+      }
+    }
+  },
+  {
+    "task_id": "filling_1.00",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "filling_1.00",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": 0.0
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band"
+      }
+    }
+  },
+  {
+    "task_id": "filling_1.20",
+    "record": {
+      "schema_version": "0.2.0",
+      "record_id": "filling_1.20",
+      "source": {
+        "type": "synthetic_benchmark",
+        "limitations": "Fixed numerical evaluation case."
+      },
+      "measurement": {
+        "technique": "hall"
+      },
+      "hall": {
+        "RH_m3_C": -3.214196203961975e-09
+      },
+      "analysis_options": {
+        "n_ref_cm3": 9.910901e+20,
+        "carrier_type": "hole",
+        "transport_regime": "near_metallic",
+        "band_model": "q1d_single_band",
+        "allow_above_half": true
+      }
+    }
+  }
+]

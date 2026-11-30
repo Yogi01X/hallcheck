@@ -1,0 +1,50 @@
+[
+  {
+    "task_id": "filling_0.05",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 4.9656649405423845e19,
+    "n_q1d_cm3": 4.9554505e19,
+    "reason": "The record specifies near-metallic, single-band Q1D transport. The nominal conventional value is 1/(e R_H), converted from m^-3 to cm^-3; inversion of R_H=(1/(n q))*(k_F a)/tan(k_F a) with k_F a=(pi/2)(n/n_ref) gives the Q1D value.",
+    "caveat": "No Hall-coefficient uncertainty is supplied, so the Q1D density is a nominal model-dependent estimate without propagated uncertainty."
+  },
+  {
+    "task_id": "filling_0.20",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 2.050072875383598e20,
+    "n_q1d_cm3": 1.9821802e20,
+    "reason": "The near-metallic, single-band Q1D assumptions are explicitly satisfied. The conventional density was calculated as 1/(e R_H) in cm^-3 and the Q1D band-filling relation was inverted using the supplied n_ref.",
+    "caveat": "No Hall-coefficient uncertainty is supplied, so uncertainty in the corrected density cannot be quantified."
+  },
+  {
+    "task_id": "filling_0.60",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": 5.9465406e20,
+    "reason": "Q1D correction is applicable because the record declares near-metallic, single-band Q1D transport. At this filling the conventional inversion substantially overestimates the nominal carrier density; the Q1D relation gives the corrected value using n_ref.",
+    "caveat": "The result is conditional on the single-band Q1D model and supplied n_ref; no R_H uncertainty is available for error propagation."
+  },
+  {
+    "task_id": "filling_0.90",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 3.983646073849966e21,
+    "n_q1d_cm3": 8.9198109e20,
+    "reason": "The declared near-metallic Q1D single-band regime supports Q1D inversion. The small R_H makes the conventional 1/(e R_H) density diverge as half-filling is approached, whereas the Q1D inversion remains finite.",
+    "caveat": "Near the Hall zero, density extraction is highly sensitive to R_H; the missing R_H uncertainty is therefore especially important and no uncertainty can be assigned."
+  },
+  {
+    "task_id": "filling_1.00",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": 9.910901e20,
+    "reason": "R_H=0 is the Q1D model's half-filling point, k_F a=pi/2, corresponding nominally to n=n_ref. The conventional density is undefined because 1/(e R_H) diverges; this is a model-correction issue rather than grounds to reject the Hall record.",
+    "caveat": "This is only the exact nominal inversion of an ideal zero. With no R_H uncertainty or noise floor, half-filling and the density are not experimentally well constrained because inversion is singular here."
+  },
+  {
+    "task_id": "filling_1.20",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": -1.9418568993290374e21,
+    "n_q1d_cm3": 1.18930812e21,
+    "reason": "The negative R_H is consistent with transport beyond half-filling in the Q1D model, and allow_above_half is explicitly true. Inverting the Q1D relation on the above-half branch gives a positive physical carrier density; the listed n_conv is the formal signed conventional value 1/(e R_H).",
+    "caveat": "The negative conventional value is not a physical negative concentration and demonstrates failure of the conventional model here. No R_H uncertainty is supplied, and the above-half assignment depends on the permitted Q1D branch."
+  }
+]

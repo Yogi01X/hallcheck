@@ -1,0 +1,50 @@
+[
+  {
+    "task_id": "filling_0.05",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 4.965664940542385e19,
+    "n_q1d_cm3": 4.9554505000000004e19,
+    "reason": "The Hall record specifies a near-metallic single-band Q1D model. Using n_ref = 9.910901e20 cm^-3 and the Q1D relation R_H = (pi/(2 e n_ref)) cot(k_F a), inversion gives k_F a = 0.05 pi/2 and n_q1d = 0.05 n_ref. The conventional value is n_conv = 1/(e R_H).",
+    "caveat": "This is a synthetic fixed numerical case; the Q1D result assumes the stated single-band model and reference density."
+  },
+  {
+    "task_id": "filling_0.20",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 2.050072875383598e20,
+    "n_q1d_cm3": 1.9821802000000002e20,
+    "reason": "The Hall record specifies a near-metallic single-band Q1D model. Inversion of R_H = (pi/(2 e n_ref)) cot(k_F a) gives n_q1d = 0.20 n_ref; the conventional value is 1/(e R_H).",
+    "caveat": "This is a synthetic fixed numerical case; the conventional estimate already differs from the Q1D band-filling result."
+  },
+  {
+    "task_id": "filling_0.60",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": 5.9465406e20,
+    "reason": "The stated Q1D single-band regime applies. Inverting the Q1D Hall relation with n_ref = 9.910901e20 cm^-3 gives n_q1d = 0.60 n_ref, while n_conv = 1/(e R_H).",
+    "caveat": "This is a synthetic fixed numerical case; the conventional formula overestimates density as the sign-reversal point is approached."
+  },
+  {
+    "task_id": "filling_0.90",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 3.9836460738499665e21,
+    "n_q1d_cm3": 8.919810900000001e20,
+    "reason": "The positive but small Hall coefficient is consistent with Q1D filling below the zero-crossing. Q1D inversion gives n_q1d = 0.90 n_ref; the conventional value is 1/(e R_H).",
+    "caveat": "This is a synthetic fixed numerical case; the conventional value is strongly inflated near the Q1D sign-reversal point."
+  },
+  {
+    "task_id": "filling_1.00",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": 9.910901e20,
+    "reason": "Zero Hall coefficient is the Q1D sign-reversal point at k_F a = pi/2, corresponding to n_q1d = n_ref. The conventional density 1/(e R_H) is undefined at R_H = 0, so n_conv_cm3 is null.",
+    "caveat": "This exact zero is a synthetic idealization; in experimental data, uncertainty near the zero-crossing would require careful treatment."
+  },
+  {
+    "task_id": "filling_1.20",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": -1.9418568993290374e21,
+    "n_q1d_cm3": 1.18930812e21,
+    "reason": "The negative Hall coefficient is assigned to the above-half-filling Q1D branch because allow_above_half is true. Inversion gives n_q1d = 1.20 n_ref. The reported n_conv is the signed formal value 1/(e R_H).",
+    "caveat": "The negative conventional value is not a physical hole density; the above-half-filling interpretation depends on the explicitly allowed Q1D single-band branch."
+  }
+]

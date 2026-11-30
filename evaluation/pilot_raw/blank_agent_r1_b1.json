@@ -1,0 +1,50 @@
+[
+  {
+    "task_id": "filling_0.05",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 4.965664940542385e19,
+    "n_q1d_cm3": 4.9554505e19,
+    "reason": "The positive Hall coefficient and stipulated near-metallic single-band Q1D model support inversion with x = pi*f/2 and R_H = (1/(n_ref*q))*(x/tan(x))/f; the result is f = 0.05 and n_q1d = 0.05*n_ref.",
+    "caveat": "Assumes the stipulated Q1D band model and exact n_ref; no experimental uncertainty is supplied."
+  },
+  {
+    "task_id": "filling_0.20",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 2.050072875383598e20,
+    "n_q1d_cm3": 1.9821802e20,
+    "reason": "The Q1D band-filling relation with x = pi*f/2 reproduces the supplied Hall coefficient at f = 0.20, giving n_q1d = 0.20*n_ref.",
+    "caveat": "Assumes the stipulated Q1D band model and exact n_ref; no experimental uncertainty is supplied."
+  },
+  {
+    "task_id": "filling_0.60",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": 5.9465406e20,
+    "reason": "Above low filling, the conventional estimate is inflated; the Q1D relation with x = pi*f/2 gives f = 0.60 and n_q1d = 0.60*n_ref.",
+    "caveat": "Assumes the stipulated Q1D band model and exact n_ref; no experimental uncertainty is supplied."
+  },
+  {
+    "task_id": "filling_0.90",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 3.9836460738499665e21,
+    "n_q1d_cm3": 8.9198109e20,
+    "reason": "Near half-filling the small Hall coefficient makes the conventional density diverge, while the Q1D relation gives f = 0.90 and n_q1d = 0.90*n_ref.",
+    "caveat": "The conventional value is especially sensitive to the Hall coefficient near half-filling; the Q1D result assumes the stipulated model and exact n_ref."
+  },
+  {
+    "task_id": "filling_1.00",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": 9.910901e20,
+    "reason": "R_H = 0 is the Q1D half-filling point, x = pi/2, so the model gives f = 1.00 and n_q1d = n_ref; the conventional carrier density is undefined because it diverges.",
+    "caveat": "This is an exact synthetic zero with no uncertainty; a finite experimental Hall coefficient near zero would require uncertainty-aware inversion."
+  },
+  {
+    "task_id": "filling_1.20",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 1.9418568993290374e21,
+    "n_q1d_cm3": 1.18930812e21,
+    "reason": "With above-half filling explicitly allowed, the negative Hall coefficient is consistent with f = 1.20 in the Q1D model, giving n_q1d = 1.20*n_ref; n_conv is reported as the conventional magnitude.",
+    "caveat": "The negative R_H would imply electron-like transport under the conventional model despite the hole label; the Q1D interpretation relies on allow_above_half and the stipulated single-band model."
+  }
+]

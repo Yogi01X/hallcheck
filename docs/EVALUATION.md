@@ -73,7 +73,7 @@ cluster of individual points. [Ma et al. 2026](https://doi.org/10.1126/sciadv.ae
 
 The repository also contains nine external literature reports, including
 refusals for hopping transport, missing structural parameters and an
-out-of-scope bipolaron/sign case. The 37-test suite includes a deterministic
+out-of-scope bipolaron/sign case. The 39-test suite includes a deterministic
 70-case boundary evaluation: 40 filling anchors, 20 invalid/missing inputs and
 10 applicability/sign cases. All 70 pass with zero false acceptance or refusal;
 see `evaluation/run_boundary_evaluation.py` and `evaluation/boundary_scores.json`.
@@ -114,7 +114,17 @@ stored run-level records and a blank future template are also provided there. Ru
 python evaluation/run_evaluation.py
 ```
 
-### 3.3 Comparison with strong GitHub projects and skills
+### 3.3 Repeated 24-task Agent pilot
+
+A newer same-host pilot used 24 tasks in four buckets and three repeats per arm.
+Core correctness was 68/72 for the blank Agent, 69/72 for the simple Prompt and
+72/72 for HallCheck. Observed HallCheck differences were +5.56 and +4.17
+percentage points; both 98.75% Bonferroni-adjusted task-cluster bootstrap
+intervals include zero. These are exploratory observations, not statistically
+resolved superiority. All 144 Agent answers, exact prompts, scoring and clustered
+intervals are retained. Full report: [`docs/AGENT_PILOT.md`](AGENT_PILOT.md).
+
+### 3.4 Comparison with strong GitHub projects and skills
 
 A scoped GitHub search on 2026-11-30 found no public SKILL dedicated to Q1D Hall
 inversion or applicability-gated Hall screening for highly doped conducting
@@ -146,7 +156,8 @@ feature comparison is not evidence of superior general performance.
   validation. A 2026-11-30 follow-up found the article-level Cambridge record
   [10.17863/CAM.134430](https://doi.org/10.17863/CAM.134430); the retrieved record
   supplied the abstract but no raw curve files, so no new validation is claimed.
-- Repeated, multi-model agent runs before generalising the 6/7 and 7/7 results.
+- Larger, multi-model confirmatory runs before generalising the same-host
+  24-task, three-repeat pilot.
 - External-user sessions and failure logs; recruitment is not performed in this
   phase, so no adoption or usability claim is made.
 - A head-to-head benchmark if a public same-task Q1D Hall skill becomes

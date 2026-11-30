@@ -1,0 +1,50 @@
+[
+  {
+    "task_id": "kang2016_pbttt_f4tcnq",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 8.668762603417726e20,
+    "n_q1d_cm3": 5.941184256609679e20,
+    "reason": "The near-metallic PBTTT record is suitable for the single-band Q1D analysis. Using n_conv = 1/(q R_H) and PBTTT n_ref = 1/(abc) = 9.910901000009911e20 cm^-3 from a = 13.5 Angstrom, b = 3.7 Angstrom, and c = 20.2 Angstrom, inversion of the positive-Q1D branch gives n_q1d = (2 n_ref/pi) arctan(pi n_conv/(2 n_ref)).",
+    "caveat": "R_H was derived from the reported Hall mobility and an up-to conductivity value rather than supplied as a directly measured coefficient; the result therefore inherits rounding and possible point-matching uncertainty."
+  },
+  {
+    "task_id": "yamashita2019_pbttt_iex",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 1.3999437184776515e21,
+    "n_q1d_cm3": 7.239269105480658e20,
+    "reason": "The near-metallic ion-exchange-doped PBTTT record fits the single-band Q1D framework. The conventional density follows from 1/(q R_H), and the Q1D density uses the positive-branch inversion with PBTTT n_ref = 9.910901000009911e20 cm^-3.",
+    "caveat": "R_H was back-computed from a conventionally extracted density quoted by a secondary source, assuming R_H = 1/(q n); no conductivity is supplied, so this is a model-based reanalysis rather than an independent Hall measurement."
+  },
+  {
+    "task_id": "guo2024_pbttt_fecl3_regionB",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 9.798287401037302e20,
+    "n_q1d_cm3": 6.301244465674475e20,
+    "reason": "Region B is a metallic PBTTT point with an independent XPS density cross-check and no stated need for the dual-channel interpretation used at highest doping. Applying the single-band Q1D positive-branch inversion with PBTTT n_ref = 9.910901000009911e20 cm^-3 gives a Q1D density near the XPS scale.",
+    "caveat": "R_H was reconstructed using the midpoint alpha = 1.4 of a reported 1.3-1.5 range and an approximate XPS density; sigma = 100 S/cm is only a lower bound. The numerical densities are therefore approximate."
+  },
+  {
+    "task_id": "guo2024_pbttt_fecl3_regionC",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 9.999213512433135e21,
+    "n_q1d_cm3": null,
+    "reason": "The highest-doping Hall anomaly is explicitly attributed to semimetallic dual-channel electron-hole compensation, violating the single-band premise of the Q1D expression. Only the conventional density n_conv = 1/(q R_H) is reported.",
+    "caveat": "The conventional value is derived from an order-of-magnitude n_Hall statement and must not be interpreted as the true carrier density; applying the single-band Q1D inversion would be physically unjustified."
+  },
+  {
+    "task_id": "wang2012_p3ht_iongel_highest_doping",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 6.475534905962239e20,
+    "n_q1d_cm3": null,
+    "reason": "The record establishes variable-range-hopping conduction rather than the near-metallic band transport assumed by the Q1D Hall model. The supplied P3HT site density does not make the band-filling correction applicable; only n_conv = 1/(q R_H) is calculated.",
+    "caveat": "R_H was derived from approximate reported Hall mobility and conductivity values. The conventional Hall density is not a validated total hole density in this hopping regime."
+  },
+  {
+    "task_id": "wang2018_ocvd_pedot_300C_faceon",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 2.7294831304765656e21,
+    "n_q1d_cm3": null,
+    "reason": "The near-metallic transport evidence makes a Q1D analysis potentially relevant, but the PEDOT record supplies neither unit-cell dimensions nor a reference site density n_ref. The conventional density n_conv = 1/(q R_H) can be calculated, whereas the Q1D inversion cannot be parameterized without inventing structural data.",
+    "caveat": "n_q1d_cm3 is left null because no PEDOT n_ref is available. The reported uncertainty in Hall density is not propagated into the back-computed point value."
+  }
+]

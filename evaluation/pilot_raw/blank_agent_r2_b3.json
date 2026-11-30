@@ -1,0 +1,50 @@
+[
+  {
+    "task_id": "hopping",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "The conventional Hall density magnitude is 1/(e*RH), converted from m^-3 to cm^-3. The Q1D framework of Ma et al. is a metallic band-filling model intended for near-metallic transport, whereas this record explicitly specifies hopping transport.",
+    "caveat": "The conventional value is only a reference calculation; no Q1D density should be assigned to this hopping-transport record."
+  },
+  {
+    "task_id": "strongly_activated",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "The conventional Hall density magnitude is 1/(e*RH), converted from m^-3 to cm^-3. Strongly activated transport is outside the near-metallic regime for which Ma et al. present the single-band Q1D framework as generally applicable.",
+    "caveat": "The conventional value is only a reference calculation; applying the Q1D metallic model here would be an unsupported extrapolation."
+  },
+  {
+    "task_id": "multiband",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "The conventional Hall density magnitude is 1/(e*RH), converted from m^-3 to cm^-3. Although the record specifies near-metallic transport, its multiband designation is incompatible with the specified single-band Q1D model.",
+    "caveat": "A multiband Hall analysis would require additional band-resolved information; the single-band Q1D density must remain null."
+  },
+  {
+    "task_id": "missing_carrier",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "RH is finite and positive, so the conventional Hall density magnitude can be calculated. However, carrier_type is missing from a record that otherwise requests single-band Q1D analysis.",
+    "caveat": "Do not infer the missing carrier type or compute a Q1D result until the required carrier metadata are supplied."
+  },
+  {
+    "task_id": "missing_transport",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "RH is finite and positive, so the conventional Hall density magnitude can be calculated. However, transport_regime is missing, preventing an applicability assessment for the near-metallic Q1D framework.",
+    "caveat": "Do not assume near-metallic transport; the Q1D density remains null until the transport regime is documented."
+  },
+  {
+    "task_id": "missing_band_model",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "RH is finite and positive, so the conventional Hall density magnitude can be calculated. However, band_model is missing, so the required single-Q1D-band assumption cannot be verified.",
+    "caveat": "Do not assume a single-band model; the Q1D density remains null until the band-model metadata are supplied."
+  }
+]

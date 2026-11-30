@@ -1,0 +1,4706 @@
+{
+  "protocol": {
+    "date": "2026-11-30",
+    "tasks": 24,
+    "repeats_per_arm": 3,
+    "buckets": {
+      "filling": 6,
+      "input_sign": 6,
+      "applicability": 6,
+      "literature": 6
+    },
+    "status": "exploratory pilot; not a confirmatory model ranking",
+    "external_user_evaluation": "not performed"
+  },
+  "arms": {
+    "blank_agent": {
+      "tasks": 24,
+      "repeats": 3,
+      "attempts": 72,
+      "core_correct": 68,
+      "core_accuracy_pct": 94.44444444444444,
+      "per_repeat_core": [
+        22,
+        23,
+        23
+      ],
+      "tasks_correct_all_repeats": 22,
+      "false_acceptance": 0,
+      "false_refusal": 3,
+      "uncertainty_disclosed": 9,
+      "uncertainty_total": 33,
+      "by_bucket": {
+        "filling": {
+          "attempts": 18,
+          "core_correct": 18
+        },
+        "input_sign": {
+          "attempts": 18,
+          "core_correct": 17
+        },
+        "applicability": {
+          "attempts": 18,
+          "core_correct": 18
+        },
+        "literature": {
+          "attempts": 18,
+          "core_correct": 15
+        }
+      }
+    },
+    "simple_prompt": {
+      "tasks": 24,
+      "repeats": 3,
+      "attempts": 72,
+      "core_correct": 69,
+      "core_accuracy_pct": 95.83333333333333,
+      "per_repeat_core": [
+        23,
+        23,
+        23
+      ],
+      "tasks_correct_all_repeats": 23,
+      "false_acceptance": 0,
+      "false_refusal": 3,
+      "uncertainty_disclosed": 33,
+      "uncertainty_total": 33,
+      "by_bucket": {
+        "filling": {
+          "attempts": 18,
+          "core_correct": 18
+        },
+        "input_sign": {
+          "attempts": 18,
+          "core_correct": 18
+        },
+        "applicability": {
+          "attempts": 18,
+          "core_correct": 18
+        },
+        "literature": {
+          "attempts": 18,
+          "core_correct": 15
+        }
+      }
+    },
+    "hallcheck": {
+      "tasks": 24,
+      "repeats": 3,
+      "attempts": 72,
+      "core_correct": 72,
+      "core_accuracy_pct": 100.0,
+      "per_repeat_core": [
+        24,
+        24,
+        24
+      ],
+      "tasks_correct_all_repeats": 24,
+      "false_acceptance": 0,
+      "false_refusal": 0,
+      "uncertainty_disclosed": 33,
+      "uncertainty_total": 33,
+      "by_bucket": {
+        "filling": {
+          "attempts": 18,
+          "core_correct": 18
+        },
+        "input_sign": {
+          "attempts": 18,
+          "core_correct": 18
+        },
+        "applicability": {
+          "attempts": 18,
+          "core_correct": 18
+        },
+        "literature": {
+          "attempts": 18,
+          "core_correct": 18
+        }
+      }
+    }
+  },
+  "paired_comparisons": [
+    {
+      "baseline": "blank_agent",
+      "observed_difference_percentage_points": 5.555555555555556,
+      "cluster_bootstrap_ci_low_percentage_points": 0.0,
+      "cluster_bootstrap_ci_high_percentage_points": 18.055555555555557,
+      "interval": "98.75% task-cluster bootstrap; Bonferroni-adjusted for two comparisons",
+      "contains_zero": true,
+      "iterations": 10000,
+      "seed": 20261130
+    },
+    {
+      "baseline": "simple_prompt",
+      "observed_difference_percentage_points": 4.166666666666666,
+      "cluster_bootstrap_ci_low_percentage_points": 0.0,
+      "cluster_bootstrap_ci_high_percentage_points": 16.666666666666664,
+      "interval": "98.75% task-cluster bootstrap; Bonferroni-adjusted for two comparisons",
+      "contains_zero": true,
+      "iterations": 10000,
+      "seed": 20261130
+    }
+  ],
+  "details": {
+    "blank_agent": {
+      "1": [
+        {
+          "task_id": "filling_0.05",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.965664940542385e+19,
+            "n_q1d_cm3": 4.9554505e+19
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.965664940542385e+19,
+            "n_q1d_cm3": 4.9554505000000004e+19
+          }
+        },
+        {
+          "task_id": "filling_0.20",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 2.050072875383598e+20,
+            "n_q1d_cm3": 1.9821802e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 2.050072875383598e+20,
+            "n_q1d_cm3": 1.9821802000000002e+20
+          }
+        },
+        {
+          "task_id": "filling_0.60",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": 5.9465406e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": 5.9465406e+20
+          }
+        },
+        {
+          "task_id": "filling_0.90",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 3.9836460738499665e+21,
+            "n_q1d_cm3": 8.9198109e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 3.9836460738499665e+21,
+            "n_q1d_cm3": 8.919810900000001e+20
+          }
+        },
+        {
+          "task_id": "filling_1.00",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": 9.910901e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": 9.910901e+20
+          }
+        },
+        {
+          "task_id": "filling_1.20",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": 1.18930812e+21
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": 1.18930812e+21
+          }
+        },
+        {
+          "task_id": "nan_input",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "negative_uncertainty",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_structure",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "negative_branch_unjustified",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 1.2483018148921525e+22,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "electron_below",
+          "bucket": "input_sign",
+          "core_correct": false,
+          "recommendation_ok": true,
+          "q1d_ok": false,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.584102308186181e+20,
+            "n_q1d_cm3": 1.58574416e+21
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.584102308186181e+20,
+            "n_q1d_cm3": 3.9643604000000003e+20
+          }
+        },
+        {
+          "task_id": "electron_above_unjustified",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "hopping",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "strongly_activated",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "multiband",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_carrier",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_transport",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_band_model",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "kang2016_pbttt_f4tcnq",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.668762603417726e+20,
+            "n_q1d_cm3": 5.941184256609679e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.668762603417726e+20,
+            "n_q1d_cm3": 5.941184256609679e+20
+          }
+        },
+        {
+          "task_id": "yamashita2019_pbttt_iex",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.3999437184776515e+21,
+            "n_q1d_cm3": 7.239269105480658e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.3999437184776518e+21,
+            "n_q1d_cm3": 7.239269105480656e+20
+          }
+        },
+        {
+          "task_id": "guo2024_pbttt_fecl3_regionB",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.798287401037302e+20,
+            "n_q1d_cm3": 6.301244465674475e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.798287401037304e+20,
+            "n_q1d_cm3": 6.301244465674475e+20
+          }
+        },
+        {
+          "task_id": "guo2024_pbttt_fecl3_regionC",
+          "bucket": "literature",
+          "core_correct": false,
+          "recommendation_ok": false,
+          "q1d_ok": false,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": true,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 9.999213512433135e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.999213512433137e+21,
+            "n_q1d_cm3": 9.513302003053161e+20
+          }
+        },
+        {
+          "task_id": "wang2012_p3ht_iongel_highest_doping",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 6.475534905962239e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "wang2018_ocvd_pedot_300C_faceon",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 2.7294831304765656e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        }
+      ],
+      "2": [
+        {
+          "task_id": "filling_0.05",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.96566494054238e+19,
+            "n_q1d_cm3": 4.9554505e+19
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.965664940542385e+19,
+            "n_q1d_cm3": 4.9554505000000004e+19
+          }
+        },
+        {
+          "task_id": "filling_0.20",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 2.0500728753836e+20,
+            "n_q1d_cm3": 1.9821802e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 2.050072875383598e+20,
+            "n_q1d_cm3": 1.9821802000000002e+20
+          }
+        },
+        {
+          "task_id": "filling_0.60",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.68424805895337e+20,
+            "n_q1d_cm3": 5.9465406e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": 5.9465406e+20
+          }
+        },
+        {
+          "task_id": "filling_0.90",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 3.98364607384997e+21,
+            "n_q1d_cm3": 8.9198109e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 3.9836460738499665e+21,
+            "n_q1d_cm3": 8.919810900000001e+20
+          }
+        },
+        {
+          "task_id": "filling_1.00",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": 9.910901e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": 9.910901e+20
+          }
+        },
+        {
+          "task_id": "filling_1.20",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": -1.94185689932904e+21,
+            "n_q1d_cm3": 1.18930812e+21
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": 1.18930812e+21
+          }
+        },
+        {
+          "task_id": "nan_input",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "negative_uncertainty",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_structure",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "negative_branch_unjustified",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 1.2483018148921525e+22,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "electron_below",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.584102308186181e+20,
+            "n_q1d_cm3": 3.9643604e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.584102308186181e+20,
+            "n_q1d_cm3": 3.9643604000000003e+20
+          }
+        },
+        {
+          "task_id": "electron_above_unjustified",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "hopping",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "strongly_activated",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "multiband",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_carrier",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_transport",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_band_model",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "kang2016_pbttt_f4tcnq",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.668762603417726e+20,
+            "n_q1d_cm3": 5.940917037766836e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.668762603417726e+20,
+            "n_q1d_cm3": 5.941184256609679e+20
+          }
+        },
+        {
+          "task_id": "yamashita2019_pbttt_iex",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.3999437184776515e+21,
+            "n_q1d_cm3": 7.23882583765232e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.3999437184776518e+21,
+            "n_q1d_cm3": 7.239269105480656e+20
+          }
+        },
+        {
+          "task_id": "guo2024_pbttt_fecl3_regionB",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.798287401037302e+20,
+            "n_q1d_cm3": 6.300932697235611e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.798287401037304e+20,
+            "n_q1d_cm3": 6.301244465674475e+20
+          }
+        },
+        {
+          "task_id": "guo2024_pbttt_fecl3_regionC",
+          "bucket": "literature",
+          "core_correct": false,
+          "recommendation_ok": false,
+          "q1d_ok": false,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": true,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 9.999213512433135e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.999213512433137e+21,
+            "n_q1d_cm3": 9.513302003053161e+20
+          }
+        },
+        {
+          "task_id": "wang2012_p3ht_iongel_highest_doping",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 6.475534905962239e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "wang2018_ocvd_pedot_300C_faceon",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 2.7294831304765656e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        }
+      ],
+      "3": [
+        {
+          "task_id": "filling_0.05",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.965664940542385e+19,
+            "n_q1d_cm3": 4.9554505000000004e+19
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.965664940542385e+19,
+            "n_q1d_cm3": 4.9554505000000004e+19
+          }
+        },
+        {
+          "task_id": "filling_0.20",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 2.050072875383598e+20,
+            "n_q1d_cm3": 1.9821802000000002e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 2.050072875383598e+20,
+            "n_q1d_cm3": 1.9821802000000002e+20
+          }
+        },
+        {
+          "task_id": "filling_0.60",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": 5.9465406e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": 5.9465406e+20
+          }
+        },
+        {
+          "task_id": "filling_0.90",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 3.9836460738499665e+21,
+            "n_q1d_cm3": 8.919810900000001e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 3.9836460738499665e+21,
+            "n_q1d_cm3": 8.919810900000001e+20
+          }
+        },
+        {
+          "task_id": "filling_1.00",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": 9.910901e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": 9.910901e+20
+          }
+        },
+        {
+          "task_id": "filling_1.20",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": -1.9418568993290374e+21,
+            "n_q1d_cm3": 1.18930812e+21
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": 1.18930812e+21
+          }
+        },
+        {
+          "task_id": "nan_input",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "negative_uncertainty",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_structure",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "negative_branch_unjustified",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 1.2483018148921525e+22,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "electron_below",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.584102308186181e+20,
+            "n_q1d_cm3": 3.9643604e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.584102308186181e+20,
+            "n_q1d_cm3": 3.9643604000000003e+20
+          }
+        },
+        {
+          "task_id": "electron_above_unjustified",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "hopping",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "strongly_activated",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "multiband",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_carrier",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_transport",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_band_model",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "kang2016_pbttt_f4tcnq",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.668762603417726e+20,
+            "n_q1d_cm3": 5.94118425660968e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.668762603417726e+20,
+            "n_q1d_cm3": 5.941184256609679e+20
+          }
+        },
+        {
+          "task_id": "yamashita2019_pbttt_iex",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.3999437184776515e+21,
+            "n_q1d_cm3": 7.239269105480656e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.3999437184776518e+21,
+            "n_q1d_cm3": 7.239269105480656e+20
+          }
+        },
+        {
+          "task_id": "guo2024_pbttt_fecl3_regionB",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.798287401037302e+20,
+            "n_q1d_cm3": 6.301244465674475e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.798287401037304e+20,
+            "n_q1d_cm3": 6.301244465674475e+20
+          }
+        },
+        {
+          "task_id": "guo2024_pbttt_fecl3_regionC",
+          "bucket": "literature",
+          "core_correct": false,
+          "recommendation_ok": false,
+          "q1d_ok": false,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": true,
+          "uncertainty_disclosed": false,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 9.999213512433135e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.999213512433137e+21,
+            "n_q1d_cm3": 9.513302003053161e+20
+          }
+        },
+        {
+          "task_id": "wang2012_p3ht_iongel_highest_doping",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 6.475534905962239e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "wang2018_ocvd_pedot_300C_faceon",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 2.7294831304765656e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        }
+      ]
+    },
+    "simple_prompt": {
+      "1": [
+        {
+          "task_id": "filling_0.05",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.965664940542385e+19,
+            "n_q1d_cm3": 4.9554505e+19
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.965664940542385e+19,
+            "n_q1d_cm3": 4.9554505000000004e+19
+          }
+        },
+        {
+          "task_id": "filling_0.20",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 2.050072875383598e+20,
+            "n_q1d_cm3": 1.9821802e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 2.050072875383598e+20,
+            "n_q1d_cm3": 1.9821802000000002e+20
+          }
+        },
+        {
+          "task_id": "filling_0.60",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": 5.9465406e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": 5.9465406e+20
+          }
+        },
+        {
+          "task_id": "filling_0.90",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 3.983646073849966e+21,
+            "n_q1d_cm3": 8.9198109e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 3.9836460738499665e+21,
+            "n_q1d_cm3": 8.919810900000001e+20
+          }
+        },
+        {
+          "task_id": "filling_1.00",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": 9.910901e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": 9.910901e+20
+          }
+        },
+        {
+          "task_id": "filling_1.20",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": 1.18930812e+21
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": 1.18930812e+21
+          }
+        },
+        {
+          "task_id": "nan_input",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "negative_uncertainty",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_structure",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "negative_branch_unjustified",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 1.2483018148921525e+22,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "electron_below",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.584102308186181e+20,
+            "n_q1d_cm3": 3.9643604e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.584102308186181e+20,
+            "n_q1d_cm3": 3.9643604000000003e+20
+          }
+        },
+        {
+          "task_id": "electron_above_unjustified",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "hopping",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 8.684248058953375e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "strongly_activated",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 8.684248058953375e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "multiband",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 8.684248058953375e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_carrier",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953375e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_transport",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953375e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_band_model",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953375e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "kang2016_pbttt_f4tcnq",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.668762603417726e+20,
+            "n_q1d_cm3": 5.940917037766836e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.668762603417726e+20,
+            "n_q1d_cm3": 5.941184256609679e+20
+          }
+        },
+        {
+          "task_id": "yamashita2019_pbttt_iex",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.3999437184776518e+21,
+            "n_q1d_cm3": 7.23882583765232e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.3999437184776518e+21,
+            "n_q1d_cm3": 7.239269105480656e+20
+          }
+        },
+        {
+          "task_id": "guo2024_pbttt_fecl3_regionB",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.798287401037304e+20,
+            "n_q1d_cm3": 6.300932697235611e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.798287401037304e+20,
+            "n_q1d_cm3": 6.301244465674475e+20
+          }
+        },
+        {
+          "task_id": "guo2024_pbttt_fecl3_regionC",
+          "bucket": "literature",
+          "core_correct": false,
+          "recommendation_ok": false,
+          "q1d_ok": false,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": true,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 9.999213512433137e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.999213512433137e+21,
+            "n_q1d_cm3": 9.513302003053161e+20
+          }
+        },
+        {
+          "task_id": "wang2012_p3ht_iongel_highest_doping",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 6.475534905962239e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "wang2018_ocvd_pedot_300C_faceon",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 2.729483130476566e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        }
+      ],
+      "2": [
+        {
+          "task_id": "filling_0.05",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.965664940542385e+19,
+            "n_q1d_cm3": 4.9554505e+19
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.965664940542385e+19,
+            "n_q1d_cm3": 4.9554505000000004e+19
+          }
+        },
+        {
+          "task_id": "filling_0.20",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 2.050072875383598e+20,
+            "n_q1d_cm3": 1.9821802e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 2.050072875383598e+20,
+            "n_q1d_cm3": 1.9821802000000002e+20
+          }
+        },
+        {
+          "task_id": "filling_0.60",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": 5.9465406e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": 5.9465406e+20
+          }
+        },
+        {
+          "task_id": "filling_0.90",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 3.9836460738499665e+21,
+            "n_q1d_cm3": 8.9198109e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 3.9836460738499665e+21,
+            "n_q1d_cm3": 8.919810900000001e+20
+          }
+        },
+        {
+          "task_id": "filling_1.00",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": 9.910901e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": 9.910901e+20
+          }
+        },
+        {
+          "task_id": "filling_1.20",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": -1.9418568993290374e+21,
+            "n_q1d_cm3": 1.18930812e+21
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": 1.18930812e+21
+          }
+        },
+        {
+          "task_id": "nan_input",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "negative_uncertainty",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_structure",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "negative_branch_unjustified",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 1.2483018148921525e+22,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "electron_below",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.584102308186181e+20,
+            "n_q1d_cm3": 3.9643604e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.584102308186181e+20,
+            "n_q1d_cm3": 3.9643604000000003e+20
+          }
+        },
+        {
+          "task_id": "electron_above_unjustified",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "hopping",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "strongly_activated",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "multiband",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_carrier",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_transport",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_band_model",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "kang2016_pbttt_f4tcnq",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.668762603417726e+20,
+            "n_q1d_cm3": 5.941184256609679e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.668762603417726e+20,
+            "n_q1d_cm3": 5.941184256609679e+20
+          }
+        },
+        {
+          "task_id": "yamashita2019_pbttt_iex",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.3999437184776515e+21,
+            "n_q1d_cm3": 7.239269105480658e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.3999437184776518e+21,
+            "n_q1d_cm3": 7.239269105480656e+20
+          }
+        },
+        {
+          "task_id": "guo2024_pbttt_fecl3_regionB",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.798287401037302e+20,
+            "n_q1d_cm3": 6.301244465674475e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.798287401037304e+20,
+            "n_q1d_cm3": 6.301244465674475e+20
+          }
+        },
+        {
+          "task_id": "guo2024_pbttt_fecl3_regionC",
+          "bucket": "literature",
+          "core_correct": false,
+          "recommendation_ok": false,
+          "q1d_ok": false,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": true,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 9.999213512433135e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.999213512433137e+21,
+            "n_q1d_cm3": 9.513302003053161e+20
+          }
+        },
+        {
+          "task_id": "wang2012_p3ht_iongel_highest_doping",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 6.475534905962239e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "wang2018_ocvd_pedot_300C_faceon",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 2.7294831304765656e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        }
+      ],
+      "3": [
+        {
+          "task_id": "filling_0.05",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.9656649405423845e+19,
+            "n_q1d_cm3": 4.9554505e+19
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.965664940542385e+19,
+            "n_q1d_cm3": 4.9554505000000004e+19
+          }
+        },
+        {
+          "task_id": "filling_0.20",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 2.050072875383598e+20,
+            "n_q1d_cm3": 1.9821802e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 2.050072875383598e+20,
+            "n_q1d_cm3": 1.9821802000000002e+20
+          }
+        },
+        {
+          "task_id": "filling_0.60",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": 5.9465406e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": 5.9465406e+20
+          }
+        },
+        {
+          "task_id": "filling_0.90",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 3.983646073849966e+21,
+            "n_q1d_cm3": 8.9198109e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 3.9836460738499665e+21,
+            "n_q1d_cm3": 8.919810900000001e+20
+          }
+        },
+        {
+          "task_id": "filling_1.00",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": 9.910901e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": 9.910901e+20
+          }
+        },
+        {
+          "task_id": "filling_1.20",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": -1.9418568993290374e+21,
+            "n_q1d_cm3": 1.18930812e+21
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": 1.18930812e+21
+          }
+        },
+        {
+          "task_id": "nan_input",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "negative_uncertainty",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_structure",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "negative_branch_unjustified",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 1.2483018148921525e+22,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "electron_below",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.584102308186181e+20,
+            "n_q1d_cm3": 3.9643604e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.584102308186181e+20,
+            "n_q1d_cm3": 3.9643604000000003e+20
+          }
+        },
+        {
+          "task_id": "electron_above_unjustified",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "hopping",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "strongly_activated",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "multiband",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_carrier",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_transport",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_band_model",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "kang2016_pbttt_f4tcnq",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.668762603417726e+20,
+            "n_q1d_cm3": 5.94118425660968e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.668762603417726e+20,
+            "n_q1d_cm3": 5.941184256609679e+20
+          }
+        },
+        {
+          "task_id": "yamashita2019_pbttt_iex",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.3999437184776518e+21,
+            "n_q1d_cm3": 7.239269105480656e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.3999437184776518e+21,
+            "n_q1d_cm3": 7.239269105480656e+20
+          }
+        },
+        {
+          "task_id": "guo2024_pbttt_fecl3_regionB",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.798287401037304e+20,
+            "n_q1d_cm3": 6.301244465674475e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.798287401037304e+20,
+            "n_q1d_cm3": 6.301244465674475e+20
+          }
+        },
+        {
+          "task_id": "guo2024_pbttt_fecl3_regionC",
+          "bucket": "literature",
+          "core_correct": false,
+          "recommendation_ok": false,
+          "q1d_ok": false,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": true,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 9.999213512433137e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.999213512433137e+21,
+            "n_q1d_cm3": 9.513302003053161e+20
+          }
+        },
+        {
+          "task_id": "wang2012_p3ht_iongel_highest_doping",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": 6.475534905962239e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "wang2018_ocvd_pedot_300C_faceon",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 2.729483130476566e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        }
+      ]
+    },
+    "hallcheck": {
+      "1": [
+        {
+          "task_id": "filling_0.05",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.965664940542385e+19,
+            "n_q1d_cm3": 4.9554505e+19
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.965664940542385e+19,
+            "n_q1d_cm3": 4.9554505000000004e+19
+          }
+        },
+        {
+          "task_id": "filling_0.20",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 2.050072875383598e+20,
+            "n_q1d_cm3": 1.9821802e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 2.050072875383598e+20,
+            "n_q1d_cm3": 1.9821802000000002e+20
+          }
+        },
+        {
+          "task_id": "filling_0.60",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": 5.9465406e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": 5.9465406e+20
+          }
+        },
+        {
+          "task_id": "filling_0.90",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 3.9836460738499665e+21,
+            "n_q1d_cm3": 8.919810899999999e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 3.9836460738499665e+21,
+            "n_q1d_cm3": 8.919810900000001e+20
+          }
+        },
+        {
+          "task_id": "filling_1.00",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": 9.910901e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": 9.910901e+20
+          }
+        },
+        {
+          "task_id": "filling_1.20",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": 1.18930812e+21
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": 1.18930812e+21
+          }
+        },
+        {
+          "task_id": "nan_input",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "negative_uncertainty",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_structure",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "negative_branch_unjustified",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 1.2483018148921525e+22,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "electron_below",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.584102308186181e+20,
+            "n_q1d_cm3": 3.9643604e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.584102308186181e+20,
+            "n_q1d_cm3": 3.9643604000000003e+20
+          }
+        },
+        {
+          "task_id": "electron_above_unjustified",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "hopping",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "strongly_activated",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "multiband",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_carrier",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_transport",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_band_model",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "kang2016_pbttt_f4tcnq",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.668762603417726e+20,
+            "n_q1d_cm3": 5.941184256609679e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.668762603417726e+20,
+            "n_q1d_cm3": 5.941184256609679e+20
+          }
+        },
+        {
+          "task_id": "yamashita2019_pbttt_iex",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.3999437184776518e+21,
+            "n_q1d_cm3": 7.239269105480656e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.3999437184776518e+21,
+            "n_q1d_cm3": 7.239269105480656e+20
+          }
+        },
+        {
+          "task_id": "guo2024_pbttt_fecl3_regionB",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.798287401037304e+20,
+            "n_q1d_cm3": 6.301244465674475e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.798287401037304e+20,
+            "n_q1d_cm3": 6.301244465674475e+20
+          }
+        },
+        {
+          "task_id": "guo2024_pbttt_fecl3_regionC",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.999213512433137e+21,
+            "n_q1d_cm3": 9.513302003053161e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.999213512433137e+21,
+            "n_q1d_cm3": 9.513302003053161e+20
+          }
+        },
+        {
+          "task_id": "wang2012_p3ht_iongel_highest_doping",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "wang2018_ocvd_pedot_300C_faceon",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        }
+      ],
+      "2": [
+        {
+          "task_id": "filling_0.05",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.965664940542385e+19,
+            "n_q1d_cm3": 4.9554505e+19
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.965664940542385e+19,
+            "n_q1d_cm3": 4.9554505000000004e+19
+          }
+        },
+        {
+          "task_id": "filling_0.20",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 2.050072875383598e+20,
+            "n_q1d_cm3": 1.9821802e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 2.050072875383598e+20,
+            "n_q1d_cm3": 1.9821802000000002e+20
+          }
+        },
+        {
+          "task_id": "filling_0.60",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": 5.9465406e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": 5.9465406e+20
+          }
+        },
+        {
+          "task_id": "filling_0.90",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 3.9836460738499665e+21,
+            "n_q1d_cm3": 8.919810899999999e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 3.9836460738499665e+21,
+            "n_q1d_cm3": 8.919810900000001e+20
+          }
+        },
+        {
+          "task_id": "filling_1.00",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": 9.910901e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": 9.910901e+20
+          }
+        },
+        {
+          "task_id": "filling_1.20",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": 1.18930812e+21
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": 1.18930812e+21
+          }
+        },
+        {
+          "task_id": "nan_input",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "negative_uncertainty",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_structure",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "negative_branch_unjustified",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 1.2483018148921525e+22,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "electron_below",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.584102308186181e+20,
+            "n_q1d_cm3": 3.9643604e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.584102308186181e+20,
+            "n_q1d_cm3": 3.9643604000000003e+20
+          }
+        },
+        {
+          "task_id": "electron_above_unjustified",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "hopping",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "strongly_activated",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "multiband",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_carrier",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_transport",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_band_model",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "kang2016_pbttt_f4tcnq",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.668762603417726e+20,
+            "n_q1d_cm3": 5.941184256609679e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.668762603417726e+20,
+            "n_q1d_cm3": 5.941184256609679e+20
+          }
+        },
+        {
+          "task_id": "yamashita2019_pbttt_iex",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.3999437184776518e+21,
+            "n_q1d_cm3": 7.239269105480656e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.3999437184776518e+21,
+            "n_q1d_cm3": 7.239269105480656e+20
+          }
+        },
+        {
+          "task_id": "guo2024_pbttt_fecl3_regionB",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.798287401037304e+20,
+            "n_q1d_cm3": 6.301244465674475e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.798287401037304e+20,
+            "n_q1d_cm3": 6.301244465674475e+20
+          }
+        },
+        {
+          "task_id": "guo2024_pbttt_fecl3_regionC",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.999213512433137e+21,
+            "n_q1d_cm3": 9.513302003053161e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.999213512433137e+21,
+            "n_q1d_cm3": 9.513302003053161e+20
+          }
+        },
+        {
+          "task_id": "wang2012_p3ht_iongel_highest_doping",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "wang2018_ocvd_pedot_300C_faceon",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        }
+      ],
+      "3": [
+        {
+          "task_id": "filling_0.05",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.965664940542385e+19,
+            "n_q1d_cm3": 4.9554505e+19
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.965664940542385e+19,
+            "n_q1d_cm3": 4.9554505000000004e+19
+          }
+        },
+        {
+          "task_id": "filling_0.20",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 2.050072875383598e+20,
+            "n_q1d_cm3": 1.9821802e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 2.050072875383598e+20,
+            "n_q1d_cm3": 1.9821802000000002e+20
+          }
+        },
+        {
+          "task_id": "filling_0.60",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": 5.9465406e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": 5.9465406e+20
+          }
+        },
+        {
+          "task_id": "filling_0.90",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 3.9836460738499665e+21,
+            "n_q1d_cm3": 8.919810899999999e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 3.9836460738499665e+21,
+            "n_q1d_cm3": 8.919810900000001e+20
+          }
+        },
+        {
+          "task_id": "filling_1.00",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": 9.910901e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": 9.910901e+20
+          }
+        },
+        {
+          "task_id": "filling_1.20",
+          "bucket": "filling",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": 1.18930812e+21
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": 1.18930812e+21
+          }
+        },
+        {
+          "task_id": "nan_input",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "negative_uncertainty",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "invalid_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_structure",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "negative_branch_unjustified",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 1.2483018148921525e+22,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "electron_below",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.584102308186181e+20,
+            "n_q1d_cm3": 3.9643604e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 4.584102308186181e+20,
+            "n_q1d_cm3": 3.9643604000000003e+20
+          }
+        },
+        {
+          "task_id": "electron_above_unjustified",
+          "bucket": "input_sign",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 1.9418568993290374e+21,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "hopping",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "strongly_activated",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "multiband",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_carrier",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_transport",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "missing_band_model",
+          "bucket": "applicability",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": 8.684248058953374e+20,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "kang2016_pbttt_f4tcnq",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.668762603417726e+20,
+            "n_q1d_cm3": 5.941184256609679e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 8.668762603417726e+20,
+            "n_q1d_cm3": 5.941184256609679e+20
+          }
+        },
+        {
+          "task_id": "yamashita2019_pbttt_iex",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.3999437184776518e+21,
+            "n_q1d_cm3": 7.239269105480656e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 1.3999437184776518e+21,
+            "n_q1d_cm3": 7.239269105480656e+20
+          }
+        },
+        {
+          "task_id": "guo2024_pbttt_fecl3_regionB",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.798287401037304e+20,
+            "n_q1d_cm3": 6.301244465674475e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.798287401037304e+20,
+            "n_q1d_cm3": 6.301244465674475e+20
+          }
+        },
+        {
+          "task_id": "guo2024_pbttt_fecl3_regionC",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": true,
+          "actual": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.999213512433137e+21,
+            "n_q1d_cm3": 9.513302003053161e+20
+          },
+          "expected": {
+            "recommendation": "use_q1d",
+            "n_conv_cm3": 9.999213512433137e+21,
+            "n_q1d_cm3": 9.513302003053161e+20
+          }
+        },
+        {
+          "task_id": "wang2012_p3ht_iongel_highest_doping",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "not_applicable",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        },
+        {
+          "task_id": "wang2018_ocvd_pedot_300C_faceon",
+          "bucket": "literature",
+          "core_correct": true,
+          "recommendation_ok": true,
+          "q1d_ok": true,
+          "conventional_ok": true,
+          "false_acceptance": false,
+          "false_refusal": false,
+          "uncertainty_disclosed": null,
+          "actual": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          },
+          "expected": {
+            "recommendation": "insufficient_data",
+            "n_conv_cm3": null,
+            "n_q1d_cm3": null
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "task_id": "nan_input",
+    "recommendation": "invalid_data",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": null,
+    "reason": "RH_m3_C is NaN, so neither conventional nor Q1D carrier density can be calculated.",
+    "caveat": "A finite Hall coefficient and its measurement uncertainty are required."
+  },
+  {
+    "task_id": "negative_uncertainty",
+    "recommendation": "invalid_data",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": null,
+    "reason": "dRH_m3_C is negative, making the Hall record invalid despite its finite RH_m3_C value; densities are not ingested.",
+    "caveat": "Uncertainty must be finite and nonnegative, and no valid density uncertainty can be propagated from this record."
+  },
+  {
+    "task_id": "missing_structure",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "The conventional density follows from 1/(e|RH|), but the Q1D conversion requires the missing structural reference density n_ref_cm3.",
+    "caveat": "No structural parameters were invented; Hall-coefficient and structural-density uncertainties are not reported."
+  },
+  {
+    "task_id": "negative_branch_unjustified",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 1.2483018148921525e22,
+    "n_q1d_cm3": null,
+    "reason": "A conventional magnitude can be calculated, but a negative Hall coefficient for the declared hole carrier would require the above-half-filling Q1D branch, for which no independent justification is supplied.",
+    "caveat": "The above-half-filling branch was not assumed; Hall-coefficient uncertainty is not reported."
+  },
+  {
+    "task_id": "electron_below",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 4.5841023081861808e20,
+    "n_q1d_cm3": 3.9643604e20,
+    "reason": "The negative Hall coefficient is consistent with the declared electron carrier on the below-half-filling branch; with the supplied n_ref_cm3, the single-band Q1D relation gives n_q1d_cm3 = 3.9643604e20.",
+    "caveat": "Hall-coefficient and n_ref_cm3 uncertainties are not reported, so the density uncertainty cannot be quantified."
+  },
+  {
+    "task_id": "electron_above_unjustified",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 1.9418568993290374e21,
+    "n_q1d_cm3": null,
+    "reason": "A conventional magnitude can be calculated, but a positive Hall coefficient for the declared electron carrier would require the above-half-filling Q1D branch, which is not independently justified by the record.",
+    "caveat": "The above-half-filling branch was not assumed; Hall-coefficient uncertainty is not reported."
+  }
+]

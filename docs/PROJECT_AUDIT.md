@@ -47,5 +47,7 @@ the current execution scope.
   refusal and is included in CI.
 - Quickstart, artifact flow, failure recovery, search log and available runtime
   metadata are now documented.
-- External-user recruitment, repeated Agent runs and independent raw-curve
-  validation remain unexecuted; no external-use claim is made.
+- External-user recruitment and independent raw-curve validation remain
+  unexecuted. A 24-task, three-repeat same-host Agent pilot is now complete;
+  larger multi-model confirmatory evaluation remains open. No external-use claim
+  is made.

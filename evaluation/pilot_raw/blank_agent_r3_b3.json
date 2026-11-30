@@ -1,0 +1,50 @@
+[
+  {
+    "task_id": "hopping",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "The record specifies hopping transport, so the single-band Q1D band framework is not applicable; n_conv_cm3 is only the formal value 1/(e|RH|), converted from m^-3 to cm^-3.",
+    "caveat": "The conventional Hall density must not be interpreted as a Q1D band-carrier density for hopping transport; n_ref_cm3 does not make the framework applicable."
+  },
+  {
+    "task_id": "strongly_activated",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "The record specifies strongly activated transport, so the single-band Q1D band framework is not applicable; n_conv_cm3 is only the formal value 1/(e|RH|), converted from m^-3 to cm^-3.",
+    "caveat": "The conventional Hall density must not be interpreted as a Q1D band-carrier density for strongly activated transport; n_ref_cm3 does not make the framework applicable."
+  },
+  {
+    "task_id": "multiband",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "The record explicitly specifies a multiband model, whereas the cited framework is single-band Q1D; n_conv_cm3 is only the formal single-band Hall value 1/(e|RH|), converted to cm^-3.",
+    "caveat": "A single RH value is insufficient to resolve multiband carrier densities, and the formal conventional density should not be treated as a multiband analysis result."
+  },
+  {
+    "task_id": "missing_carrier",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "The Q1D single-band and near-metallic labels are present, but carrier_type is missing, so a Q1D carrier-density result cannot be assigned without inventing data; n_conv_cm3 is the formal magnitude 1/(e|RH|) in cm^-3.",
+    "caveat": "Do not infer the carrier type from n_ref_cm3 or from the sign convention of RH; the missing carrier type must be supplied by the source."
+  },
+  {
+    "task_id": "missing_transport",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "The record lacks transport_regime, which is needed to establish applicability of the single-band Q1D framework; n_conv_cm3 is the formal magnitude 1/(e|RH|) in cm^-3.",
+    "caveat": "Do not assume near-metallic transport merely because band_model is q1d_single_band or because n_ref_cm3 is supplied."
+  },
+  {
+    "task_id": "missing_band_model",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "The record lacks band_model, so applicability of the single-band Q1D framework cannot be established even though carrier type and transport regime are present; n_conv_cm3 is the formal magnitude 1/(e|RH|) in cm^-3.",
+    "caveat": "Do not infer a single-band Q1D model from n_ref_cm3; the band model must be supported by the record or its source."
+  }
+]

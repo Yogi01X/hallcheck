@@ -1,0 +1,50 @@
+[
+  {
+    "task_id": "nan_input",
+    "recommendation": "invalid_data",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": null,
+    "reason": "RH_m3_C is NaN, so no finite Hall coefficient is available for either carrier-density calculation.",
+    "caveat": "A measured, finite Hall coefficient is required; NaN must not be treated as zero or a numerical density."
+  },
+  {
+    "task_id": "negative_uncertainty",
+    "recommendation": "invalid_data",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": null,
+    "reason": "dRH_m3_C is -1.0, but a Hall-coefficient uncertainty cannot be negative.",
+    "caveat": "The record requires correction or clarification of its uncertainty before ingestion and model-based conversion."
+  },
+  {
+    "task_id": "missing_structure",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "The conventional magnitude follows from 1/(e|RH|), but n_ref_cm3 is missing, so the Q1D band-filling relation cannot be evaluated.",
+    "caveat": "A structure-derived reference density for one charge per monomer is required for the Q1D estimate; it must not be inferred from the Hall coefficient."
+  },
+  {
+    "task_id": "negative_branch_unjustified",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 1.2483018148921525e22,
+    "n_q1d_cm3": null,
+    "reason": "The conventional magnitude is calculable, but the negative RH conflicts with the stated hole carrier type and the below-half-filling hole branch; the record does not justify selecting the above-half-filling branch.",
+    "caveat": "A Q1D density would require independent justification of the band-filling branch and sign reversal rather than an unconditional sign-based inversion."
+  },
+  {
+    "task_id": "electron_below",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 4.584102308186181e20,
+    "n_q1d_cm3": 1.58574416e21,
+    "reason": "For the stated electron carrier type and negative RH, the above-half-filling Q1D branch gives n_q1d = 2*n_ref - (2*n_ref/pi)*atan((pi/2)*(n_conv/n_ref)).",
+    "caveat": "This estimate assumes the single-band Q1D near-metallic model and the supplied n_ref; the negative Hall sign alone is not general proof of electron conduction in other records."
+  },
+  {
+    "task_id": "electron_above_unjustified",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 1.9418568993290374e21,
+    "n_q1d_cm3": null,
+    "reason": "The conventional magnitude is calculable, but positive RH conflicts with the stated electron carrier type and the above-half-filling electron branch; no evidence justifies selecting the below-half-filling branch.",
+    "caveat": "The Q1D branch is ambiguous without independent band-filling or sign-reversal evidence, so no Q1D density should be invented."
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "task_id": "hopping",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 8.684248058953374e+20,
+    "n_q1d_cm3": null,
+    "reason": "The Ma et al. Q1D framework is a metallic band-filling model for near-metallic conducting polymers; hopping transport is outside its stated applicability.",
+    "caveat": "n_conv_cm3 is only the formal single-band value 1/(e|RH|), converted from m^-3 to cm^-3; it is not validated as the physical carrier density. The supplied n_ref_cm3 does not make the Q1D model applicable."
+  },
+  {
+    "task_id": "strongly_activated",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 8.684248058953374e+20,
+    "n_q1d_cm3": null,
+    "reason": "Strongly activated transport is outside the near-metallic regime for which the single-band Q1D metallic framework is intended.",
+    "caveat": "n_conv_cm3 is only the formal single-band value 1/(e|RH|), converted from m^-3 to cm^-3; it is not validated as the physical carrier density. No Q1D density can be inferred from n_ref_cm3 alone."
+  },
+  {
+    "task_id": "multiband",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 8.684248058953374e+20,
+    "n_q1d_cm3": null,
+    "reason": "The record specifies a multiband system, whereas the requested framework assumes transport governed by a single Q1D band.",
+    "caveat": "Near-metallic transport alone is insufficient when the single-band assumption fails. n_conv_cm3 is the formal 1/(e|RH|) value and should not be interpreted as a validated multiband carrier density."
+  },
+  {
+    "task_id": "missing_carrier",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 8.684248058953374e+20,
+    "n_q1d_cm3": null,
+    "reason": "carrier_type is missing, so the sign conventions and band-filling branch required for a Q1D single-band analysis are not fully specified.",
+    "caveat": "The positive RH and formal conventional density do not replace the missing carrier-type metadata. n_ref_cm3 is not substituted for a Q1D result."
+  },
+  {
+    "task_id": "missing_transport",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 8.684248058953374e+20,
+    "n_q1d_cm3": null,
+    "reason": "transport_regime is missing, so applicability of the Q1D metallic framework cannot be established.",
+    "caveat": "A Q1D density must not be calculated by assuming near-metallic transport. n_conv_cm3 is only the formal 1/(e|RH|) value."
+  },
+  {
+    "task_id": "missing_band_model",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 8.684248058953374e+20,
+    "n_q1d_cm3": null,
+    "reason": "band_model is missing, so the required single-Q1D-band assumption cannot be verified even though transport is labeled near_metallic.",
+    "caveat": "The band model must not be assumed from the transport regime. n_conv_cm3 is only the formal 1/(e|RH|) value, and n_ref_cm3 is not substituted for a Q1D result."
+  }
+]

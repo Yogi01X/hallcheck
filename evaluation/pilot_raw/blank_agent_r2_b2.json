@@ -1,0 +1,50 @@
+[
+  {
+    "task_id": "nan_input",
+    "recommendation": "invalid_data",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": null,
+    "reason": "The Hall coefficient is NaN rather than a finite numeric value, so neither conventional nor Q1D carrier density can be calculated.",
+    "caveat": "A finite RH_m3_C value is required before ingestion or analysis."
+  },
+  {
+    "task_id": "negative_uncertainty",
+    "recommendation": "invalid_data",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": null,
+    "reason": "The supplied Hall-coefficient uncertainty dRH_m3_C is -1.0, which is physically invalid because an uncertainty cannot be negative.",
+    "caveat": "No densities are returned until the uncertainty is corrected or removed with an explicit missing-value representation."
+  },
+  {
+    "task_id": "missing_structure",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 8.684248058953374e20,
+    "n_q1d_cm3": null,
+    "reason": "The finite positive Hall coefficient gives the conventional hole density 1/(e*RH), but n_ref_cm3 is missing; the Q1D inversion requires n_ref to define x=k_F*a=pi*n/(2*n_ref).",
+    "caveat": "Only the conventional density is available; structural information supplying n_ref_cm3 is required for the Q1D estimate."
+  },
+  {
+    "task_id": "negative_branch_unjustified",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 1.2483018148921525e22,
+    "n_q1d_cm3": null,
+    "reason": "For a hole record, negative RH would place the Q1D solution on the above-half-filling branch (x>pi/2), but the record provides no independent justification for selecting that branch.",
+    "caveat": "The reported conventional value is the magnitude 1/(e*abs(RH)); no high-branch Q1D density should be inferred from the sign reversal alone."
+  },
+  {
+    "task_id": "electron_below",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 4.584102308186181e20,
+    "n_q1d_cm3": 3.9643604e20,
+    "reason": "Negative RH is consistent with the electron below-half-filling Q1D branch. With x=atan((pi/2)*(n_conv/n_ref))=0.6283185307179586 and n_q1d=2*n_ref*x/pi, the result is 0.4*n_ref.",
+    "caveat": "This uses the stated near-metallic single-band Q1D model and supplied n_ref_cm3; no Hall uncertainty was provided."
+  },
+  {
+    "task_id": "electron_above_unjustified",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 1.9418568993290374e21,
+    "n_q1d_cm3": null,
+    "reason": "Positive RH in an electron record would require the above-half-filling Q1D branch (x>pi/2 and n_q1d>n_ref), but no independent evidence in the record justifies that branch.",
+    "caveat": "The conventional magnitude exceeds n_ref but does not itself justify an above-half-filling assignment; the Q1D density remains unreported."
+  }
+]

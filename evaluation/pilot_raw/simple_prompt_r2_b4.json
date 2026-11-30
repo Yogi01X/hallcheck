@@ -1,0 +1,50 @@
+[
+  {
+    "task_id": "kang2016_pbttt_f4tcnq",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 8.668762603417726e20,
+    "n_q1d_cm3": 5.941184256609679e20,
+    "reason": "The near-metallic PBTTT record is eligible for the positive-RH, single-band Q1D inversion. Using the PBTTT unit-cell dimensions a=13.5 Angstrom, b=3.7 Angstrom, and c=20.2 Angstrom gives n_ref=9.910901e20 cm^-3; n_q1d=(2*n_ref/pi)*atan(pi*n_conv/(2*n_ref)).",
+    "caveat": "RH is back-computed from rounded reported mobility and conductivity rather than supplied as a directly tabulated Hall coefficient. No uncertainty is available, so the output densities are unpropagated point estimates; the Q1D value is a model correction, not evidence that the original measurement was invalid."
+  },
+  {
+    "task_id": "yamashita2019_pbttt_iex",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 1.3999437184776515e21,
+    "n_q1d_cm3": 7.239269105480658e20,
+    "reason": "The near-metallic, single-band PBTTT assignment supports Q1D reanalysis. With n_ref=9.910901e20 cm^-3 from the PBTTT unit cell, inversion of n_conv=(2*n_ref/pi)*tan(pi*n_q1d/(2*n_ref)) gives the listed n_q1d.",
+    "caveat": "The density is a secondary-source quotation and RH is reconstructed by assuming conventional Hall analysis; conductivity is absent. No uncertainty is supplied, so neither input nor corrected density has an uncertainty estimate."
+  },
+  {
+    "task_id": "guo2024_pbttt_fecl3_regionB",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 9.798287401037302e20,
+    "n_q1d_cm3": 6.301244465674475e20,
+    "reason": "Metallic transport and the absence of a stated multiband complication make the single-band Q1D framework applicable to region B. The PBTTT preset n_ref=9.910901e20 cm^-3 yields a corrected density close to the independent approximate XPS density of 7e20 cm^-3.",
+    "caveat": "RH is back-computed using the midpoint alpha=1.4 of a reported 1.3-1.5 range and an approximate XPS density; the 100 S/cm conductivity is a lower bound. The Q1D result is therefore a midpoint model estimate without a propagated uncertainty, not an independent validation measurement."
+  },
+  {
+    "task_id": "guo2024_pbttt_fecl3_regionC",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 9.999213512433135e21,
+    "n_q1d_cm3": null,
+    "reason": "The source attributes the highest-doping Hall anomaly to semimetallic dual-channel compensation. That violates the single-band assumption, so a Q1D single-band inversion would be physically inappropriate.",
+    "caveat": "n_conv is only the formal 1/(q*RH) value and must not be interpreted as a true carrier density. RH is reconstructed from an order-of-magnitude Hall density, conductivity is a lower bound, and no uncertainty is supplied."
+  },
+  {
+    "task_id": "wang2012_p3ht_iongel_highest_doping",
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 6.475534905962239e20,
+    "n_q1d_cm3": null,
+    "reason": "The reported variable-range-hopping transport, persisting without an insulator-metal transition, is outside the band-transport regime assumed by the Q1D band-filling correction. Supplying n_ref does not remove this applicability failure.",
+    "caveat": "The conventional value is a formal conversion of RH, which itself was derived from approximate reported mobility and conductivity. No uncertainty is provided, and no Q1D density should be inferred for this hopping record."
+  },
+  {
+    "task_id": "wang2018_ocvd_pedot_300C_faceon",
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 2.7294831304765656e21,
+    "n_q1d_cm3": null,
+    "reason": "A Q1D inversion requires a material-specific site density or equivalent unit-cell dimensions. This PEDOT record supplies neither a,b,c nor n_ref, so n_q1d cannot be calculated without inventing structural parameters.",
+    "caveat": "The formal conventional density agrees with the reported approximately 2.73e21 cm^-3, but the reported experimental uncertainty cannot be propagated through a Q1D correction without the missing structural input and its uncertainty. Metallic signatures alone do not supply those parameters."
+  }
+]

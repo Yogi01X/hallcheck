@@ -1,0 +1,50 @@
+[
+  {
+    "task_id": "filling_0.05",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 4.96566494054238e19,
+    "n_q1d_cm3": 4.9554505e19,
+    "reason": "The record specifies near-metallic single-band Q1D transport. Using n_conv=1/(e R_H) and the Q1D band-filling relation gives filling f=0.05 and n_q1d=f n_ref.",
+    "caveat": "Synthetic fixed case; the Q1D density assumes the supplied n_ref and single-band model. At low filling, n_conv and n_q1d are nearly equal."
+  },
+  {
+    "task_id": "filling_0.20",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 2.0500728753836e20,
+    "n_q1d_cm3": 1.9821802e20,
+    "reason": "The record specifies near-metallic single-band Q1D transport. Inversion of the Q1D Hall relation gives filling f=0.20 and n_q1d=f n_ref.",
+    "caveat": "Synthetic fixed case; the Q1D density assumes the supplied n_ref and single-band model."
+  },
+  {
+    "task_id": "filling_0.60",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 8.68424805895337e20,
+    "n_q1d_cm3": 5.9465406e20,
+    "reason": "The record specifies near-metallic single-band Q1D transport. Inversion of the Q1D Hall relation gives filling f=0.60 and n_q1d=f n_ref.",
+    "caveat": "Synthetic fixed case; the conventional Hall density increasingly overestimates the Q1D carrier density as half filling is approached."
+  },
+  {
+    "task_id": "filling_0.90",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 3.98364607384997e21,
+    "n_q1d_cm3": 8.9198109e20,
+    "reason": "The record specifies near-metallic single-band Q1D transport. Inversion of the Q1D Hall relation gives filling f=0.90 and n_q1d=f n_ref.",
+    "caveat": "Synthetic fixed case; proximity to the half-filling Hall singularity makes the conventional density especially misleading."
+  },
+  {
+    "task_id": "filling_1.00",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": 9.910901e20,
+    "reason": "Zero R_H is the expected Q1D half-filling point, f=1, so n_q1d=n_ref. The conventional expression 1/(e R_H) is undefined at zero R_H.",
+    "caveat": "n_conv_cm3 is null rather than infinite; the vanishing Hall coefficient must not be interpreted as an infinite physical carrier density."
+  },
+  {
+    "task_id": "filling_1.20",
+    "recommendation": "use_q1d",
+    "n_conv_cm3": -1.94185689932904e21,
+    "n_q1d_cm3": 1.18930812e21,
+    "reason": "The negative Hall coefficient is consistent with Q1D band filling above half filling. With allow_above_half=true, the upper-branch solution is f=1.20 and n_q1d=f n_ref.",
+    "caveat": "The signed conventional value reflects Hall sign reversal, not a negative physical carrier density; the above-half branch is selected only because the record explicitly allows it."
+  }
+]

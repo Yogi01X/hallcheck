@@ -36,16 +36,17 @@ researchers analysing highly doped polymers and teams curating transport data.
 | PBTTT region B | 40.0% | 10.0% | 30.0 percentage points |
 | PBTTT region C | 899.9% | 4.9% | 895.1 percentage points |
 
-These are literature reported-point checks, not raw-curve reanalyses. **Agent
-baseline:** in a seven-case, single-run audit, core correctness was 6/7 for a
-blank Agent, 7/7 for a simple Prompt and 7/7 for HallCheck. Thus the demonstrated
-gain over the simple Prompt is not single-answer accuracy, but deterministic
-execution, schema validation, stable rule IDs, input hashing, batch ingestion and
-regression tests. No direct public Q1D Hall SKILL was found for a fair top-skill
-percentage comparison.
+These are literature reported-point checks, not raw-curve reanalyses. **Repeated
+Agent pilot:** across 24 tasks and three repeats, core correctness was 68/72 for
+a blank Agent, 69/72 for a simple Prompt and 72/72 for HallCheck. The observed
+HallCheck gains were 5.56 and 4.17 percentage points, respectively; both
+Bonferroni-adjusted task-cluster intervals include zero, so this is exploratory,
+not evidence of statistically resolved superiority. HallCheck also provides
+schema validation, stable rule IDs, input hashing, batch ingestion and regression
+tests. No direct public Q1D Hall SKILL was found for a fair top-skill comparison.
 
 [Full business value, methods, benchmark evidence, adjacent GitHub projects and
-attribution](docs/EVALUATION.md).
+attribution](docs/EVALUATION.md) · [Repeated Agent pilot](docs/AGENT_PILOT.md).
 
 [Quickstart](docs/QUICKSTART.md) · [Workflow and failure recovery](docs/WORKFLOW.md) ·
 [Evidence-based project audit](docs/PROJECT_AUDIT.md) · [Search log](docs/SEARCH_LOG.md)
@@ -183,10 +184,11 @@ python -m pytest tests -q
 
 Tests cover paper-value anchors, model limits, zero Hall, non-finite input,
 sign conventions, structure uncertainty, custom 2D geometry, strict schema
-and batch isolation. The 37-test suite includes a deterministic 70-case
+and batch isolation. The 39-test suite includes a deterministic 70-case
 boundary evaluation with 40 filling anchors, 20 invalid/missing inputs and 10
 applicability/sign cases; all 70 pass with zero false acceptance or refusal.
-The separate seven-case Agent comparison remains a single-run pilot. examples/record.json is a single reported-value anchor;
+A separate 24-task, three-repeat Agent pilot and its clustered intervals are
+reported in [docs/AGENT_PILOT.md](docs/AGENT_PILOT.md). examples/record.json is a single reported-value anchor;
 illustrative entries in demo_literature.csv are not independent measured datasets.
 An external trial of nine records includes Kang 2016, Yamashita 2019, Wood 2023,
 independent Guo 2024 XPS comparisons and explicit out-of-scope refusals; see
