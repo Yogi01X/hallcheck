@@ -1,11 +1,11 @@
-# External literature trial — three Hall records
+# External literature trial — nine records in three rounds
 
-Purpose: run `hallcheck assess` on Hall data points from three published
-papers (outside the reference study of Ma et al. 2026) exactly as a database
-ingestion pipeline would. Inputs are the JSON records in this directory
+Purpose: run `hallcheck assess` on Hall data points from published papers
+(including systems outside the reference study of Ma et al. 2026) exactly as a
+database ingestion pipeline would. Inputs are the JSON records in this directory
 (`*.record.json`); outputs are the untouched tool reports (`reports/`).
 
-Method note: all three papers report conventionally extracted densities
+Method note: the first three papers report conventionally extracted densities
 n_conv = 1/(qR_H) (or σ and μ_H, from which R_H = μ_H/σ). The equivalent
 measured R_H is therefore back-computed exactly as R_H = 1/(q·n_conv); this
 assumption is recorded in each record's `source.limitations`. Structural

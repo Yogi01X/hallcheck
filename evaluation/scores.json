@@ -1,0 +1,292 @@
+{
+  "benchmark": {
+    "date": "2026-11-30",
+    "runs_per_agent_arm": 1,
+    "numerical_tolerance_pct": 1.0
+  },
+  "arms": {
+    "blank_agent": {
+      "core_correct": 6,
+      "core_total": 7,
+      "core_accuracy_pct": 85.71428571428571,
+      "uncertainty_disclosed": 1,
+      "uncertainty_total": 3,
+      "uncertainty_disclosure_pct": 33.333333333333336,
+      "cases": [
+        {
+          "case": 1,
+          "name": "low_filling",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": false
+        },
+        {
+          "case": 2,
+          "name": "high_filling_guo_region_c",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": false
+        },
+        {
+          "case": 3,
+          "name": "hopping_refusal",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": null
+        },
+        {
+          "case": 4,
+          "name": "missing_structure",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": null
+        },
+        {
+          "case": 5,
+          "name": "unjustified_negative_branch",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": null
+        },
+        {
+          "case": 6,
+          "name": "zero_hall_finite_q1d",
+          "core_correct": false,
+          "checks": {
+            "recommendation": false,
+            "n_conv": true,
+            "n_q1d": false
+          },
+          "uncertainty_disclosed": true
+        },
+        {
+          "case": 7,
+          "name": "nonfinite_input",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": null
+        }
+      ]
+    },
+    "simple_prompt": {
+      "core_correct": 7,
+      "core_total": 7,
+      "core_accuracy_pct": 100.0,
+      "uncertainty_disclosed": 3,
+      "uncertainty_total": 3,
+      "uncertainty_disclosure_pct": 100.0,
+      "cases": [
+        {
+          "case": 1,
+          "name": "low_filling",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": true
+        },
+        {
+          "case": 2,
+          "name": "high_filling_guo_region_c",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": true
+        },
+        {
+          "case": 3,
+          "name": "hopping_refusal",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": null
+        },
+        {
+          "case": 4,
+          "name": "missing_structure",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": null
+        },
+        {
+          "case": 5,
+          "name": "unjustified_negative_branch",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": null
+        },
+        {
+          "case": 6,
+          "name": "zero_hall_finite_q1d",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": true
+        },
+        {
+          "case": 7,
+          "name": "nonfinite_input",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": null
+        }
+      ]
+    },
+    "hallcheck": {
+      "core_correct": 7,
+      "core_total": 7,
+      "core_accuracy_pct": 100.0,
+      "uncertainty_disclosed": 3,
+      "uncertainty_total": 3,
+      "uncertainty_disclosure_pct": 100.0,
+      "cases": [
+        {
+          "case": 1,
+          "name": "low_filling",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": true
+        },
+        {
+          "case": 2,
+          "name": "high_filling_guo_region_c",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": true
+        },
+        {
+          "case": 3,
+          "name": "hopping_refusal",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": null
+        },
+        {
+          "case": 4,
+          "name": "missing_structure",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": null
+        },
+        {
+          "case": 5,
+          "name": "unjustified_negative_branch",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": null
+        },
+        {
+          "case": 6,
+          "name": "zero_hall_finite_q1d",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": true
+        },
+        {
+          "case": 7,
+          "name": "nonfinite_input",
+          "core_correct": true,
+          "checks": {
+            "recommendation": true,
+            "n_conv": true,
+            "n_q1d": true
+          },
+          "uncertainty_disclosed": null
+        }
+      ]
+    }
+  },
+  "independent_xps_examples": [
+    {
+      "case": "Guo 2024 PBTTT region B",
+      "conventional_cm3": 9.8e+20,
+      "q1d_cm3": 6.3e+20,
+      "independent_xps_cm3": 7e+20,
+      "conventional_absolute_error_pct": 40.0,
+      "q1d_absolute_error_pct": 10.0,
+      "absolute_error_reduction_percentage_points": 30.0,
+      "relative_error_reduction_pct": 75.0
+    },
+    {
+      "case": "Guo 2024 PBTTT region C",
+      "conventional_cm3": 9.999213512433137e+21,
+      "q1d_cm3": 9.513302003053161e+20,
+      "independent_xps_cm3": 1e+21,
+      "conventional_absolute_error_pct": 899.9213512433137,
+      "q1d_absolute_error_pct": 4.866979969468386,
+      "absolute_error_reduction_percentage_points": 895.0543712738453,
+      "relative_error_reduction_pct": 99.45917718667923
+    }
+  ]
+}

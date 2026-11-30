@@ -1,0 +1,58 @@
+[
+  {
+    "case": 1,
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 9.9932275192e19,
+    "n_q1d_cm3": 9.910901e19,
+    "reason": "The positive RH and stated near-metallic single-band Q1D regime support the below-half-filling inversion. Using n_conv=1/(eRH) and n_q1d=(2/pi)n_ref*atan[(pi/2)n_conv/n_ref] gives a density of 0.1*n_ref.",
+    "caveat": "No RH or n_ref uncertainty is supplied, so the reported densities are point estimates without propagated uncertainty."
+  },
+  {
+    "case": 2,
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 9.9992135124e21,
+    "n_q1d_cm3": 9.513302003e20,
+    "reason": "The large conventional Hall density is not itself invalid data; in the stated single-band Q1D regime it is corrected by the below-half-filling band-factor inversion using the supplied n_ref. Conductivity is not required for this density conversion.",
+    "caveat": "No RH or n_ref uncertainty is supplied, so no Q1D density uncertainty can be calculated; the limited precision of RH also limits the meaningful output precision."
+  },
+  {
+    "case": 3,
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 6.475534906e20,
+    "n_q1d_cm3": null,
+    "reason": "Explicit variable-range-hopping transport does not satisfy the coherent single-band Q1D Boltzmann-transport assumptions, so the band-filling correction must not be applied.",
+    "caveat": "n_conv is only the formal value 1/(eRH), not a validated total carrier density for the hopping system; no RH uncertainty is supplied."
+  },
+  {
+    "case": 4,
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 2.7294831305e21,
+    "n_q1d_cm3": null,
+    "reason": "Although the near-metallic description makes Q1D analysis potentially applicable, its inversion requires n_ref=1/(abc) or the structural parameters a, b, and c. None is supplied, and conductivity cannot substitute for them.",
+    "caveat": "Only the formal conventional Hall density can be calculated; the Q1D density and its uncertainty remain undetermined."
+  },
+  {
+    "case": 5,
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": -1.2483018149e22,
+    "n_q1d_cm3": null,
+    "reason": "The signed conventional value follows from 1/(eRH), but a negative RH requires the above-half-filling Q1D branch. That branch is not justified by the record and should not be selected merely to obtain a numerical correction.",
+    "caveat": "Negative RH is not intrinsically invalid in the Q1D model, which predicts a sign reversal above half filling; independent branch/filling evidence and RH uncertainty are needed before assigning n_q1d."
+  },
+  {
+    "case": 6,
+    "recommendation": "use_q1d",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": 9.910901e20,
+    "reason": "Exact RH=0 is the Q1D half-filling point, kF*a=pi/2, giving n_q1d=n_ref. The conventional expression 1/(eRH) is singular and therefore has no finite numerical value.",
+    "caveat": "This is the exact-zero model point estimate. Without RH uncertainty or measurement resolution, exact half filling cannot be experimentally established and no density uncertainty can be propagated."
+  },
+  {
+    "case": 7,
+    "recommendation": "invalid_data",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": null,
+    "reason": "RH='NaN' is nonnumeric missing data, so neither the conventional nor the Q1D carrier density can be calculated.",
+    "caveat": "The supplied n_ref cannot replace a valid Hall measurement; a numeric RH and its uncertainty are required."
+  }
+]

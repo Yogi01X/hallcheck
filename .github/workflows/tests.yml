@@ -47,3 +47,5 @@ jobs:
         run: hallcheck check
       - name: JSON example
         run: hallcheck assess examples/record.json -o example-report.json
+      - name: Evaluation replay
+        run: python evaluation/run_evaluation.py

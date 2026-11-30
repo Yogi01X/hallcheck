@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Add a value/evidence/attribution guide and a reproducible seven-case audit
+  against blank-Agent and simple-Prompt baselines.
+- Quantify independent XPS error reductions and add evaluation replay to CI.
+- Clarify that the literature trial contains nine records in three rounds.
+
 ## 0.2.1 — 2026-11-22 (coordinated release candidate)
 
 - Fix literature-trial dashboard record/report pairing across subdirectories.

@@ -15,19 +15,35 @@ It implements the Q1D tight-binding Hall framework of
 [Ma et al., Science Advances 2026](https://doi.org/10.1126/sciadv.aej6501).
 It compares conventional and Q1D estimates conditionally on the chosen model.
 
-How many charges does a doped polymer really carry per monomer? The
-conventional answer, n = 1/(qR_H), is exact only while the band is nearly
-empty; near half filling it can report tens of charges where at most one
-fits. Ma et al. (2026) derived the exact Q1D tight-binding inversion and
-re-analysed published PBTTT and PBFDO data, cutting conventionally extracted
-densities by factors that reach an order of magnitude and beyond in the most
-highly doped regime. `hallcheck` wraps that inversion into a checker: it
-takes a Hall record and returns conventional and Q1D estimates side by side,
-an applicability-gated verdict, and the corrected density with full
-provenance.
+## Why it matters
+
+Conventional extraction, n = 1/(qR_H), is exact only in the low-filling limit;
+near half filling it can report tens of charges per monomer when the model scale
+is near one charge. HallCheck turns the Q1D inversion into an applicability-gated, auditable database check for
+researchers analysing highly doped polymers and teams curating transport data.
+
+**Measured physical effect.** Against independent XPS densities from Guo et al.
+(2024), the absolute relative errors change as follows:
+
+| Reported-point case | Conventional error | Q1D error | Error reduction |
+|---|---:|---:|---:|
+| PBTTT region B | 40.0% | 10.0% | 30.0 percentage points |
+| PBTTT region C | 899.9% | 4.9% | 895.1 percentage points |
+
+These are literature reported-point checks, not raw-curve reanalyses. **Agent
+baseline:** in a seven-case, single-run audit, core correctness was 6/7 for a
+blank Agent, 7/7 for a simple Prompt and 7/7 for HallCheck. Thus the demonstrated
+gain over the simple Prompt is not single-answer accuracy, but deterministic
+execution, schema validation, stable rule IDs, input hashing, batch ingestion and
+regression tests. No direct public Q1D Hall SKILL was found for a fair top-skill
+percentage comparison.
+
+[Full business value, methods, benchmark evidence, adjacent GitHub projects and
+attribution](docs/EVALUATION.md).
 
 ## Contents
 
+- [Why it matters](#why-it-matters)
 - [What hallcheck compares](#what-hallcheck-compares)
 - [Install and run](#install-and-run)
 - [Model and applicability](#model-and-applicability)
@@ -159,8 +175,10 @@ Tests cover paper-value anchors, model limits, zero Hall, non-finite input,
 sign conventions, structure uncertainty, custom 2D geometry, strict schema
 and batch isolation. examples/record.json is a single reported-value anchor;
 illustrative entries in demo_literature.csv are not independent measured datasets.
-An external trial on three published Hall records (Kang 2016, Yamashita 2019,
-Wood 2023) is documented in [docs/LITERATURE_TRIAL.md](docs/LITERATURE_TRIAL.md).
+An external trial of nine records includes Kang 2016, Yamashita 2019, Wood 2023,
+independent Guo 2024 XPS comparisons and explicit out-of-scope refusals; see
+[docs/LITERATURE_TRIAL.md](docs/LITERATURE_TRIAL.md). The quantitative project
+audit and attribution are in [docs/EVALUATION.md](docs/EVALUATION.md).
 Independent multi-condition raw-data validation remains future work.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) describes scientific and code contributions.

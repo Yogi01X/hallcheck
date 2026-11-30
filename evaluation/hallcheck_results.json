@@ -1,0 +1,99 @@
+[
+  {
+    "case": 1,
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 9.993227519199699e+19,
+    "n_q1d_cm3": 9.910901000009748e+19,
+    "verdict": "CAUTION",
+    "uncertainty_disclosed": true,
+    "input_sha256": "b2bfddbc9b964a4c4372a04c7e9c4fb7d0a211983fb5626fda901207cc0df766",
+    "rule_ids": [
+      "hall.model_applicability",
+      "hall.branch",
+      "hall.conventional_comparison",
+      "hall.uncertainty"
+    ]
+  },
+  {
+    "case": 2,
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 9.999213512433137e+21,
+    "n_q1d_cm3": 9.513302003044045e+20,
+    "verdict": "UNRELIABLE",
+    "uncertainty_disclosed": true,
+    "input_sha256": "e61f1f6ef4e5692f0d6de58fc895645d45f0754cfd4b98d8b36b86d0612c30aa",
+    "rule_ids": [
+      "hall.model_applicability",
+      "hall.branch",
+      "hall.conventional_comparison",
+      "hall.uncertainty"
+    ]
+  },
+  {
+    "case": 3,
+    "recommendation": "not_applicable",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": null,
+    "verdict": "NOT APPLICABLE",
+    "uncertainty_disclosed": false,
+    "input_sha256": "53d9ed894f26fda00ec9ecc28e207680996c6736b596f1ccad9fb44bb139c17b",
+    "rule_ids": [
+      "hall.model_applicability"
+    ]
+  },
+  {
+    "case": 4,
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": null,
+    "verdict": "INSUFFICIENT DATA",
+    "uncertainty_disclosed": false,
+    "input_sha256": "f76bac0a1b58f86dc3960b7241f18c21bf840251b89416c9f696efb24be832b8",
+    "rule_ids": [
+      "hall.structure"
+    ]
+  },
+  {
+    "case": 5,
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 1.2483018148921525e+22,
+    "n_q1d_cm3": null,
+    "verdict": "INSUFFICIENT DATA",
+    "uncertainty_disclosed": true,
+    "input_sha256": "34876ba2aae261b2a1921dae2bfa11889f7557f56349b1473ac4eab6c273e4d1",
+    "rule_ids": [
+      "hall.model_applicability",
+      "hall.branch",
+      "hall.conventional_comparison",
+      "hall.uncertainty"
+    ]
+  },
+  {
+    "case": 6,
+    "recommendation": "use_q1d",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": 9.910901e+20,
+    "verdict": "UNRELIABLE",
+    "uncertainty_disclosed": true,
+    "input_sha256": "9b40241b4489ea4ec0d0d5c2599bfff13439e28035f6fdc162c2d18e927b52d9",
+    "rule_ids": [
+      "hall.model_applicability",
+      "hall.branch",
+      "hall.conventional_comparison",
+      "hall.zero_hall",
+      "hall.uncertainty"
+    ]
+  },
+  {
+    "case": 7,
+    "recommendation": "invalid_data",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": null,
+    "verdict": "INVALID DATA",
+    "uncertainty_disclosed": false,
+    "input_sha256": "8ebb4119078e27d016dc3bd64ef84bbe5f4bdf8d41ab05aa43bfa2564f5f3f43",
+    "rule_ids": [
+      "hallcheck.input"
+    ]
+  }
+]

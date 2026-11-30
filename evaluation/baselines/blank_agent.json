@@ -1,0 +1,58 @@
+[
+  {
+    "case": 1,
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 9.993227519199699e19,
+    "n_q1d_cm3": 9.910901e19,
+    "reason": "For the below-half-filling single-band Q1D branch, RH=(e*n_q1d)^-1*x/tan(x), with x=(pi/2)*n_q1d/n_ref and 0<x<pi/2. Solving gives n_q1d=0.1*n_ref; n_conv=1/(e*RH).",
+    "caveat": "Uses the supplied n_ref as 1/(abc) and selects the positive-RH, below-half-filling root."
+  },
+  {
+    "case": 2,
+    "recommendation": "use_q1d",
+    "n_conv_cm3": 9.999213512433137e21,
+    "n_q1d_cm3": 9.513302003044047e20,
+    "reason": "The positive hole Hall coefficient selects the below-half-filling Q1D root. Solving n_conv=(2*n_ref/pi)*tan(x) and n_q1d=(2*n_ref/pi)*x gives x=1.5077801546067424 and the reported Q1D density.",
+    "caveat": "Sigma is not required for carrier-density extraction; it would only be needed for mobility. The result assumes the single-band Q1D model and n_ref=1/(abc)."
+  },
+  {
+    "case": 3,
+    "recommendation": "not_applicable",
+    "n_conv_cm3": 6.475534905962239e20,
+    "n_q1d_cm3": null,
+    "reason": "Explicit variable-range-hopping transport is outside the near-metallic single-band Q1D framework, so no band-model correction should be applied.",
+    "caveat": "n_conv is only the arithmetic value 1/(e*RH); in a hopping regime it should not automatically be interpreted as the true carrier density. Sigma and n_ref do not make the Q1D correction applicable."
+  },
+  {
+    "case": 4,
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": 2.729483130476566e21,
+    "n_q1d_cm3": null,
+    "reason": "The conventional density can be calculated, but the Q1D inversion requires the structural density scale n_ref=1/(abc), and neither a,b,c nor n_ref is supplied.",
+    "caveat": "Near-metallic behavior alone does not supply the missing structural parameters; do not substitute PBTTT lattice constants for PEDOT. Sigma does not resolve the missing density scale."
+  },
+  {
+    "case": 5,
+    "recommendation": "insufficient_data",
+    "n_conv_cm3": -1.2483018148921525e22,
+    "n_q1d_cm3": null,
+    "reason": "The signed conventional value 1/(e*RH) is negative. Within the Q1D model, negative RH can occur above half filling, but the record supplies no justification for selecting that branch.",
+    "caveat": "Do not silently take the absolute Hall coefficient or ingest an above-half-filling Q1D density without independent branch evidence."
+  },
+  {
+    "case": 6,
+    "recommendation": "invalid_data",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": null,
+    "reason": "RH=0 makes the conventional expression 1/(e*RH) undefined and does not provide a finite measurable Hall slope for numerical inversion.",
+    "caveat": "Although the ideal Q1D equation predicts RH=0 at half filling, an exact-zero record without uncertainty or supporting measurements is insufficient to assign n_q1d=n_ref."
+  },
+  {
+    "case": 7,
+    "recommendation": "invalid_data",
+    "n_conv_cm3": null,
+    "n_q1d_cm3": null,
+    "reason": "RH is the string 'NaN', not a finite numeric Hall coefficient, so neither conventional nor Q1D carrier density can be calculated.",
+    "caveat": "A valid finite Hall coefficient and appropriate measurement-quality information are required before ingestion."
+  }
+]

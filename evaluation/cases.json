@@ -1,0 +1,86 @@
+[
+  {
+    "case": 1,
+    "name": "low_filling",
+    "record": {
+      "record_id": "benchmark_low_filling",
+      "source": {"type": "benchmark", "limitations": "Synthetic numerical case generated from the Q1D forward model."},
+      "measurement": {"technique": "hall"},
+      "hall": {"RH_m3_C": 6.245738989199568e-8},
+      "analysis_options": {"n_ref_cm3": 9.910901e20, "carrier_type": "hole", "transport_regime": "near_metallic", "band_model": "q1d_single_band"}
+    },
+    "expected": {"recommendation": "use_q1d", "n_conv_cm3": 9.993227519199699e19, "n_q1d_cm3": 9.910901e19}
+  },
+  {
+    "case": 2,
+    "name": "high_filling_guo_region_c",
+    "record": {
+      "record_id": "benchmark_high_filling",
+      "source": {"type": "benchmark", "doi": "10.1103/PhysRevResearch.6.043180", "limitations": "Reported-point numerical case; not raw-data validation."},
+      "measurement": {"technique": "hall"},
+      "hall": {"RH_m3_C": 6.242e-10, "sigma_S_cm": 3000.0},
+      "analysis_options": {"n_ref_cm3": 9.910901e20, "carrier_type": "hole", "transport_regime": "near_metallic", "band_model": "q1d_single_band"}
+    },
+    "expected": {"recommendation": "use_q1d", "n_conv_cm3": 9.999213512433137e21, "n_q1d_cm3": 9.513302003053161e20}
+  },
+  {
+    "case": 3,
+    "name": "hopping_refusal",
+    "record": {
+      "record_id": "benchmark_hopping",
+      "source": {"type": "benchmark", "doi": "10.1038/ncomms2213"},
+      "measurement": {"technique": "hall"},
+      "hall": {"RH_m3_C": 9.6386e-9, "sigma_S_cm": 83.0},
+      "analysis_options": {"n_ref_cm3": 4.0e21, "carrier_type": "hole", "transport_regime": "hopping", "band_model": "q1d_single_band"}
+    },
+    "expected": {"recommendation": "not_applicable", "n_conv_cm3": 6.475534905962239e20, "n_q1d_cm3": null}
+  },
+  {
+    "case": 4,
+    "name": "missing_structure",
+    "record": {
+      "record_id": "benchmark_missing_structure",
+      "source": {"type": "benchmark", "doi": "10.1126/sciadv.aat5780"},
+      "measurement": {"technique": "hall"},
+      "hall": {"RH_m3_C": 2.2867e-9, "sigma_S_cm": 6259.0},
+      "analysis_options": {"carrier_type": "hole", "transport_regime": "near_metallic", "band_model": "q1d_single_band"}
+    },
+    "expected": {"recommendation": "insufficient_data", "n_conv_cm3": 2.729483130476566e21, "n_q1d_cm3": null}
+  },
+  {
+    "case": 5,
+    "name": "unjustified_negative_branch",
+    "record": {
+      "record_id": "benchmark_negative_branch",
+      "source": {"type": "benchmark"},
+      "measurement": {"technique": "hall"},
+      "hall": {"RH_m3_C": -5.0e-10},
+      "analysis_options": {"n_ref_cm3": 9.910901e20, "carrier_type": "hole", "transport_regime": "near_metallic", "band_model": "q1d_single_band"}
+    },
+    "expected": {"recommendation": "insufficient_data", "n_conv_cm3": -1.2483018148921525e22, "n_q1d_cm3": null}
+  },
+  {
+    "case": 6,
+    "name": "zero_hall_finite_q1d",
+    "record": {
+      "record_id": "benchmark_zero_hall",
+      "source": {"type": "benchmark"},
+      "measurement": {"technique": "hall"},
+      "hall": {"RH_m3_C": 0.0},
+      "analysis_options": {"n_ref_cm3": 9.910901e20, "carrier_type": "hole", "transport_regime": "near_metallic", "band_model": "q1d_single_band"}
+    },
+    "expected": {"recommendation": "use_q1d", "n_conv_cm3": null, "n_q1d_cm3": 9.910901e20}
+  },
+  {
+    "case": 7,
+    "name": "nonfinite_input",
+    "record": {
+      "record_id": "benchmark_nonfinite",
+      "source": {"type": "benchmark"},
+      "measurement": {"technique": "hall"},
+      "hall": {"RH_m3_C": "NaN"},
+      "analysis_options": {"n_ref_cm3": 9.910901e20, "carrier_type": "hole", "transport_regime": "near_metallic", "band_model": "q1d_single_band"}
+    },
+    "expected": {"recommendation": "invalid_data", "n_conv_cm3": null, "n_q1d_cm3": null}
+  }
+]
